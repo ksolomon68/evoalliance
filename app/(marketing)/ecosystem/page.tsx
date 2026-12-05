@@ -91,7 +91,15 @@ export default function EcosystemPage() {
           <p className="mt-2 text-sm text-slate-300">
             Custom software development, enterprise AI agents, intelligent workflow automation, business process optimization, system integrations, and digital transformation.
           </p>
-          <div className="mt-5">
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href="https://evobrand.net/evocore/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white hover:border-[#22C8E5]"
+            >
+              Launch EVOCore ↗
+            </a>
             <ButtonLink href="/contact?topic=evocore" size="sm" variant="outline">
               Inquire About EVOCore →
             </ButtonLink>

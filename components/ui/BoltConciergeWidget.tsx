@@ -60,7 +60,8 @@ const GUIDED_SCENARIOS: GuidedScenario[] = [
         recommendation:
           "Evaluate intelligent automation for bid intake, subcontractor compliance tracking, RFI routing, and back-office invoicing.",
         actionLabel: "View EVOCore Capabilities",
-        actionHref: "/ecosystem#evocore",
+        actionHref: "https://evobrand.net/evocore/",
+        external: true,
       },
     ],
   },

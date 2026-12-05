@@ -48,8 +48,8 @@ const ECOSYSTEM_PILLARS = [
     name: "EVOCore",
     description:
       "Custom software development, AI agents, intelligent automation, business process optimization, and digital transformation.",
-    href: "/ecosystem#evocore",
-    external: false,
+    href: "https://evobrand.net/evocore/",
+    external: true,
   },
 ];
 
@@ -361,12 +361,14 @@ export default async function HomePage() {
               >
                 Visit EVOBRANDAI.com ↗
               </a>
-              <Link
-                href="/ecosystem#evocore"
+              <a
+                href="https://evobrand.net/evocore/"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#22C8E5]"
               >
-                Explore EVOCore →
-              </Link>
+                Explore EVOCore ↗
+              </a>
             </div>
           </Card>
         </div>

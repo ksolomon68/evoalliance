@@ -61,9 +61,14 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <Link href="/ecosystem#evocore" className="hover:text-white">
-                  EXECUTE · EVOCore
-                </Link>
+                <a
+                  href="https://evobrand.net/evocore/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white"
+                >
+                  EXECUTE · EVOCore ↗
+                </a>
               </li>
               <li>
                 <Link href="/ecosystem#bolt" className="hover:text-white">
