@@ -16,6 +16,9 @@ build/
 Thumbs.db
 *.pem
 
+# cPanel/Passenger-generated, host-specific
+.htaccess
+
 # debug
 npm-debug.log*
 yarn-debug.log*
