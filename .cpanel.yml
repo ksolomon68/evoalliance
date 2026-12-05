@@ -3,7 +3,7 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/websit33/alliance.evobrand.net/
     - export RAYON_NUM_THREADS=1
-    - /home/websit33/nodevenv/alliance.evobrand.net/24/bin/npm --prefix $DEPLOYPATH install --include=dev
+    - /home/websit33/nodevenv/alliance.evobrand.net/24/bin/npm --prefix $DEPLOYPATH ci --include=dev
     - /home/websit33/nodevenv/alliance.evobrand.net/24/bin/npm --prefix $DEPLOYPATH run build
     - /bin/mkdir -p $DEPLOYPATH/tmp
     - /bin/touch $DEPLOYPATH/tmp/restart.txt
