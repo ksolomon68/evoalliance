@@ -1,26 +1,39 @@
 import Link from "next/link";
 import { LoginForm } from "@/components/auth/LoginForm";
 
-export default function LoginPage() {
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ reset?: string }>;
+}) {
+  const sp = await searchParams;
+
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold text-off-white">
-        Welcome back
+      <h1 className="font-display text-2xl font-bold text-white">
+        Member &amp; Administrator Sign In
       </h1>
-      <p className="mt-1 mb-6 text-sm text-text-muted">
-        Log in to your chamber&apos;s dashboard.
+      <p className="mt-1 text-sm text-slate-300">
+        Access your EVOAlliance Business Intelligence Hub or Executive Console.
       </p>
-      <LoginForm />
-      <div className="mt-6 flex flex-col items-center gap-2 text-sm text-text-dim">
-        <Link href="/reset-password" className="text-gold hover:text-gold-light">
+
+      {sp.reset === "success" && (
+        <div className="mt-4 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-300">
+          Your password has been updated. Sign in with your new credentials.
+        </div>
+      )}
+
+      <div className="mt-6">
+        <LoginForm />
+      </div>
+
+      <div className="mt-6 flex items-center justify-between text-xs text-slate-400">
+        <Link href="/reset-password" className="hover:text-white">
           Forgot password?
         </Link>
-        <p>
-          Don&apos;t have a chamber account yet?{" "}
-          <Link href="/signup" className="text-gold hover:text-gold-light">
-            Sign up
-          </Link>
-        </p>
+        <Link href="/join" className="font-semibold text-[#22C8E5] hover:underline">
+          Join the Alliance →
+        </Link>
       </div>
     </div>
   );

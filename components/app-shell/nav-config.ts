@@ -2,7 +2,7 @@ export type NavItem = {
   label: string;
   href: string;
   icon: string;
-  comingSoon?: boolean;
+  requiresAdvocacy?: boolean;
 };
 
 export type NavSection = {
@@ -10,56 +10,59 @@ export type NavSection = {
   items: NavItem[];
 };
 
-// Mirrors the sidebar section structure from reference/chambercore-platform.html.
-// Items without a real page yet are marked comingSoon and link nowhere.
 export const NAV_SECTIONS: NavSection[] = [
   {
-    label: "Overview",
-    items: [{ label: "Dashboard", href: "/dashboard", icon: "📊" }],
-  },
-  {
-    label: "Members",
+    label: "Executive Intelligence",
     items: [
-      { label: "Member Management", href: "/members", icon: "👥" },
-      { label: "Business Directory", href: "/directory", icon: "🏢" },
+      { label: "Command Overview", href: "/dashboard", icon: "◈" },
+      { label: "Executive Analytics", href: "/analytics", icon: "📈" },
     ],
   },
   {
-    label: "Marketplace",
-    items: [{ label: "M2M Marketplace", href: "/marketplace", icon: "🤝" }],
-  },
-  {
-    label: "Engagement",
+    label: "Business Network",
     items: [
-      { label: "Events & Registration", href: "/events", icon: "🗓️" },
-      { label: "Ribbon Cuttings", href: "#", icon: "🎀", comingSoon: true },
-      { label: "QR Check-In", href: "#", icon: "📱", comingSoon: true },
-      { label: "Communications Hub", href: "#", icon: "📧", comingSoon: true },
+      { label: "Alliance Members", href: "/members", icon: "🏢" },
+      { label: "Public Network Directory", href: "/directory", icon: "🌐" },
+      { label: "Matchmaking & Connections", href: "/connections", icon: "🤝" },
+      { label: "Strategic Referrals", href: "/referrals", icon: "↗" },
     ],
   },
   {
-    label: "Revenue",
+    label: "Opportunities & Events",
     items: [
-      { label: "Dues & Payments", href: "/dues", icon: "💳" },
-      { label: "Sponsorship Management", href: "#", icon: "⭐", comingSoon: true },
+      { label: "Opportunity Center", href: "/opportunity-admin", icon: "🎯" },
+      { label: "Member Offers & Jobs", href: "/marketplace", icon: "💼" },
+      { label: "Alliance Events", href: "/events", icon: "🗓️" },
     ],
   },
   {
-    label: "Governance",
+    label: "Membership & Revenue",
     items: [
-      { label: "Board Overview", href: "/board", icon: "🏛️" },
+      { label: "Membership Tiers", href: "/settings/membership", icon: "⚙️" },
+      { label: "Invoices & Billing", href: "/dues", icon: "💳" },
+    ],
+  },
+  {
+    label: "Alliance Leadership",
+    items: [
+      { label: "Leadership Council", href: "/board", icon: "🏛️" },
+      { label: "Advisory Committees", href: "/committees", icon: "👥" },
       { label: "Meetings & Agendas", href: "/meetings", icon: "📋" },
-      { label: "Voting & Polls", href: "/voting", icon: "🗳️" },
+      { label: "Council Voting", href: "/voting", icon: "🗳️" },
       { label: "Document Vault", href: "/documents", icon: "📁" },
-      { label: "Committees", href: "/committees", icon: "🏢" },
+      {
+        label: "Policy & Market Watch",
+        href: "/advocacy",
+        icon: "⚖️",
+        requiresAdvocacy: true,
+      },
     ],
   },
   {
-    label: "Insights",
-    items: [{ label: "Analytics", href: "/analytics", icon: "📈" }],
-  },
-  {
-    label: "Advocacy",
-    items: [{ label: "Legislative Action", href: "/advocacy", icon: "⚖️" }],
+    label: "Administration",
+    items: [
+      { label: "Alliance Settings", href: "/settings/organization", icon: "🛠️" },
+      { label: "Administrator Team", href: "/settings/team", icon: "🔐" },
+    ],
   },
 ];

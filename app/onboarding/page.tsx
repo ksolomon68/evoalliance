@@ -5,22 +5,28 @@ export default async function OnboardingPage() {
   await requireUser();
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-navy px-4 text-center">
-      <div className="max-w-md">
-        <h1 className="font-display text-2xl font-bold text-off-white">
-          Almost there
+    <div className="flex min-h-screen items-center justify-center bg-obsidian px-4 text-center">
+      <div className="max-w-md rounded-2xl border border-card-border bg-[#06213B] p-8">
+        <h1 className="font-display text-2xl font-bold text-white">
+          Account Setup Pending
         </h1>
-        <p className="mt-3 text-sm text-text-muted">
-          We couldn&apos;t find a chamber linked to your account yet. If you just
-          signed up, confirm your email and try logging in again. Otherwise,
-          ask your chamber&apos;s admin to send you an invite.
+        <p className="mt-3 text-sm text-slate-300">
+          Your user account is not yet linked to an active EVOAlliance organization or Business Intelligence Hub profile. Ask your Alliance Administrator for a team/representative invitation or enroll your company directly.
         </p>
-        <Link
-          href="/signup"
-          className="mt-6 inline-block text-sm text-gold hover:text-gold-light"
-        >
-          Set up a new chamber instead
-        </Link>
+        <div className="mt-6 flex flex-col gap-3">
+          <Link
+            href="/join"
+            className="inline-block text-sm font-semibold text-[#22C8E5] hover:underline"
+          >
+            Enroll a Business Membership →
+          </Link>
+          <Link
+            href="/signup"
+            className="inline-block text-xs text-slate-400 hover:text-white"
+          >
+            Initialize an Alliance Administrator Console
+          </Link>
+        </div>
       </div>
     </div>
   );

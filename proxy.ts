@@ -2,6 +2,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { verifyJwt } from "@/lib/auth/jwt";
 import { AUTH_COOKIE_NAME } from "@/lib/auth/constants";
 
+// Note: Public routes (`/`, `/about`, `/network`, `/membership`, `/opportunities`,
+// `/events-calendar`, `/resources`, `/ecosystem`, `/join`, `/login`, `/contact`) remain open.
+// Administrative & Business Intelligence Hub prefixes require a verified HMAC-SHA256 session.
 const PROTECTED_PREFIXES = [
   "/dashboard",
   "/members",
@@ -11,6 +14,9 @@ const PROTECTED_PREFIXES = [
   "/dues",
   "/events",
   "/marketplace",
+  "/opportunity-admin",
+  "/connections",
+  "/referrals",
   "/documents",
   "/meetings",
   "/board",
@@ -21,8 +27,9 @@ const PROTECTED_PREFIXES = [
 ];
 
 export async function proxy(request: NextRequest) {
-  const isProtected = PROTECTED_PREFIXES.some((prefix) =>
-    request.nextUrl.pathname.startsWith(prefix),
+  const pathname = request.nextUrl.pathname;
+  const isProtected = PROTECTED_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
   );
 
   if (!isProtected) {
@@ -34,7 +41,7 @@ export async function proxy(request: NextRequest) {
 
   if (!user || !user.sub) {
     const loginUrl = new URL("/login", request.url);
-    loginUrl.searchParams.set("next", request.nextUrl.pathname);
+    loginUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(loginUrl);
   }
 

@@ -1,5 +1,4 @@
-import Image from "next/image";
-import Link from "next/link";
+import { EvoBrandLogo } from "@/components/ui/EvoBrandLogo";
 
 export default function AuthLayout({
   children,
@@ -7,16 +6,15 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-navy px-4 py-12">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-obsidian px-4 py-12">
       <div className="w-full max-w-md">
-        <Link
-          href="/"
-          className="mb-8 flex items-center justify-center gap-2 font-display text-xl font-bold text-off-white"
-        >
-          <Image src="/favicon.png" alt="" width={32} height={32} className="rounded-md" />
-          ChamberCore
-        </Link>
-        <div className="rounded-xl border border-card-border bg-card-bg p-8">
+        <div className="mb-8 flex flex-col items-center text-center">
+          <EvoBrandLogo size="md" href="/" />
+          <p className="mt-3 text-xs font-semibold uppercase tracking-widest text-[#22C8E5]">
+            EVOBRAND ONE · CONNECT
+          </p>
+        </div>
+        <div className="rounded-2xl border border-card-border bg-[#06213B]/90 p-8 shadow-xl">
           {children}
         </div>
       </div>

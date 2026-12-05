@@ -1,25 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  --color-navy: #0a1628;
-  --color-navy-mid: #0d1f38;
-  --color-navy-light: #162436;
-  --color-gold: #c8942a;
-  --color-gold-light: #e8b84b;
-  --color-teal: #00d4aa;
-  --color-amber: #f5a623;
-  --color-off-white: #f5f0e8;
-  --color-text-muted: rgba(245, 240, 232, 0.65);
-  --color-text-dim: rgba(245, 240, 232, 0.38);
-  --color-card-bg: rgba(255, 255, 255, 0.04);
-  --color-card-border: rgba(255, 255, 255, 0.09);
-  --color-green: #2dc888;
+  /* Official EVOAlliance Brand Palette */
+  --evo-navy: #003258;
+  --evo-obsidian: #031120;
+  --evo-surface: #06213b;
+  --evo-surface-elevated: #0a2c4d;
+  --evo-cyan: #22c8e5;
+  --evo-cyan-bright: #56daf0;
+  --evo-cyan-deep: #0c8ba3;
+  --evo-white: #ffffff;
 
-  --background: var(--color-navy);
-  --foreground: var(--color-off-white);
+  /* WCAG 2.2 AA Enterprise Neutrals */
+  --evo-slate-100: #f1f5f9;
+  --evo-slate-300: #cbd5e1;
+  --evo-slate-400: #94a3b8;
+  --evo-border: rgba(255, 255, 255, 0.11);
+  --evo-border-strong: rgba(34, 200, 229, 0.35);
+
+  /* Mapped Semantic Tokens (ensuring 100% of retained modules inherit EVOAlliance palette) */
+  --color-navy: var(--evo-obsidian);
+  --color-navy-mid: var(--evo-navy);
+  --color-navy-light: var(--evo-surface-elevated);
+  --color-gold: var(--evo-cyan);
+  --color-gold-light: var(--evo-cyan-bright);
+  --color-teal: var(--evo-cyan);
+  --color-amber: #f59e0b;
+  --color-off-white: var(--evo-white);
+  --color-text-muted: var(--evo-slate-300);
+  --color-text-dim: var(--evo-slate-400);
+  --color-card-bg: rgba(6, 33, 59, 0.72);
+  --color-card-border: var(--evo-border);
+  --color-green: #10b981;
+
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --background: var(--evo-obsidian);
+  --foreground: var(--evo-white);
 }
 
 @theme inline {
+  --color-brand-navy: var(--evo-navy);
+  --color-obsidian: var(--evo-obsidian);
+  --color-surface: var(--evo-surface);
+  --color-cyan: var(--evo-cyan);
+  --color-cyan-bright: var(--evo-cyan-bright);
   --color-navy: var(--color-navy);
   --color-navy-mid: var(--color-navy-mid);
   --color-navy-light: var(--color-navy-light);
@@ -35,8 +62,9 @@
   --color-green: var(--color-green);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-display: var(--font-playfair);
-  --font-sans: var(--font-dm-sans);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
 }
 
 * {
@@ -47,8 +75,27 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-dm-sans), 'Inter', sans-serif;
+  font-family: var(--font-sans);
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 2px solid var(--evo-cyan);
+  outline-offset: 2px;
 }

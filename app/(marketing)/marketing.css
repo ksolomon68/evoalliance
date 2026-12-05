@@ -1,0 +1,76 @@
+/* Public website styling is scoped to keep member and administration tools independent. */
+.marketing-site { --marketing-muted: #a7bbcd; }
+.marketing-site main { min-width: 0; }
+.marketing-site h1, .marketing-site h2, .marketing-site h3 { text-wrap: balance; }
+.marketing-site h2 { letter-spacing: -.035em; line-height: 1.2; }
+.marketing-site p { text-wrap: pretty; }
+.marketing-site main p.text-xs { font-size: .875rem; line-height: 1.8; }
+.marketing-site main .bg-card-bg { box-shadow: 0 12px 32px #00000012; border-radius: 18px; }
+.marketing-site main > div:not(.alliance-home) { padding-top: 5.5rem; padding-bottom: 6rem; }
+.marketing-site main > div:not(.alliance-home) > div:first-child > h1 { max-width: 980px; line-height: 1.12; letter-spacing: -.045em; }
+.marketing-site main > div:not(.alliance-home) > div:first-child > p { line-height: 1.85; }
+.marketing-site a { text-underline-offset: 5px; }
+.marketing-skip-link { position: fixed; z-index: 100; top: 12px; left: 12px; padding: 12px 20px; color: #031120; background: #56daf0; border-radius: 8px; transform: translateY(-160%); }
+.marketing-skip-link:focus { transform: translateY(0); }
+.marketing-site header { background: #031120f0; }
+.marketing-site header nav a[aria-current="page"] { color: var(--evo-cyan); }
+.marketing-site footer { background: #020c17; }
+.marketing-site footer ul { font-size: .8125rem; line-height: 1.7; }
+.alliance-hero { position: relative; overflow: hidden; background: radial-gradient(ellipse at 84% 40%, #0a3a5666, transparent 55%), #031120; padding: 76px 32px 0; }
+.hero-layout { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: center; }
+.hero-eyebrow { display: flex; align-items: center; gap: 10px; font: 500 10px/1.5 var(--font-mono); letter-spacing: .16em; color: var(--evo-cyan-bright); }
+.hero-eyebrow > span, .map-status { width: 6px; height: 6px; background: var(--evo-cyan); border-radius: 50%; box-shadow: 0 0 0 4px #22c8e512; flex-shrink: 0; }
+.hero-copy h1 { margin: 24px 0; max-width: 690px; font-family: var(--font-display); font-weight: 600; font-size: clamp(3.2rem, 5.2vw, 5rem); line-height: 1.07; letter-spacing: -.065em; }
+.hero-copy h1 em { display: block; color: var(--evo-cyan-bright); font-style: normal; }
+.hero-copy > p { max-width: 510px; font-size: 16px; line-height: 1.85; color: var(--marketing-muted); }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin-top: 32px; }
+.hero-actions > a:first-child { border-radius: 8px; font-size: 14px; padding: 15px 23px; box-shadow: 0 4px 24px #22c8e516; }
+.hero-actions > a:first-child span { margin-left: 15px; font-size: 20px; }
+.hero-secondary { display: inline-flex; gap: 12px; font-size: 13px; font-weight: 500; color: #e3edf5; }
+.hero-secondary:hover { color: var(--evo-cyan-bright); }
+.hero-location { display: flex; align-items: center; gap: 12px; margin-top: 38px; font-size: 11px; }
+.location-symbol { font-size: 28px; color: var(--evo-cyan); }
+.hero-location strong, .hero-location div > span { display: block; }
+.hero-location strong { font-weight: 500; color: #dce8f1; }
+.hero-location div > span { color: var(--marketing-muted); margin-top: 2px; }
+.hero-foundation { display: flex; justify-content: space-between; gap: 20px; max-width: 1280px; margin: 58px auto 0; border-top: 1px solid #ffffff12; padding: 22px 0; font-size: 10px; letter-spacing: .12em; color: var(--marketing-muted); }
+.hero-foundation a { letter-spacing: 0; font-size: 12px; }
+.hero-foundation a span { margin-left: 18px; color: var(--evo-cyan); }
+.alliance-map { min-width: 0; border: 1px solid #87b7d322; border-radius: 20px; background: linear-gradient(140deg, #0a294b70, #031120a0); box-shadow: 0 24px 90px #00000024; }
+.map-caption { display: flex; align-items: center; gap: 10px; padding: 21px 24px; border-bottom: 1px solid #ffffff0c; font: 9px/1.5 var(--font-mono); letter-spacing: .1em; color: #b1c4d5; }
+.map-canvas { position: relative; aspect-ratio: 520 / 440; background-image: radial-gradient(#91c6de20 .8px, transparent .8px); background-size: 20px 20px; }
+.map-lines { position: absolute; inset: 0; width: 100%; height: 100%; color: #5685a238; }
+.map-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 42%; aspect-ratio: 1.7; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #104363, #06263e); border: 1px solid #22c8e570; border-radius: 14px; box-shadow: 0 0 45px #22c8e512; }
+.map-center > span:first-child { color: var(--evo-cyan-bright); font: 8px var(--font-mono); letter-spacing: .12em; }
+.map-center strong { margin: 9px 0 4px; font: 600 clamp(16px, 1.65vw, 24px) var(--font-display); letter-spacing: -.04em; }
+.map-center > span:last-child { color: #b1c4d5; font-size: 9px; }
+.map-node { position: absolute; width: 31%; padding: 13px 14px; border: 1px solid #537e9c50; border-radius: 10px; background: #092239; transition: border-color .2s, background .2s; }
+.map-node:hover { border-color: var(--evo-cyan); background: #0c304c; }
+.map-node > span { display: block; font: 8px var(--font-mono); color: var(--evo-cyan-bright); letter-spacing: .1em; }
+.map-node strong { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; }
+.map-node small { display: block; margin-top: 2px; font-size: 9px; color: #9fb5c7; }
+.map-north { left: 34.5%; top: 5%; }
+.map-south { left: 34.5%; bottom: 5%; }
+.map-east { right: 3%; top: 39%; width: 26%; }
+.map-west { left: 3%; top: 39%; width: 26%; }
+.map-footer { display: flex; justify-content: space-between; gap: 12px; padding: 18px 24px; border-top: 1px solid #ffffff0c; font-size: 10px; color: #9fb5c7; }
+.map-footer a { color: var(--evo-cyan-bright); }
+.ecosystem-strip { border-block: 1px solid #ffffff10; background: #071a2b; padding: 0 32px; }
+.ecosystem-strip-inner { max-width: 1280px; margin: auto; display: grid; grid-template-columns: .9fr repeat(4, 1fr); align-items: center; }
+.ecosystem-label { font: 8px/1.8 var(--font-mono); letter-spacing: .1em; color: #8ea7ba; }
+.ecosystem-label strong { font: 600 12px var(--font-display); letter-spacing: .03em; color: #d7e4ee; }
+.ecosystem-strip a { position: relative; display: flex; flex-direction: column; gap: 5px; margin: 25px 0; padding: 0 25px; border-left: 1px solid #ffffff14; }
+.ecosystem-strip a > span:first-child { font: 8px var(--font-mono); letter-spacing: .15em; color: #8ea7ba; }
+.ecosystem-strip a strong { font: 600 15px var(--font-display); }
+.ecosystem-strip a > span:last-child { position: absolute; right: 15px; bottom: 0; color: #7293ab; }
+.ecosystem-strip a:hover strong, .ecosystem-strip a:hover > span { color: var(--evo-cyan-bright); }
+.alliance-home > section:not(.alliance-hero) { padding-top: 96px; padding-bottom: 96px; }
+.alliance-home .advantages-section { background: linear-gradient(135deg, #08283f, #04182c); scroll-margin-top: 95px; }
+.alliance-home .advantages-section .bg-card-bg { padding: 32px; background: #03112066; border-top: 2px solid #22c8e580; }
+.alliance-home .advantages-section h3 { font-size: 22px; line-height: 1.35; letter-spacing: -.025em; }
+.alliance-home > section:last-child { position: relative; background: radial-gradient(ellipse at 50% 100%, #0b45626b, transparent 70%), #04182c; }
+.alliance-home > section:last-child h2 { font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.05em; }
+@media (min-width: 1280px) and (max-width: 1450px) { .marketing-site header nav { gap: 12px; } .marketing-site header nav a { font-size: 10px; letter-spacing: 0; } }
+@media (max-width: 1050px) { .hero-layout { gap: 28px; } .hero-copy h1 { font-size: 3.5rem; } .hero-actions { gap: 18px; } .map-caption { font-size: 8px; padding: 18px; } .map-node { padding: 10px; } .map-node strong { font-size: 10px; } .map-node small { font-size: 8px; } .map-center > span:first-child { font-size: 6px; } .map-center > span:last-child { font-size: 8px; } .ecosystem-strip a { padding-left: 16px; } .ecosystem-strip a strong { font-size: 13px; } }
+@media (max-width: 800px) { .alliance-hero { padding: 52px 24px 0; } .hero-layout { grid-template-columns: 1fr; gap: 40px; } .hero-copy h1 { font-size: clamp(3rem, 9vw, 4.5rem); max-width: 640px; } .hero-copy > p { max-width: 600px; } .alliance-map { width: 100%; max-width: 520px; justify-self: center; } .map-center strong { font-size: 22px; } .map-center > span:first-child { font-size: 8px; } .map-node strong { font-size: 12px; } .map-node small { font-size: 9px; } .map-node { padding: 13px; } .hero-foundation { margin-top: 32px; } .ecosystem-strip { padding-inline: 24px; } .ecosystem-strip-inner { grid-template-columns: repeat(2, 1fr); } .ecosystem-label { grid-column: 1 / -1; padding-top: 22px; } .ecosystem-strip a { margin: 20px 0; } .alliance-home > section:not(.alliance-hero) { padding-block: 64px; } }
+@media (max-width: 480px) { .hero-copy h1 { font-size: clamp(2.5rem, 10.5vw, 3.2rem); } .hero-eyebrow { font-size: 8px; letter-spacing: .1em; } .hero-copy > p { font-size: 15px; } .hero-foundation { flex-direction: column; gap: 12px; font-size: 8px; } .map-caption { font-size: 7px; } .map-node { padding: 9px 7px; } .map-node strong { font-size: 9px; } .map-node > span, .map-node small { font-size: 7px; } .map-center strong { font-size: 16px; } .map-center > span:first-child { font-size: 6px; } .map-center > span:last-child { font-size: 7px; } .map-footer { padding: 16px; font-size: 9px; } .alliance-home .advantages-section .bg-card-bg { padding: 24px; } .alliance-home section > div > div > .flex.items-center.justify-between { flex-wrap: wrap; gap: 14px; } }

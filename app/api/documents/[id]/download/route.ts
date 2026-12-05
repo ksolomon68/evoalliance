@@ -4,11 +4,11 @@ import fs from "fs/promises";
 import { queryOne } from "@/lib/db/mysql";
 import { getCurrentUser, getCurrentOrg, getCurrentMember } from "@/lib/auth/session";
 
-const UPLOAD_BASE_DIR = path.join(process.cwd(), "uploads", "documents");
+const UPLOAD_BASE_DIR = path.resolve(process.cwd(), "uploads", "documents");
 
 export async function GET(
   _request: Request,
-  { params }: { params: Promise<{ id: string }> },
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const { id } = await params;
   const user = await getCurrentUser();
@@ -28,16 +28,19 @@ export async function GET(
     file_path: string;
     file_name: string;
     content_type: string | null;
-  }>("SELECT file_path, file_name, content_type FROM documents WHERE id = ? AND org_id = ?", [
-    id,
-    orgId,
-  ]);
+  }>(
+    "SELECT file_path, file_name, content_type FROM documents WHERE id = ? AND org_id = ?",
+    [id, orgId]
+  );
 
   if (!doc) {
     return NextResponse.json({ error: "Document not found." }, { status: 404 });
   }
 
-  const fullPath = path.join(UPLOAD_BASE_DIR, doc.file_path);
+  const fullPath = path.resolve(UPLOAD_BASE_DIR, doc.file_path);
+  if (!fullPath.startsWith(UPLOAD_BASE_DIR + path.sep)) {
+    return NextResponse.json({ error: "Invalid file path." }, { status: 400 });
+  }
 
   try {
     const fileBuffer = await fs.readFile(fullPath);
@@ -47,11 +50,14 @@ export async function GET(
       status: 200,
       headers: {
         "Content-Type": contentType,
+        "X-Content-Type-Options": "nosniff",
         "Content-Disposition": `attachment; filename="${encodeURIComponent(doc.file_name)}"`,
       },
     });
-  } catch (err) {
-    console.error("Document download read error:", err);
-    return NextResponse.json({ error: "File not found on server disk." }, { status: 404 });
+  } catch {
+    return NextResponse.json(
+      { error: "File not found on server storage." },
+      { status: 404 }
+    );
   }
 }

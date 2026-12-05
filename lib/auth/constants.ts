@@ -1,3 +1,5 @@
-export const CURRENT_ORG_COOKIE = "cc_org";
-export const AUTH_COOKIE_NAME = "cc_session";
-
+export const AUTH_COOKIE_NAME = "evo_session";
+export const CURRENT_ORG_COOKIE = "evo_org";
+export const DEFAULT_ORG_SLUG = process.env.DEFAULT_ORG_SLUG || "evoalliance";
+export const DEFAULT_MARKET_REGION =
+  process.env.DEFAULT_MARKET_REGION || "Dallas-Fort Worth, TX";

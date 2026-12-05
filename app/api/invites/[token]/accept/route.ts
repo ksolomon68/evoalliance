@@ -14,6 +14,15 @@ export async function POST(
     return NextResponse.json({ error: "Not authenticated." }, { status: 401 });
   }
 
+  const { checkRateLimit } = await import("@/lib/security/rate-limit");
+  const rl = checkRateLimit("invite:accept", user.id, 10, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: "Too many attempts. Please try again shortly." },
+      { status: 429 }
+    );
+  }
+
   const invite = await queryOne<{
     id: string;
     org_id: string;

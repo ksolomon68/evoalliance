@@ -1,11 +1,24 @@
 import { NextResponse, type NextRequest } from "next/server";
 import Stripe from "stripe";
 import crypto from "crypto";
-import { stripe } from "@/lib/stripe/client";
+import { getStripeClientOrNull, isBillingSandboxed } from "@/lib/stripe/client";
 import { planByPriceId } from "@/lib/stripe/plans";
 import { execute, transaction } from "@/lib/db/mysql";
+import { logAuditEvent } from "@/lib/security/audit";
 
 export async function POST(request: NextRequest) {
+  if (isBillingSandboxed() || !process.env.STRIPE_WEBHOOK_SECRET) {
+    return NextResponse.json(
+      { error: "Webhook disabled while EVOAlliance billing is in sandbox mode." },
+      { status: 503 }
+    );
+  }
+
+  const stripe = getStripeClientOrNull();
+  if (!stripe) {
+    return NextResponse.json({ error: "Stripe not configured." }, { status: 503 });
+  }
+
   const body = await request.text();
   const signature = request.headers.get("stripe-signature");
 
@@ -18,12 +31,12 @@ export async function POST(request: NextRequest) {
     event = stripe.webhooks.constructEvent(
       body,
       signature,
-      process.env.STRIPE_WEBHOOK_SECRET!,
+      process.env.STRIPE_WEBHOOK_SECRET
     );
   } catch (err) {
     return NextResponse.json(
       { error: `Invalid signature: ${(err as Error).message}` },
-      { status: 400 },
+      { status: 400 }
     );
   }
 
@@ -34,9 +47,15 @@ export async function POST(request: NextRequest) {
       if (!orgId || !session.subscription || !session.customer) break;
 
       const subscription = await stripe.subscriptions.retrieve(
-        session.subscription as string,
+        session.subscription as string
       );
       await syncSubscription(orgId, subscription, session.customer as string);
+      await logAuditEvent({
+        orgId,
+        action: "stripe.checkout.completed",
+        entityType: "subscription",
+        entityId: subscription.id,
+      });
       break;
     }
 
@@ -84,11 +103,11 @@ export async function POST(request: NextRequest) {
 async function syncSubscription(
   orgId: string,
   subscription: Stripe.Subscription,
-  customerId: string,
+  customerId: string
 ) {
   const priceId = subscription.items.data[0]?.price.id;
   const plan = priceId ? planByPriceId(priceId) : undefined;
-  const tier = plan?.tier ?? "starter";
+  const tier = plan?.tier ?? "enterprise";
   const memberLimit = plan?.memberLimit ?? null;
   const currentPeriodEnd = subscription.items.data[0]?.current_period_end;
   const periodEndDate = currentPeriodEnd ? new Date(currentPeriodEnd * 1000) : null;

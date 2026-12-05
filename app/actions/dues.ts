@@ -7,6 +7,7 @@ import crypto from "crypto";
 import { execute, queryOne } from "@/lib/db/mysql";
 import { requireOrg, requireRole } from "@/lib/auth/session";
 import { canEditMembers, canDeleteMembers } from "@/lib/auth/permissions";
+import { logAuditEvent } from "@/lib/security/audit";
 import type { DuesPaymentMethod } from "@/lib/types/database.types";
 
 const PAYMENT_METHODS: DuesPaymentMethod[] = ["cash", "check", "card", "ach", "other"];
@@ -14,7 +15,7 @@ const PAYMENT_METHODS: DuesPaymentMethod[] = ["cash", "check", "card", "ach", "o
 export type FormState = { error?: string; success?: boolean } | undefined;
 
 const InvoiceSchema = z.object({
-  memberId: z.string().min(1, "Choose a member."),
+  memberId: z.string().min(1, "Choose an Alliance member."),
   description: z.string().min(1, "Description is required."),
   amount: z.coerce.number().min(0, "Amount must be zero or more."),
   dueDate: z.string().min(1, "Due date is required."),
@@ -22,11 +23,11 @@ const InvoiceSchema = z.object({
 
 export async function createInvoice(
   _prevState: FormState,
-  formData: FormData,
+  formData: FormData
 ): Promise<FormState> {
   const org = await requireOrg();
   if (!canEditMembers(org.role)) {
-    return { error: "You don't have permission to create invoices." };
+    return { error: "You don't have permission to create membership invoices." };
   }
 
   const parsed = InvoiceSchema.safeParse({
@@ -45,7 +46,7 @@ export async function createInvoice(
     [parsed.data.memberId, org.id]
   );
 
-  if (!member) return { error: "Member not found." };
+  if (!member) return { error: "Alliance member not found." };
 
   const invoiceId = crypto.randomUUID();
 
@@ -62,6 +63,13 @@ export async function createInvoice(
         parsed.data.dueDate,
       ]
     );
+    await logAuditEvent({
+      orgId: org.id,
+      action: "billing.invoice_created",
+      entityType: "dues_invoice",
+      entityId: invoiceId,
+      metadata: { amount: parsed.data.amount, memberId: parsed.data.memberId },
+    });
   } catch (error: any) {
     return { error: error?.message || "Could not create invoice." };
   }
@@ -86,6 +94,14 @@ export async function markInvoicePaid(invoiceId: string, formData: FormData) {
     [method, invoiceId, org.id]
   );
 
+  await logAuditEvent({
+    orgId: org.id,
+    action: "billing.invoice_marked_paid",
+    entityType: "dues_invoice",
+    entityId: invoiceId,
+    metadata: { method },
+  });
+
   revalidatePath("/dues");
 }
 
@@ -98,6 +114,13 @@ export async function voidInvoice(invoiceId: string) {
     [invoiceId, org.id]
   );
 
+  await logAuditEvent({
+    orgId: org.id,
+    action: "billing.invoice_voided",
+    entityType: "dues_invoice",
+    entityId: invoiceId,
+  });
+
   revalidatePath("/dues");
 }
 
@@ -109,7 +132,7 @@ const PricingSchema = z.object({
 
 export async function updateTierPricing(
   _prevState: FormState,
-  formData: FormData,
+  formData: FormData
 ): Promise<FormState> {
   const org = await requireRole("admin");
 
@@ -130,12 +153,12 @@ export async function updateTierPricing(
   try {
     for (const tier of tiers) {
       const price = parsed.data[tier];
-      const tierPricingId = crypto.randomUUID();
+      // Fixed ChamberCore SQL bug: dues_tier_pricing PK is (org_id, tier) with no `id` column
       await execute(
-        `INSERT INTO dues_tier_pricing (id, org_id, tier, annual_price)
-         VALUES (?, ?, ?, ?)
+        `INSERT INTO dues_tier_pricing (org_id, tier, annual_price)
+         VALUES (?, ?, ?)
          ON DUPLICATE KEY UPDATE annual_price = VALUES(annual_price)`,
-        [tierPricingId, org.id, tier, price]
+        [org.id, tier, price]
       );
     }
   } catch (error: any) {

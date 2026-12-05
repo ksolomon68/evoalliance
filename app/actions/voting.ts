@@ -106,6 +106,15 @@ export async function castVote(voteId: string, formData: FormData) {
 
   if (!boardMember) return;
 
+  const validOption = await queryOne<{ id: string }>(
+    `SELECT vo.id
+     FROM vote_options vo
+     INNER JOIN votes v ON v.id = vo.vote_id
+     WHERE vo.id = ? AND vo.vote_id = ? AND vo.org_id = ? AND v.status = 'open'`,
+    [optionId, voteId, member.orgId]
+  );
+  if (!validOption) return;
+
   const castId = crypto.randomUUID();
 
   await execute(

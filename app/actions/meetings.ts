@@ -101,6 +101,13 @@ export async function setMeetingMinutes(meetingId: string, formData: FormData) {
 
 export async function rsvpToMeeting(meetingId: string) {
   const member = await requireMember();
+  const { queryOne } = await import("@/lib/db/mysql");
+  const meeting = await queryOne<{ id: string }>(
+    "SELECT id FROM meetings WHERE id = ? AND org_id = ?",
+    [meetingId, member.orgId]
+  );
+  if (!meeting) return;
+
   const rsvpId = crypto.randomUUID();
 
   await execute(
@@ -117,8 +124,8 @@ export async function cancelRsvp(meetingId: string) {
   const member = await requireMember();
 
   await execute(
-    "DELETE FROM meeting_rsvps WHERE meeting_id = ? AND member_id = ?",
-    [meetingId, member.id]
+    "DELETE FROM meeting_rsvps WHERE meeting_id = ? AND member_id = ? AND org_id = ?",
+    [meetingId, member.id, member.orgId]
   );
 
   revalidatePath("/portal/meetings");

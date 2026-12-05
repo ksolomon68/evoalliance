@@ -1,9 +1,7 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/chambercore/public_html
-    - /usr/bin/rsync -av --delete --exclude='.git' --exclude='.next' --exclude='node_modules' ./ $DEPLOYPATH/
+    - export DEPLOYPATH=$HOME/alliance.evobrand.net
+    - /usr/bin/rsync -av --exclude='.git' --exclude='.next' --exclude='node_modules' --exclude='uploads' --exclude='.env.local' ./ $DEPLOYPATH/
     - /bin/mkdir -p $DEPLOYPATH/tmp
     - /bin/touch $DEPLOYPATH/tmp/restart.txt
-
-

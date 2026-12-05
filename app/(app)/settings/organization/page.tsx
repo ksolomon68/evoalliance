@@ -6,7 +6,11 @@ export default async function OrganizationSettingsPage() {
   const org = await getCurrentOrg();
 
   const fullOrg = org?.id
-    ? await queryOne<{ name: string; slug: string; primary_color: string | null }>(
+    ? await queryOne<{
+        name: string;
+        slug: string;
+        primary_color: string | null;
+      }>(
         "SELECT name, slug, primary_color FROM organizations WHERE id = ? LIMIT 1",
         [org.id]
       )
@@ -14,19 +18,21 @@ export default async function OrganizationSettingsPage() {
 
   return (
     <div>
-      <h1 className="font-display text-2xl font-bold text-off-white">
-        Organization Settings
+      <h1 className="font-display text-2xl font-bold text-white">
+        Alliance Configuration
       </h1>
-      <p className="mt-1 mb-6 text-sm text-text-muted">
-        Your chamber&apos;s public directory lives at{" "}
-        <code className="text-gold-light">/c/{fullOrg?.slug}</code>.
+      <p className="mt-1 mb-6 text-sm text-slate-300">
+        Public Business Network routes:{" "}
+        <code className="font-mono text-[#22C8E5]">/network</code> and{" "}
+        <code className="font-mono text-[#22C8E5]">/c/{fullOrg?.slug}</code>.
       </p>
       <OrganizationForm
-        defaultName={fullOrg?.name ?? ""}
-        defaultColor={fullOrg?.primary_color ?? "#C8942A"}
+        defaultName={fullOrg?.name ?? "EVOAlliance"}
+        defaultColor={fullOrg?.primary_color ?? "#003258"}
+        defaultRegion={org?.marketRegion ?? "Dallas-Fort Worth, TX"}
+        defaultAdvocacyEnabled={org?.advocacyEnabled ?? true}
         canEdit={org?.role === "owner" || org?.role === "admin"}
       />
     </div>
   );
 }
-

@@ -1,7 +1,4 @@
 import "server-only";
-import Stripe from "stripe";
+import { getStripeClientOrNull, isBillingSandboxed } from "@/lib/services/billing";
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, {
-  apiVersion: "2026-08-26.dahlia" as any,
-});
-
+export { getStripeClientOrNull, isBillingSandboxed };

@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { queryOne } from "@/lib/db/mysql";
 import { getCurrentUser } from "@/lib/auth/session";
-import { stripe } from "@/lib/stripe/client";
+import { getStripeClientOrNull, isBillingSandboxed } from "@/lib/stripe/client";
 
 export async function POST(request: NextRequest) {
   const { orgId } = await request.json();
@@ -9,6 +9,21 @@ export async function POST(request: NextRequest) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json({ error: "Not authenticated." }, { status: 401 });
+  }
+
+  if (isBillingSandboxed()) {
+    return NextResponse.json(
+      {
+        error:
+          "Stripe Customer Portal is sandboxed until EVOAlliance production billing credentials are activated.",
+      },
+      { status: 503 }
+    );
+  }
+
+  const stripe = getStripeClientOrNull();
+  if (!stripe) {
+    return NextResponse.json({ error: "Stripe not configured." }, { status: 503 });
   }
 
   const membership = await queryOne<{ role: string }>(
@@ -27,8 +42,8 @@ export async function POST(request: NextRequest) {
 
   if (!org?.stripe_customer_id) {
     return NextResponse.json(
-      { error: "No billing account yet — choose a plan first." },
-      { status: 400 },
+      { error: "No billing account linked yet." },
+      { status: 400 }
     );
   }
 

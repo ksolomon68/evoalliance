@@ -9,9 +9,13 @@ import type {
   OrgRole,
   PlanTier,
 } from "@/lib/types/database.types";
-import { CURRENT_ORG_COOKIE, AUTH_COOKIE_NAME } from "@/lib/auth/constants";
+import {
+  CURRENT_ORG_COOKIE,
+  AUTH_COOKIE_NAME,
+  DEFAULT_ORG_SLUG,
+} from "@/lib/auth/constants";
 
-export { CURRENT_ORG_COOKIE, AUTH_COOKIE_NAME };
+export { CURRENT_ORG_COOKIE, AUTH_COOKIE_NAME, DEFAULT_ORG_SLUG };
 
 export type AuthUser = {
   id: string;
@@ -25,13 +29,22 @@ export async function getCurrentUser(): Promise<AuthUser | null> {
   const sessionToken = cookieStore.get(AUTH_COOKIE_NAME)?.value;
   if (!sessionToken) return null;
 
-  const payload = verifyJwt<{ sub: string; email: string; fullName?: string; role?: string }>(sessionToken);
+  const payload = verifyJwt<{
+    sub: string;
+    email: string;
+    fullName?: string;
+    role?: string;
+  }>(sessionToken);
   if (!payload || !payload.sub) return null;
 
-  const user = await queryOne<{ id: string; email: string; full_name: string | null; role: string }>(
-    "SELECT id, email, full_name, role FROM users WHERE id = ?",
-    [payload.sub]
-  );
+  const user = await queryOne<{
+    id: string;
+    email: string;
+    full_name: string | null;
+    role: string;
+  }>("SELECT id, email, full_name, role FROM users WHERE id = ?", [
+    payload.sub,
+  ]);
 
   if (!user) return null;
 
@@ -49,6 +62,8 @@ export type CurrentOrg = {
   slug: string;
   planTier: PlanTier;
   memberLimit: number | null;
+  marketRegion: string;
+  advocacyEnabled: boolean;
   role: OrgRole;
 };
 
@@ -69,16 +84,27 @@ export async function getCurrentOrg(): Promise<CurrentOrg | null> {
   const match =
     memberships.find((m) => m.org_id === preferredOrgId) ?? memberships[0];
 
-  const org = await queryOne<{
+  let org: {
     id: string;
     name: string;
     slug: string;
     plan_tier: string;
     member_limit: number | null;
-  }>(
-    "SELECT id, name, slug, plan_tier, member_limit FROM organizations WHERE id = ?",
-    [match.org_id]
-  );
+    market_region?: string;
+    advocacy_enabled?: number | boolean;
+  } | null = null;
+
+  try {
+    org = await queryOne(
+      "SELECT id, name, slug, plan_tier, member_limit, market_region, advocacy_enabled FROM organizations WHERE id = ?",
+      [match.org_id]
+    );
+  } catch {
+    org = await queryOne(
+      "SELECT id, name, slug, plan_tier, member_limit FROM organizations WHERE id = ?",
+      [match.org_id]
+    );
+  }
 
   if (!org) return null;
 
@@ -88,6 +114,8 @@ export async function getCurrentOrg(): Promise<CurrentOrg | null> {
     slug: org.slug,
     planTier: org.plan_tier as PlanTier,
     memberLimit: org.member_limit,
+    marketRegion: org.market_region ?? "Dallas-Fort Worth, TX",
+    advocacyEnabled: org.advocacy_enabled === undefined ? true : Boolean(org.advocacy_enabled),
     role: match.role as OrgRole,
   };
 }
@@ -116,36 +144,82 @@ export async function requireRole(minimum: OrgRole) {
 export type CurrentMember = {
   id: string;
   orgId: string;
+  planId: string | null;
   businessName: string;
   contactName: string | null;
   email: string | null;
   phone: string | null;
+  category: string | null;
+  marketRegion: string;
+  isFounding: boolean;
   tier: MemberTier;
   status: MemberStatus;
   memberSince: string;
   orgName: string;
   orgSlug: string;
   primaryColor: string;
+  repRole: "primary" | "representative" | "billing";
 };
 
 export async function getCurrentMember(): Promise<CurrentMember | null> {
   const user = await getCurrentUser();
   if (!user) return null;
 
-  const member = await queryOne<{
+  let member: {
     id: string;
     org_id: string;
+    plan_id?: string | null;
     business_name: string;
     contact_name: string | null;
     email: string | null;
     phone: string | null;
+    category?: string | null;
+    market_region?: string | null;
+    is_founding?: number | boolean;
     tier: string;
     status: string;
     member_since: string | Date;
-  }>(
-    "SELECT id, org_id, business_name, contact_name, email, phone, tier, status, member_since FROM members WHERE user_id = ?",
-    [user.id]
-  );
+  } | null = null;
+
+  let repRole: "primary" | "representative" | "billing" = "primary";
+
+  try {
+    member = await queryOne(
+      `SELECT id, org_id, plan_id, business_name, contact_name, email, phone, category,
+              market_region, is_founding, tier, status, member_since
+       FROM members WHERE user_id = ?`,
+      [user.id]
+    );
+  } catch {
+    member = await queryOne(
+      "SELECT id, org_id, business_name, contact_name, email, phone, category, tier, status, member_since FROM members WHERE user_id = ?",
+      [user.id]
+    );
+  }
+
+  // Multi-representative fallback: check authorized business_representatives linked to user
+  if (!member) {
+    try {
+      const rep = await queryOne<{
+        member_id: string;
+        rep_role: "primary" | "representative" | "billing";
+      }>(
+        "SELECT member_id, rep_role FROM business_representatives WHERE user_id = ? LIMIT 1",
+        [user.id]
+      );
+      if (rep) {
+        repRole = rep.rep_role;
+        member = await queryOne(
+          `SELECT id, org_id, plan_id, business_name, contact_name, email, phone, category,
+                  market_region, is_founding, tier, status, member_since
+           FROM members WHERE id = ?`,
+          [rep.member_id]
+        );
+      }
+    } catch {
+      // business_representatives optional fallback
+    }
+  }
 
   if (!member) return null;
 
@@ -153,30 +227,35 @@ export async function getCurrentMember(): Promise<CurrentMember | null> {
     name: string;
     slug: string;
     primary_color: string;
-  }>(
-    "SELECT name, slug, primary_color FROM organizations WHERE id = ?",
-    [member.org_id]
-  );
+  }>("SELECT name, slug, primary_color FROM organizations WHERE id = ?", [
+    member.org_id,
+  ]);
 
   if (!org) return null;
 
-  const memberSinceStr = member.member_since instanceof Date
-    ? member.member_since.toISOString().split("T")[0]
-    : String(member.member_since);
+  const memberSinceStr =
+    member.member_since instanceof Date
+      ? member.member_since.toISOString().split("T")[0]
+      : String(member.member_since);
 
   return {
     id: member.id,
     orgId: member.org_id,
+    planId: member.plan_id ?? null,
     businessName: member.business_name,
     contactName: member.contact_name,
     email: member.email,
     phone: member.phone,
+    category: member.category ?? null,
+    marketRegion: member.market_region ?? "Dallas-Fort Worth, TX",
+    isFounding: Boolean(member.is_founding),
     tier: member.tier as MemberTier,
     status: member.status as MemberStatus,
     memberSince: memberSinceStr,
     orgName: org.name,
     orgSlug: org.slug,
     primaryColor: org.primary_color,
+    repRole,
   };
 }
 

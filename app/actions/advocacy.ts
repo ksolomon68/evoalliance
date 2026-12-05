@@ -152,6 +152,13 @@ export async function deleteOfficial(officialId: string) {
 
 export async function logAction(issueId: string) {
   const member = await requireMember();
+  const { queryOne } = await import("@/lib/db/mysql");
+  const issue = await queryOne<{ id: string }>(
+    "SELECT id FROM advocacy_issues WHERE id = ? AND org_id = ?",
+    [issueId, member.orgId]
+  );
+  if (!issue) return;
+
   const logId = crypto.randomUUID();
 
   await execute(

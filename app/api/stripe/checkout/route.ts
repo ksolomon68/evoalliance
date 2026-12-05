@@ -1,21 +1,34 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { queryOne, execute } from "@/lib/db/mysql";
 import { getCurrentUser } from "@/lib/auth/session";
-import { stripe } from "@/lib/stripe/client";
+import { getStripeClientOrNull, isBillingSandboxed } from "@/lib/stripe/client";
 import { PLANS } from "@/lib/stripe/plans";
 import type { PlanTier } from "@/lib/types/database.types";
 
 async function buildCheckoutUrl(
   _request: NextRequest,
   orgId: string,
-  tier: string,
+  tier: string
 ): Promise<{ url: string } | { error: string; status: number }> {
   const user = await getCurrentUser();
   if (!user) return { error: "Not authenticated.", status: 401 };
 
+  if (isBillingSandboxed()) {
+    return {
+      error:
+        "Billing is currently in EVOAlliance Sandbox Mode pending final membership pricing and Stripe configuration.",
+      status: 503,
+    };
+  }
+
+  const stripe = getStripeClientOrNull();
+  if (!stripe) {
+    return { error: "Stripe client is not configured.", status: 503 };
+  }
+
   const plan = PLANS[tier as PlanTier];
   if (!plan || !plan.selfServe || !plan.priceId) {
-    return { error: "Invalid plan.", status: 400 };
+    return { error: "Selected plan is not yet configured for online checkout.", status: 400 };
   }
 
   const membership = await queryOne<{ role: string }>(
@@ -39,13 +52,13 @@ async function buildCheckoutUrl(
     const customer = await stripe.customers.create({
       email: user.email,
       name: org.name,
-      metadata: { org_id: orgId },
+      metadata: { org_id: orgId, platform: "evoalliance" },
     });
     customerId = customer.id;
-    await execute(
-      "UPDATE organizations SET stripe_customer_id = ? WHERE id = ?",
-      [customerId, orgId]
-    );
+    await execute("UPDATE organizations SET stripe_customer_id = ? WHERE id = ?", [
+      customerId,
+      orgId,
+    ]);
   }
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -55,8 +68,8 @@ async function buildCheckoutUrl(
     line_items: [{ price: plan.priceId, quantity: 1 }],
     success_url: `${siteUrl}/dashboard?checkout=success`,
     cancel_url: `${siteUrl}/settings/billing?checkout=cancelled`,
-    metadata: { org_id: orgId },
-    subscription_data: { metadata: { org_id: orgId } },
+    metadata: { org_id: orgId, platform: "evoalliance" },
+    subscription_data: { metadata: { org_id: orgId, platform: "evoalliance" } },
   });
 
   if (!session.url) return { error: "Could not start checkout.", status: 500 };
@@ -73,7 +86,7 @@ export async function GET(request: NextRequest) {
   const result = await buildCheckoutUrl(request, orgId, tier);
   if ("error" in result) {
     return NextResponse.redirect(
-      new URL(`/dashboard?checkoutError=${encodeURIComponent(result.error)}`, request.url),
+      new URL(`/settings/billing?checkoutError=${encodeURIComponent(result.error)}`, request.url)
     );
   }
   return NextResponse.redirect(result.url);

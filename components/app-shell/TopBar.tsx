@@ -1,30 +1,37 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { UserMenu } from "./UserMenu";
-import type { PlanTier } from "@/lib/types/database.types";
+import type { OrgRole } from "@/lib/types/database.types";
 
-const PLAN_LABEL: Record<PlanTier, string> = {
-  starter: "Starter",
-  professional: "Professional",
-  enterprise: "Enterprise",
+const ROLE_LABEL: Record<OrgRole, string> = {
+  owner: "Alliance Executive",
+  admin: "Alliance Administrator",
+  staff: "Alliance Operations",
 };
 
 export function TopBar({
-  planTier,
+  role = "admin",
+  marketRegion = "Dallas-Fort Worth, TX",
   userEmail,
 }: {
-  planTier: PlanTier;
+  planTier?: string;
+  role?: OrgRole;
+  marketRegion?: string;
   userEmail: string;
 }) {
   return (
-    <header className="flex h-16 items-center justify-between border-b border-card-border bg-navy-mid px-6">
-      <div className="flex items-center gap-3">
-        <Badge tone="gold">{PLAN_LABEL[planTier]} Plan</Badge>
+    <header className="flex h-16 items-center justify-between border-b border-card-border bg-[#003258]/60 px-6 backdrop-blur-md">
+      <div className="flex flex-wrap items-center gap-3">
+        <Badge tone="cyan">{ROLE_LABEL[role]}</Badge>
+        <span className="hidden text-xs text-slate-300 sm:inline">
+          Market: <strong className="text-white">{marketRegion}</strong>
+        </span>
         <Link
-          href="/settings/billing"
-          className="text-xs text-text-dim hover:text-text-muted"
+          href="/network"
+          target="_blank"
+          className="hidden text-xs font-medium text-[#22C8E5] hover:underline md:inline"
         >
-          Manage billing
+          View Public Network ↗
         </Link>
       </div>
       <UserMenu userEmail={userEmail} />

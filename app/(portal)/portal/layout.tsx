@@ -9,9 +9,9 @@ export default async function PortalLayout({
   const member = await requireMember();
 
   return (
-    <div className="min-h-screen bg-navy">
+    <div className="min-h-screen bg-obsidian text-white">
       <PortalHeader orgName={member.orgName} businessName={member.businessName} />
-      <main className="mx-auto max-w-5xl p-6 md:p-8">{children}</main>
+      <main className="mx-auto max-w-7xl px-6 py-8">{children}</main>
     </div>
   );
 }
