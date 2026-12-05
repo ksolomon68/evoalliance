@@ -3,12 +3,12 @@
 import { removeTeamMember, revokeInvite } from "@/app/actions/team";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import type { Database } from "@/lib/types/database.types";
+import type { OrgMemberRow, OrgInviteRow } from "@/lib/types/database.types";
 
-type OrgMember = Database["public"]["Tables"]["org_members"]["Row"] & {
+type OrgMember = OrgMemberRow & {
   email: string;
 };
-type OrgInvite = Database["public"]["Tables"]["org_invites"]["Row"];
+type OrgInvite = OrgInviteRow;
 
 export function TeamRoster({
   members,

@@ -3,9 +3,8 @@
 import { useActionState } from "react";
 import { Button } from "@/components/ui/Button";
 import type { FormState } from "@/app/actions/members";
-import type { Database } from "@/lib/types/database.types";
+import type { MemberRow } from "@/lib/types/database.types";
 
-type MemberRow = Database["public"]["Tables"]["members"]["Row"];
 
 export function MemberForm({
   action,

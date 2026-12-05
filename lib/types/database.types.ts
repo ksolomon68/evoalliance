@@ -128,3 +128,69 @@ export type BusinessProfileRow = {
   privacy_controls_json: Record<string, VisibilityScope> | string | null;
   completeness_score: number;
 };
+
+// Shared values mirror the corresponding ENUM columns in schema_mysql.sql.
+export type MarketplaceKind = "deal" | "job";
+export type MarketplaceStatus = "pending" | "approved" | "archived";
+export type DocumentCategory = "governing" | "minutes" | "financial" | "policies" | "capability_statement" | "readiness_guide" | "other";
+export type CommitteeType = "executive" | "finance" | "committee";
+export type VoteStatus = "open" | "closed";
+export type IssueStatus = "urgent" | "watch" | "monitoring" | "resolved";
+export type OfficialLevel = "federal" | "state" | "local";
+export type InviteRole = "admin" | "staff" | "member";
+
+export type MemberRow = {
+  id: string;
+  org_id: string;
+  user_id: string | null;
+  business_name: string;
+  contact_name: string | null;
+  email: string | null;
+  phone: string | null;
+  category: string | null;
+  tier: MemberTier;
+  status: MemberStatus;
+  member_since: string;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+  plan_id: string | null;
+  market_region: string;
+  billing_interval: "monthly" | "annual" | "custom";
+  is_founding: number | boolean;
+  auto_renew: number | boolean;
+};
+
+export type DirectoryListingRow = {
+  id: string;
+  org_id: string;
+  member_id: string;
+  is_public: number | boolean;
+  description: string | null;
+  website_url: string | null;
+  address: string | null;
+  logo_url: string | null;
+  featured: number | boolean;
+  updated_at: string;
+};
+
+export type OrgMemberRow = {
+  id: string;
+  org_id: string;
+  user_id: string;
+  role: OrgRole;
+  created_at: string;
+};
+
+export type OrgInviteRow = {
+  id: string;
+  org_id: string;
+  email: string;
+  role: InviteRole;
+  token: string;
+  member_id: string | null;
+  invited_by: string | null;
+  accepted_at: string | null;
+  expires_at: string;
+  created_at: string;
+};

@@ -7,6 +7,8 @@ const CATEGORY_LABEL: Record<DocumentCategory, string> = {
   minutes: "Minutes",
   financial: "Financial",
   policies: "Policies",
+  capability_statement: "Capability Statement",
+  readiness_guide: "Readiness Guide",
   other: "Other",
 };
 
@@ -15,6 +17,8 @@ const CATEGORY_TONE: Record<DocumentCategory, "gold" | "teal" | "green" | "muted
   minutes: "teal",
   financial: "green",
   policies: "muted",
+  capability_statement: "teal",
+  readiness_guide: "green",
   other: "muted",
 };
 

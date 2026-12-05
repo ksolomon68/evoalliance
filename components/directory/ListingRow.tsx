@@ -4,9 +4,9 @@ import { useActionState, useState } from "react";
 import { updateListing, type FormState } from "@/app/actions/directory";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
-import type { Database } from "@/lib/types/database.types";
+import type { DirectoryListingRow } from "@/lib/types/database.types";
 
-type Listing = Database["public"]["Tables"]["directory_listings"]["Row"];
+type Listing = DirectoryListingRow;
 
 export function ListingRow({
   memberId,
@@ -54,7 +54,7 @@ export function ListingRow({
             <input
               type="checkbox"
               name="isPublic"
-              defaultChecked={listing.is_public}
+              defaultChecked={Boolean(listing.is_public)}
               className="accent-gold"
             />
             Show on public directory
@@ -63,7 +63,7 @@ export function ListingRow({
             <input
               type="checkbox"
               name="featured"
-              defaultChecked={listing.featured}
+              defaultChecked={Boolean(listing.featured)}
               className="accent-gold"
             />
             Feature this listing
