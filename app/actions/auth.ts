@@ -97,10 +97,19 @@ export async function joinAlliance(
   const d = parsed.data;
   const emailLower = d.email.toLowerCase();
 
-  const existingUser = await queryOne<{ id: string }>(
-    "SELECT id FROM users WHERE email = ?",
-    [emailLower]
-  );
+  let existingUser: { id: string } | null = null;
+  try {
+    existingUser = await queryOne<{ id: string }>(
+      "SELECT id FROM users WHERE email = ?",
+      [emailLower]
+    );
+  } catch (err: any) {
+    console.error("Join DB lookup failed:", err);
+    return {
+      error:
+        "Cannot connect to the EVOAlliance MySQL database. Verify MYSQL_HOST, MYSQL_DATABASE, MYSQL_USER, and MYSQL_PASSWORD in .env.local (and that schema_mysql.sql is imported).",
+    };
+  }
   if (existingUser) {
     return { error: "An account with this email address already exists. Please sign in." };
   }
@@ -285,10 +294,19 @@ export async function signup(
   const { chamberName, email, password, planTier } = parsed.data;
   const emailLower = email.toLowerCase();
 
-  const existingUser = await queryOne<{ id: string }>(
-    "SELECT id FROM users WHERE email = ?",
-    [emailLower]
-  );
+  let existingUser: { id: string } | null = null;
+  try {
+    existingUser = await queryOne<{ id: string }>(
+      "SELECT id FROM users WHERE email = ?",
+      [emailLower]
+    );
+  } catch (err: any) {
+    console.error("Admin setup DB lookup failed:", err);
+    return {
+      error:
+        "Cannot connect to the EVOAlliance MySQL database. Verify MYSQL_HOST, MYSQL_DATABASE, MYSQL_USER, and MYSQL_PASSWORD in .env.local (and that schema_mysql.sql is imported).",
+    };
+  }
 
   if (existingUser) {
     return { error: "An account with this email address already exists." };
