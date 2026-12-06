@@ -119,8 +119,8 @@ export default async function HomePage() {
       </nav>
 
       {/* 2. Introduction to EVOAlliance & 3. Why EVOAlliance Is Different */}
-      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+      <section className="network-intro px-6 py-20 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <div className="text-xs font-bold uppercase tracking-widest text-[#22C8E5]">
               The Intelligent Business Network
@@ -148,7 +148,7 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <Card className="border-[#22C8E5]/25 bg-[#06213B]">
+            <Card className="member-questions border-[#22C8E5]/25 bg-[#06213B]">
               <div className="text-xs font-bold uppercase tracking-wider text-[#22C8E5]">
                 Questions EVOAlliance Helps Every Member Answer
               </div>

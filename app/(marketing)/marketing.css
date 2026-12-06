@@ -74,3 +74,48 @@
 @media (max-width: 1050px) { .hero-layout { gap: 28px; } .hero-copy h1 { font-size: 3.5rem; } .hero-actions { gap: 18px; } .map-caption { font-size: 8px; padding: 18px; } .map-node { padding: 10px; } .map-node strong { font-size: 10px; } .map-node small { font-size: 8px; } .map-center > span:first-child { font-size: 6px; } .map-center > span:last-child { font-size: 8px; } .ecosystem-strip a { padding-left: 16px; } .ecosystem-strip a strong { font-size: 13px; } }
 @media (max-width: 800px) { .alliance-hero { padding: 52px 24px 0; } .hero-layout { grid-template-columns: 1fr; gap: 40px; } .hero-copy h1 { font-size: clamp(3rem, 9vw, 4.5rem); max-width: 640px; } .hero-copy > p { max-width: 600px; } .alliance-map { width: 100%; max-width: 520px; justify-self: center; } .map-center strong { font-size: 22px; } .map-center > span:first-child { font-size: 8px; } .map-node strong { font-size: 12px; } .map-node small { font-size: 9px; } .map-node { padding: 13px; } .hero-foundation { margin-top: 32px; } .ecosystem-strip { padding-inline: 24px; } .ecosystem-strip-inner { grid-template-columns: repeat(2, 1fr); } .ecosystem-label { grid-column: 1 / -1; padding-top: 22px; } .ecosystem-strip a { margin: 20px 0; } .alliance-home > section:not(.alliance-hero) { padding-block: 64px; } }
 @media (max-width: 480px) { .hero-copy h1 { font-size: clamp(2.5rem, 10.5vw, 3.2rem); } .hero-eyebrow { font-size: 8px; letter-spacing: .1em; } .hero-copy > p { font-size: 15px; } .hero-foundation { flex-direction: column; gap: 12px; font-size: 8px; } .map-caption { font-size: 7px; } .map-node { padding: 9px 7px; } .map-node strong { font-size: 9px; } .map-node > span, .map-node small { font-size: 7px; } .map-center strong { font-size: 16px; } .map-center > span:first-child { font-size: 6px; } .map-center > span:last-child { font-size: 7px; } .map-footer { padding: 16px; font-size: 9px; } .alliance-home .advantages-section .bg-card-bg { padding: 24px; } .alliance-home section > div > div > .flex.items-center.justify-between { flex-wrap: wrap; gap: 14px; } }
+
+/* Editorial contrast gives the public homepage a clearer reading rhythm. */
+.marketing-site header { border-bottom-color: #ffffff12; }
+.marketing-site header nav a { position: relative; padding-block: 10px; }
+.marketing-site header nav a[aria-current="page"]::after { content: ""; position: absolute; bottom: 0; left: 0; width: 18px; height: 2px; background: var(--evo-cyan); }
+.alliance-hero { padding-top: 96px; background: radial-gradient(ellipse at 90% 35%, #0b49634d, transparent 55%), #031120; }
+.hero-copy h1 { font-weight: 500; letter-spacing: -.055em; }
+.hero-copy h1 em { color: #75dfea; }
+.hero-copy > p { font-size: 17px; }
+.hero-eyebrow { font-size: 11px; }
+.hero-location { font-size: 12px; }
+.alliance-map { border-radius: 4px 28px 4px 28px; background: linear-gradient(145deg, #12375180, #03112090); box-shadow: 0 30px 80px #00000030; }
+.map-caption { padding-block: 25px; }
+.map-center { border-radius: 50%; aspect-ratio: 1; width: 35%; background: radial-gradient(circle at 30% 20%, #185370, #06263e 80%); }
+.map-center strong { font-size: clamp(16px, 1.5vw, 22px); }
+.map-node { background: #0b263c; border-radius: 6px; }
+.ecosystem-strip { background: #081d2e; }
+.ecosystem-strip a { margin-block: 30px; }
+.alliance-home .network-intro { background: #edf2f2; color: #102b3c; }
+.network-intro h2 { max-width: 540px; font-size: clamp(2.2rem, 3.5vw, 3.25rem); }
+.network-intro .text-white { color: #102b3c; }
+.network-intro .text-slate-300 { color: #465d6b; }
+.network-intro .text-\[\#22C8E5\] { color: #076b80; }
+.marketing-site .network-intro .bg-card-bg { background: transparent; border: 0; box-shadow: none; border-radius: 0; padding-inline: 0; }
+.network-intro .lg\:col-span-6:first-child .bg-card-bg { border-top: 1px solid #b9cdd2; }
+.marketing-site .network-intro .member-questions { padding: 32px; background: #fff; border: 1px solid #d6e1e4; border-radius: 4px 24px 4px 24px; box-shadow: 0 20px 50px #163e4910; }
+.network-intro .member-questions li { border: 0; border-bottom: 1px solid #e2eaec; border-radius: 0; background: transparent; padding: 13px 0; }
+.network-intro .member-questions li:last-child { border-bottom: 0; }
+.alliance-home .advantages-section { background: #051b2c; }
+.alliance-home .advantages-section .bg-card-bg { border: 0; border-top: 1px solid #4f8195; border-radius: 0; background: transparent; box-shadow: none; padding: 28px 0 0; }
+.alliance-home .advantages-section .grid { gap: 40px; }
+.alliance-home .advantages-section h2 { max-width: 700px; font-size: clamp(2rem, 3.2vw, 2.8rem); }
+.alliance-home > section:last-child { padding-block: 120px; }
+.marketing-site footer { border-top-color: #ffffff15; }
+@media (max-width: 800px) {
+  .alliance-hero { padding-top: 56px; }
+  .hero-copy > p { font-size: 16px; }
+  .map-center strong { font-size: 20px; }
+  .alliance-home > section:last-child { padding-block: 72px; }
+}
+@media (max-width: 480px) {
+  .hero-eyebrow { font-size: 9px; }
+  .map-center strong { font-size: 15px; }
+  .marketing-site .network-intro .member-questions { padding: 24px; }
+}

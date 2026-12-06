@@ -10,8 +10,7 @@ const heightClasses: Record<Size, string> = {
 };
 
 /**
- * Renders the untouched official EVOAlliance logo (`/evoalliance-logo.png`, 807x120)
- * with exact aspect-ratio preservation (`w-auto`) and `unoptimized` pixel fidelity.
+ * Preserves the official artwork and blends its black matte into dark brand surfaces.
  */
 export function EvoBrandLogo({
   size = "md",
@@ -24,7 +23,7 @@ export function EvoBrandLogo({
 }) {
   const badge = (
     <span
-      className={`inline-flex items-center rounded-lg border border-white/10 bg-black px-3 py-1.5 shadow-sm ${className}`}
+      className={`inline-flex max-w-full items-center mix-blend-screen ${className}`}
     >
       <Image
         src="/evoalliance-logo.png"
@@ -32,8 +31,8 @@ export function EvoBrandLogo({
         width={807}
         height={120}
         unoptimized
-        priority
-        className={`${heightClasses[size]} w-auto select-none object-contain`}
+        loading="eager"
+        className={`${heightClasses[size]} max-w-full w-auto select-none object-contain`}
       />
     </span>
   );
