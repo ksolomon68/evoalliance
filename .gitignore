@@ -3,13 +3,13 @@
 # dependencies
 node_modules
 node_modules/
-.next/
 tmp/
 out/
 build/
 
-# next.js build output
-.next/
+# next.js build cache (keep compiled .next/ tracked for cPanel NPROC-free deploys)
+.next/cache/
+.next/trace
 
 # misc
 .DS_Store

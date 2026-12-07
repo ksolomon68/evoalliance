@@ -1,0 +1,1 @@
+"use strict";exports.id=5128,exports.ids=[5128],exports.modules={25128:(a,b,c)=>{c.d(b,{H9:()=>f,WQ:()=>g,hasRole:()=>e});let d={staff:1,admin:2,owner:3};function e(a,b){return!!a&&d[a]>=d[b]}function f(a){return e(a,"admin")}function g(a){return e(a,"staff")}}};
