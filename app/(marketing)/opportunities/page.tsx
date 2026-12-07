@@ -64,7 +64,7 @@ export default async function PublicOpportunitiesPage() {
               rel="noopener noreferrer"
               className="font-semibold text-[#22C8E5] underline"
             >
-              EVOGovCon
+              EVOGOVCON
             </a>
             .
           </p>
@@ -131,7 +131,7 @@ export default async function PublicOpportunitiesPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white hover:border-[#22C8E5]"
               >
-                Explore EVOGovCon ↗
+                Explore EVOGOVCON ↗
               </a>
             </div>
           </Card>

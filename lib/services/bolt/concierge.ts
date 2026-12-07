@@ -1,6 +1,6 @@
 export type BoltPillarAction = {
   pillar: "CONNECT" | "COMPETE" | "EVOLVE" | "EXECUTE";
-  division: "EVOALLIANCE" | "EVOGovCon" | "EVOBRAND AI" | "EVOCore";
+  division: "EVOALLIANCE" | "EVOGOVCON" | "EVOBRAND AI" | "EVOCORE";
   headline: string;
   rationale: string;
   actionLabel: string;
@@ -97,15 +97,15 @@ export function buildBoltRecommendations(
     });
   }
 
-  // 2. COMPETE | EVOGovCon
+  // 2. COMPETE | EVOGOVCON
   if (wantsGovCon) {
     recommendations.push({
       pillar: "COMPETE",
-      division: "EVOGovCon",
+      division: "EVOGOVCON",
       headline: "Accelerate Government Contracting & Teaming Readiness",
       rationale:
-        "Ensure NAICS codes, certifications (HUB, 8(a), WOSB, SDVOSB, MBE), and your Capability Statement are populated on EVOALLIANCE for prime-sub teaming, then use EVOGovCon for live solicitation intelligence.",
-      actionLabel: "Open EVOGovCon",
+        "Ensure NAICS codes, certifications (HUB, 8(a), WOSB, SDVOSB, MBE), and your Capability Statement are populated on EVOALLIANCE for prime-sub teaming, then use EVOGOVCON for live solicitation intelligence.",
+      actionLabel: "Open EVOGOVCON",
       actionUrl: "https://evogovcon.com/",
       external: true,
     });
@@ -124,15 +124,15 @@ export function buildBoltRecommendations(
     });
   }
 
-  // 4. EXECUTE | EVOCore
+  // 4. EXECUTE | EVOCORE
   if (wantsAutomation) {
     recommendations.push({
       pillar: "EXECUTE",
-      division: "EVOCore",
+      division: "EVOCORE",
       headline: "Reduce Administrative Overhead via Intelligent Automation",
       rationale:
-        "EVOCore designs custom AI agents, proposal/estimating intake pipelines, compliance trackers, and system integrations to eliminate repetitive operational bottlenecks.",
-      actionLabel: "Request EVOCore Architecture Brief",
+        "EVOCORE designs custom AI agents, proposal/estimating intake pipelines, compliance trackers, and system integrations to eliminate repetitive operational bottlenecks.",
+      actionLabel: "Request EVOCORE Architecture Brief",
       actionUrl: "/contact?topic=evocore",
     });
   }

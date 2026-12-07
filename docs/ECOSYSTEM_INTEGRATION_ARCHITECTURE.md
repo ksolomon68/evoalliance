@@ -17,9 +17,9 @@ flowchart TB
 
     subgraph Ecosystem["EVOBRAND ONE — The Intelligent Business Ecosystem"]
         Connect["CONNECT | EVOALLIANCE\nStrategic Networking, Business Profiles,\nMatchmaking, Referrals & Opportunity Center"]
-        Compete["COMPETE | EVOGovCon\nhttps://evogovcon.com/\nProcurement Intelligence, Solicitation Matching,\nTeaming & Contract Readiness"]
+        Compete["COMPETE | EVOGOVCON\nhttps://evogovcon.com/\nProcurement Intelligence, Solicitation Matching,\nTeaming & Contract Readiness"]
         Evolve["EVOLVE | EVOBRAND AI\nhttps://evobrandai.com/\nExecutive AI Education, Governance,\nWorkforce Readiness & Implementation"]
-        Execute["EXECUTE | EVOCore\nCustom Software, AI Agents,\nIntelligent Automation & System Integrations"]
+        Execute["EXECUTE | EVOCORE\nCustom Software, AI Agents,\nIntelligent Automation & System Integrations"]
     end
 
     Bolt <-->|"REST / Signed Webhooks\nConsent-Scoped"| Connect
@@ -33,10 +33,10 @@ flowchart TB
 ```
 
 ### Non-Negotiable Architectural Guardrails
-1. **100% Standalone Operational Autonomy:** EVOALLIANCE must boot, authenticate users, onboard members, match businesses, manage events/opportunities, and process memberships with **zero runtime database or network dependency** on EVOGovCon, EVOBRAND AI, or EVOCore.
+1. **100% Standalone Operational Autonomy:** EVOALLIANCE must boot, authenticate users, onboard members, match businesses, manage events/opportunities, and process memberships with **zero runtime database or network dependency** on EVOGOVCON, EVOBRAND AI, or EVOCORE.
 2. **Zero Shared Database Coupling:** Cross-platform communication occurs strictly over versioned, authenticated HTTPS APIs (`/api/v1/ecosystem/*`) and signed webhook envelopes — never via cross-database SQL queries.
 3. **Explicit Member Consent (`Privacy-by-Design`):** Cross-platform profile sharing, readiness sharing, and Bolt data retrieval require granular, revocable member consent logged in `ecosystem_consents` and audited in `audit_logs`.
-4. **Honest Capability Representation:** Where live API endpoints on EVOGovCon (`https://evogovcon.com/`), EVOBRAND AI (`https://evobrandai.com/`), EVOCore, or Bolt's LLM gateway are not yet connected, EVOALLIANCE uses documented adapter interfaces (`NullAdapter` / curated deep-link pathways) and **never fabricates live AI responses or claims an unconfigured external sync is live**.
+4. **Honest Capability Representation:** Where live API endpoints on EVOGOVCON (`https://evogovcon.com/`), EVOBRAND AI (`https://evobrandai.com/`), EVOCORE, or Bolt's LLM gateway are not yet connected, EVOALLIANCE uses documented adapter interfaces (`NullAdapter` / curated deep-link pathways) and **never fabricates live AI responses or claims an unconfigured external sync is live**.
 
 ---
 
@@ -47,7 +47,7 @@ Without altering local standalone authentication today, EVOALLIANCE's identity l
 | Capability | Phase 2–3 Standalone Readiness | Future Approved Ecosystem Activation |
 |---|---|---|
 | **User Identity (`users`)** | Local email + `scrypt` password + `evo_session` JWT; add `ecosystem_user_id VARCHAR(64) NULL UNIQUE` | Link to central EVOBRAND ONE OIDC `sub` claim (`sso.evobrandone.com` or approved IdP) |
-| **Shared Business Identity (`business_profiles`)** | Canonical `ecosystem_business_id` UUID + UEI / DUNS / EIN(hashed) / NAICS / verified domain | Allows a DFW company on EVOALLIANCE to link its EVOGovCon contractor profile without re-entering NAICS, certifications, or capability statements |
+| **Shared Business Identity (`business_profiles`)** | Canonical `ecosystem_business_id` UUID + UEI / DUNS / EIN(hashed) / NAICS / verified domain | Allows a DFW company on EVOALLIANCE to link its EVOGOVCON contractor profile without re-entering NAICS, certifications, or capability statements |
 | **Cross-Platform Entitlements** | `membership_plans.entitlements_json` includes an `ecosystem_benefits` namespace (e.g., `evogovcon_tier_credit`, `evobrand_ai_seat_discount`, `evocore_consultation_credit`) | Signed `/api/v1/ecosystem/entitlements/verify` endpoint lets sibling platforms verify active EVOALLIANCE membership status with member consent |
 
 ---
@@ -66,21 +66,21 @@ Two dedicated tables govern cross-platform trust:
 
 ## 4. Documented Cross-Division Integration Interfaces (`lib/ecosystem/ports.ts`)
 
-### 4.1 `COMPETE | EVOGovCon` (`https://evogovcon.com/`)
-- **Boundary:** EVOALLIANCE does **not** duplicate EVOGovCon's full SAM.gov / state / municipal procurement intelligence engine. Instead, EVOALLIANCE captures GovCon readiness, NAICS codes, certifications (`8(a)`, `HUBZone`, `Texas HUB`, `WOSB`, `SDVOSB`, `MBE/DBE`), capability statements, and **subcontracting / teaming partner discovery**.
+### 4.1 `COMPETE | EVOGOVCON` (`https://evogovcon.com/`)
+- **Boundary:** EVOALLIANCE does **not** duplicate EVOGOVCON's full SAM.gov / state / municipal procurement intelligence engine. Instead, EVOALLIANCE captures GovCon readiness, NAICS codes, certifications (`8(a)`, `HUBZone`, `Texas HUB`, `WOSB`, `SDVOSB`, `MBE/DBE`), capability statements, and **subcontracting / teaming partner discovery**.
 - **Prepared Interface (`GovConIntegrationPort`):**
-  - *Inbound Webhook (`POST /api/v1/ecosystem/evogovcon/opportunities`):* HMAC-SHA256 signed endpoint allowing EVOGovCon (or Alliance curators) to publish high-priority GovCon teaming/contract summaries into EVOALLIANCE's `opportunities` table (`source_type = 'evogovcon'`), linking directly to `https://evogovcon.com/` for full solicitation intelligence.
-  - *Outbound Handoff:* Deep-link generator passing NAICS & certification filters (with user consent) to EVOGovCon procurement search and teaming workflows.
+  - *Inbound Webhook (`POST /api/v1/ecosystem/evogovcon/opportunities`):* HMAC-SHA256 signed endpoint allowing EVOGOVCON (or Alliance curators) to publish high-priority GovCon teaming/contract summaries into EVOALLIANCE's `opportunities` table (`source_type = 'evogovcon'`), linking directly to `https://evogovcon.com/` for full solicitation intelligence.
+  - *Outbound Handoff:* Deep-link generator passing NAICS & certification filters (with user consent) to EVOGOVCON procurement search and teaming workflows.
 
 ### 4.2 `EVOLVE | EVOBRAND AI` (`https://evobrandai.com/`)
 - **Boundary:** EVOBRAND AI delivers applied AI executive education, governance frameworks, and workforce implementation cohorts.
 - **Prepared Interface (`AiEducationIntegrationPort`):**
   - Curated catalog table (`ecosystem_programs`) synced via signed API or admin curation, matching a member's **AI Readiness Assessment** gaps (e.g., *AI Policy & Governance*, *Executive AI Literacy*, *Prompt & Workflow Operations*) to specific EVOBRAND AI programs at `https://evobrandai.com/`.
 
-### 4.3 `EXECUTE | EVOCore`
-- **Boundary:** EVOCore delivers custom software, AI agents, intelligent automation, and system integrations.
+### 4.3 `EXECUTE | EVOCORE`
+- **Boundary:** EVOCORE delivers custom software, AI agents, intelligent automation, and system integrations.
 - **Prepared Interface (`AutomationIntegrationPort`):**
-  - Structured **Operational & Technology Needs Intake** inside EVOALLIANCE when a member identifies bottlenecks (e.g., *"manual proposal drafting"*, *"CRM/ERP disconnection"*, *"administrative back-office overload"*). With explicit member action, generates a structured diagnostic brief ready for an EVOCore solution architect.
+  - Structured **Operational & Technology Needs Intake** inside EVOALLIANCE when a member identifies bottlenecks (e.g., *"manual proposal drafting"*, *"CRM/ERP disconnection"*, *"administrative back-office overload"*). With explicit member action, generates a structured diagnostic brief ready for an EVOCORE solution architect.
 
 ---
 
@@ -112,9 +112,9 @@ flowchart LR
 1. **Authorization & Scope Check:** Verifies authenticated `member_id` and `org_id`, loads only the member's own profile plus `public` / `members_only` Alliance data permitted by privacy settings.
 2. **Structured Multi-Pillar Resolution (`BoltRecommendationBundle`):**
    - **CONNECT (EVOALLIANCE):** Queries complementary Alliance members (e.g., bonding/surety specialists, commercial estimators, certified `HUB`/`SDVOSB` construction teaming partners in DFW) with transparent match reasons + relevant construction/subcontracting listings in the Opportunity Center.
-   - **COMPETE (EVOGovCon):** Checks if the member has NAICS `236/237/238`, capability statement, and GovCon certifications populated; surfaces missing readiness steps and links to EVOGovCon (`https://evogovcon.com/`) for live procurement tracking.
+   - **COMPETE (EVOGOVCON):** Checks if the member has NAICS `236/237/238`, capability statement, and GovCon certifications populated; surfaces missing readiness steps and links to EVOGOVCON (`https://evogovcon.com/`) for live procurement tracking.
    - **EVOLVE (EVOBRAND AI):** Recommends executive AI readiness & construction operations training modules via `https://evobrandai.com/`.
-   - **EXECUTE (EVOCore):** Identifies administrative automation opportunities (estimating intake, subcontractor compliance tracking, invoice/RFI workflows) and offers a consent-gated consultation request with EVOCore.
+   - **EXECUTE (EVOCORE):** Identifies administrative automation opportunities (estimating intake, subcontractor compliance tracking, invoice/RFI workflows) and offers a consent-gated consultation request with EVOCORE.
 3. **Strict Anti-Fabrication Policy:**
    - In **Deterministic Concierge Mode** (Phase 3/4 default prior to external LLM provisioning), Bolt clearly labels itself as **EVOALLIANCE Guided Concierge (Structured Intelligence Mode)** — executing real database queries for matches, profile gaps, events, and opportunities without pretending to be a freeform generative LLM.
    - Once an approved LLM API credential (`BOLT_LLM_PROVIDER` / `BOLT_API_KEY`) is configured in Phase 4, generative synthesis grounds 100% of citations in verified tool outputs (`tool-grounded RAG`), never inventing members, contracts, or capabilities.

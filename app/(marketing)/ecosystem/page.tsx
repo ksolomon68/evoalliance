@@ -42,7 +42,7 @@ export default function EcosystemPage() {
             Pillar 02 · COMPETE
           </div>
           <h2 className="mt-2 font-display text-2xl font-bold text-white">
-            EVOGovCon
+            EVOGOVCON
           </h2>
           <p className="mt-2 text-sm text-slate-300">
             Government contracting, procurement intelligence, workforce connections, prime/subcontractor teaming opportunities, and contract readiness.
@@ -54,7 +54,7 @@ export default function EcosystemPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white hover:border-[#22C8E5]"
             >
-              Launch EVOGovCon.com ↗
+              Launch EVOGOVCON.com ↗
             </a>
           </div>
         </Card>
@@ -86,7 +86,7 @@ export default function EcosystemPage() {
             Pillar 04 · EXECUTE
           </div>
           <h2 className="mt-2 font-display text-2xl font-bold text-white">
-            EVOCore
+            EVOCORE
           </h2>
           <p className="mt-2 text-sm text-slate-300">
             Custom software development, enterprise AI agents, intelligent workflow automation, business process optimization, system integrations, and digital transformation.
@@ -98,10 +98,10 @@ export default function EcosystemPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white hover:border-[#22C8E5]"
             >
-              Launch EVOCore ↗
+              Launch EVOCORE ↗
             </a>
             <ButtonLink href="/contact?topic=evocore" size="sm" variant="outline">
-              Inquire About EVOCore →
+              Inquire About EVOCORE →
             </ButtonLink>
           </div>
         </Card>
@@ -114,7 +114,7 @@ export default function EcosystemPage() {
           Consent-Gated Intelligence Connecting All Four Divisions
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-200">
-          Bolt is engineered as a modular intelligence layer with strict role-based access control and member-controlled data sharing. Whether you need DFW subcontracting partners via EVOALLIANCE, procurement readiness via EVOGovCon, executive AI training via EVOBRAND AI, or operational automation via EVOCore, Bolt synthesizes actionable next steps grounded in verified platform records.
+          Bolt is engineered as a modular intelligence layer with strict role-based access control and member-controlled data sharing. Whether you need DFW subcontracting partners via EVOALLIANCE, procurement readiness via EVOGOVCON, executive AI training via EVOBRAND AI, or operational automation via EVOCORE, Bolt synthesizes actionable next steps grounded in verified platform records.
         </p>
       </Card>
     </div>

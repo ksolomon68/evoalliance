@@ -35,7 +35,7 @@ export default async function OpportunityAdminPage() {
           Opportunity Center Moderation &amp; Publishing
         </h1>
         <p className="mt-1 text-sm text-slate-300">
-          Review member-submitted opportunities and publish curated EVOALLIANCE or EVOGovCon opportunities.
+          Review member-submitted opportunities and publish curated EVOALLIANCE or EVOGOVCON opportunities.
         </p>
       </div>
 

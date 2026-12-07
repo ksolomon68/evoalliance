@@ -47,7 +47,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-white"
                 >
-                  COMPETE · EVOGovCon ↗
+                  COMPETE · EVOGOVCON ↗
                 </a>
               </li>
               <li>
@@ -67,7 +67,7 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-white"
                 >
-                  EXECUTE · EVOCore ↗
+                  EXECUTE · EVOCORE ↗
                 </a>
               </li>
               <li>

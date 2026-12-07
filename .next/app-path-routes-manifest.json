@@ -66,10 +66,10 @@
   "/(marketing)/contact/page": "/contact",
   "/(marketing)/events-calendar/page": "/events-calendar",
   "/(marketing)/join/page": "/join",
-  "/(marketing)/ecosystem/page": "/ecosystem",
-  "/(marketing)/membership/page": "/membership",
   "/(marketing)/network/page": "/network",
+  "/(marketing)/membership/page": "/membership",
   "/(marketing)/opportunities/page": "/opportunities",
   "/(marketing)/resources/page": "/resources",
+  "/(marketing)/ecosystem/page": "/ecosystem",
   "/(marketing)/page": "/"
 }

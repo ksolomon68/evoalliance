@@ -27,7 +27,7 @@ export function EvoBrandLogo({
       className={`inline-flex max-w-full items-center ${className}`}
     >
       <Image
-        src="/evoalliance-logo.png"
+        src="/evoalliance-logo-2026.png"
         alt="EVOALLIANCE — The Intelligent Business Network"
         width={1000}
         height={197}

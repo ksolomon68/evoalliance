@@ -38,10 +38,10 @@ const GUIDED_SCENARIOS: GuidedScenario[] = [
       },
       {
         pillar: "COMPETE",
-        division: "EVOGovCon",
+        division: "EVOGOVCON",
         recommendation:
           "Access government procurement intelligence, solicitation readiness checklists, and teaming partner alignment.",
-        actionLabel: "Explore EVOGovCon",
+        actionLabel: "Explore EVOGOVCON",
         actionHref: "https://evogovcon.com/",
         external: true,
       },
@@ -56,10 +56,10 @@ const GUIDED_SCENARIOS: GuidedScenario[] = [
       },
       {
         pillar: "EXECUTE",
-        division: "EVOCore",
+        division: "EVOCORE",
         recommendation:
           "Evaluate intelligent automation for bid intake, subcontractor compliance tracking, RFI routing, and back-office invoicing.",
-        actionLabel: "View EVOCore Capabilities",
+        actionLabel: "View EVOCORE Capabilities",
         actionHref: "https://evobrand.net/evocore/",
         external: true,
       },
@@ -95,7 +95,7 @@ const GUIDED_SCENARIOS: GuidedScenario[] = [
     prompt:
       "How can our executive team assess AI readiness and modernize operations safely?",
     summary:
-      "Structured readiness pathway across EVOALLIANCE, EVOBRAND AI, and EVOCore:",
+      "Structured readiness pathway across EVOALLIANCE, EVOBRAND AI, and EVOCORE:",
     pillars: [
       {
         pillar: "CONNECT",
@@ -116,10 +116,10 @@ const GUIDED_SCENARIOS: GuidedScenario[] = [
       },
       {
         pillar: "EXECUTE",
-        division: "EVOCore",
+        division: "EVOCORE",
         recommendation:
           "Scope custom AI agents, CRM/ERP integrations, and process automation tailored to your operational bottlenecks.",
-        actionLabel: "Request EVOCore Brief",
+        actionLabel: "Request EVOCORE Brief",
         actionHref: "/contact?topic=evocore",
       },
     ],
@@ -178,9 +178,9 @@ export function BoltConciergeWidget() {
                   <Badge tone="cyan">Transparent Rules Mode</Badge>
                 </div>
                 Bolt connects <strong>CONNECT (EVOALLIANCE)</strong>,{" "}
-                <strong>COMPETE (EVOGovCon)</strong>,{" "}
+                <strong>COMPETE (EVOGOVCON)</strong>,{" "}
                 <strong>EVOLVE (EVOBRAND AI)</strong>, and{" "}
-                <strong>EXECUTE (EVOCore)</strong>. Select a strategic objective below or open your{" "}
+                <strong>EXECUTE (EVOCORE)</strong>. Select a strategic objective below or open your{" "}
                 <Link href="/portal/bolt" className="font-semibold text-[#22C8E5] underline">
                   authenticated Hub Concierge
                 </Link>{" "}

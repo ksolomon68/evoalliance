@@ -340,7 +340,7 @@ export default async function BusinessIntelligenceHubPage() {
                 Relevant Business &amp; GovCon Opportunities
               </h2>
               <p className="text-xs text-slate-400">
-                Active RFPs, subcontracting, partnerships, and curated EVOGovCon alerts.
+                Active RFPs, subcontracting, partnerships, and curated EVOGOVCON alerts.
               </p>
             </div>
             <Link
@@ -387,7 +387,7 @@ export default async function BusinessIntelligenceHubPage() {
                   rel="noopener noreferrer"
                   className="font-semibold text-[#22C8E5] underline"
                 >
-                  EVOGovCon
+                  EVOGOVCON
                 </a>
                 .
               </div>
@@ -431,7 +431,7 @@ export default async function BusinessIntelligenceHubPage() {
             Business &amp; AI Readiness
           </h3>
           <p className="mt-2 text-xs leading-relaxed text-slate-300">
-            Benchmark your GovCon readiness, AI governance maturity, and operational bottlenecks — with connected pathways to EVOBRAND AI and EVOCore.
+            Benchmark your GovCon readiness, AI governance maturity, and operational bottlenecks — with connected pathways to EVOBRAND AI and EVOCORE.
           </p>
           <Link
             href="/portal/readiness"

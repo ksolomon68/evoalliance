@@ -65,7 +65,7 @@ export default async function PortalOpportunitiesPage({
           rel="noopener noreferrer"
           className="text-xs font-semibold text-[#22C8E5] hover:underline"
         >
-          Full GovCon Intelligence on EVOGovCon ↗
+          Full GovCon Intelligence on EVOGOVCON ↗
         </a>
       </div>
 

@@ -56,7 +56,7 @@ Before modifying a single line of application code, we will enforce strict physi
    - Upgrade `/network` and `/portal/network` with capability, NAICS, certification, industry, and DFW/geography filtering.
    - Build `lib/services/matchmaking.ts` deterministic compatibility engine with transparent *"Why You Matched"* explanations, connection/partnership requests, saved profiles, Strategic Referral tracking (`/portal/referrals`), and opt-in Private Business Messaging (`/portal/messages`).
 4. **Step 3.4 — Business Opportunity Center & Enhanced Events (`005_opportunity_center_and_events_expansion.sql`):**
-   - Transform `/marketplace` into the 12-category **Business Opportunity Center** with source badges (`Member`, `Alliance`, `EVOGovCon`), expiration, saved opportunities, and admin moderation.
+   - Transform `/marketplace` into the 12-category **Business Opportunity Center** with source badges (`Member`, `Alliance`, `EVOGOVCON`), expiration, saved opportunities, and admin moderation.
    - Enhance `/events` with 12 executive/workshop event formats, virtual/hybrid support, capacity enforcement, attendance tracking, `.ics` export, and sponsorship linking.
 5. **Step 3.5 — Business Intelligence Hub & Executive Analytics:**
    - Launch the redesigned `/portal` **Business Intelligence Hub** and upgraded `/dashboard` + `/analytics` **Executive Intelligence Console** (strictly distinguishing verified metrics from self-reported outcomes).
@@ -64,7 +64,7 @@ Before modifying a single line of application code, we will enforce strict physi
 ### Phase 4: Intelligence & EVOBRAND ONE Ecosystem Integration
 *Objective: Activate readiness assessments, modular Bolt AI Business Concierge, and secure EVOBRAND ONE interoperability interfaces.*
 1. **Step 4.1 — Business, GovCon & AI Readiness Assessments (`006_readiness_bolt_and_ecosystem.sql`):**
-   - Build structured readiness diagnostics generating personalized Next Best Actions across EVOALLIANCE, EVOGovCon (`https://evogovcon.com/`), EVOBRAND AI (`https://evobrandai.com/`), and EVOCore.
+   - Build structured readiness diagnostics generating personalized Next Best Actions across EVOALLIANCE, EVOGOVCON (`https://evogovcon.com/`), EVOBRAND AI (`https://evobrandai.com/`), and EVOCORE.
 2. **Step 4.2 — Bolt Modular Intelligence Layer:**
    - Replace `AssistantWidget` with the RBAC-enforced, consent-aware **Bolt Concierge** slide-over drawer and Hub card (operating transparently in Guided Structured Intelligence Mode out-of-the-box, with pluggable LLM provider adapter ready for approved credentials).
 3. **Step 4.3 — EVOBRAND ONE Integration Interfaces:**

@@ -26,8 +26,8 @@ EVOALLIANCE is engineered around measurable commercial outcomes. Every screen, d
 | 3 | **Who can help my business grow?** | Verified capability search, advisory/mentor discovery, and curated introductions across DFW and national cohorts |
 | 4 | **What organizations need my capabilities?** | Demand-to-capability matching (NAICS codes, certifications, core capabilities, supplier/vendor requirements) |
 | 5 | **What strategic partnerships should I pursue?** | Teaming & Joint Venture listings, complementary capability pairing, and referral tracking |
-| 6 | **What resources can improve my business readiness?** | Business & AI Readiness Insights, Document Vault playbooks, workshops, and **EVOLVE (EVOBRAND AI)** / **COMPETE (EVOGovCon)** pathways |
-| 7 | **How can I leverage AI and technology to operate more effectively?** | **Bolt AI Business Concierge** modular interface, AI readiness assessments, and **EXECUTE (EVOCore)** automation pathways |
+| 6 | **What resources can improve my business readiness?** | Business & AI Readiness Insights, Document Vault playbooks, workshops, and **EVOLVE (EVOBRAND AI)** / **COMPETE (EVOGOVCON)** pathways |
+| 7 | **How can I leverage AI and technology to operate more effectively?** | **Bolt AI Business Concierge** modular interface, AI readiness assessments, and **EXECUTE (EVOCORE)** automation pathways |
 
 ---
 
@@ -135,8 +135,8 @@ flowchart TD
 6. **Strategic Partnership Opportunities:** Teaming, subcontracting, joint ventures, and supplier/vendor alignment.
 7. **Featured Business Members:** Live query from `directory_listings` (`featured = 1 AND is_public = 1`); displays clearly labeled `[Placeholder — Founding Member Spotlight]` cards only when zero live featured records exist, never fabricated companies presented as real members.
 8. **Upcoming Alliance Events:** Live feed of public upcoming events (executive roundtables, matchmaking sessions, GovCon & AI workshops) or clearly labeled schedule placeholder.
-9. **Government Contracting Opportunities (`COMPETE | EVOGovCon`):** Bridge section highlighting procurement readiness and direct pathway to `https://evogovcon.com/`.
-10. **AI Education & Business Transformation (`EVOLVE | EVOBRAND AI` & `EXECUTE | EVOCore`):** Executive AI governance, workforce readiness (`https://evobrandai.com/`), and operational automation.
+9. **Government Contracting Opportunities (`COMPETE | EVOGOVCON`):** Bridge section highlighting procurement readiness and direct pathway to `https://evogovcon.com/`.
+10. **AI Education & Business Transformation (`EVOLVE | EVOBRAND AI` & `EXECUTE | EVOCORE`):** Executive AI governance, workforce readiness (`https://evobrandai.com/`), and operational automation.
 11. **The EVOBRAND ONE Ecosystem:** Interactive four-pillar architecture (`CONNECT`, `COMPETE`, `EVOLVE`, `EXECUTE`).
 12. **Meet Bolt — Unified AI Business Concierge:** Architectural preview of Bolt's role across EVOBRAND ONE (transparently labeled as upcoming/beta concierge capability where live LLM endpoints are not yet connected).
 13. **Founding Membership Opportunities & Closing CTA:** Dallas–Fort Worth Founding Member cohort callout + `Join the Alliance` CTA.
@@ -165,7 +165,7 @@ flowchart TB
     subgraph SecondaryGrid["Engagement & Readiness Strip (3-Column)"]
         EventsWidget["Upcoming Alliance Events & My RSVPs"]
         ReferralsWidget["Strategic Referrals & Connection Requests"]
-        ReadinessWidget["Business & AI Readiness Insights + EVOBRAND AI / EVOGovCon Pathways"]
+        ReadinessWidget["Business & AI Readiness Insights + EVOBRAND AI / EVOGOVCON Pathways"]
     end
 
     subgraph SubNav["Persistent Hub Sidebar Navigation"]
@@ -190,12 +190,12 @@ Enhances `app/(app)/dashboard/page.tsx` and `app/(app)/analytics/page.tsx` into 
 1. **Executive Overview (`/dashboard`):** Live KPI summary (Active Alliance Members, Founding Cohort Progress, Pending Applications, Open Moderation Queue, 30-Day Network Connections, Dues Revenue Collected YTD).
 2. **Member & Account Operations (`/members`, `/directory`):** Business accounts, multiple authorized representatives, founding member designations, capability/certification verification, directory visibility controls.
 3. **Network & Matchmaking Oversight (`/connections` — New, `/referrals` — New):** Connection velocity, strategic introductions brokered by Alliance leadership, referral activity & closed-loop outcomes.
-4. **Opportunity Center Moderation (`/opportunities` — Enhanced from `/marketplace`):** Approve/archive member-submitted opportunities, publish Alliance/EVOGovCon curated opportunities, monitor expiration and engagement.
+4. **Opportunity Center Moderation (`/opportunities` — Enhanced from `/marketplace`):** Approve/archive member-submitted opportunities, publish Alliance/EVOGOVCON curated opportunities, monitor expiration and engagement.
 5. **Membership & Tier Configuration (`/settings/membership` — New, `/dues`):** Admin-configurable membership tiers, Founding Member flags, billing cadences (monthly/annual), promotional codes, representative seat limits, and feature entitlements — **zero hardcoded tier names or prices**.
 6. **Alliance Events & Sponsorships (`/events`, `/sponsorships`):** Event formats (Executive Roundtable, Matchmaking, GovCon Workshop, AI Workshop, Hybrid/Virtual), attendance tracking, sponsor package allocation.
 7. **Executive Analytics (`/analytics`):**
    - **Membership Health:** Growth curve, cohort retention rate, renewal pipeline, at-risk inactive accounts (90+ days).
    - **Network Value Telemetry:** Profile completeness distribution, directory searches/views, connection acceptance rate, referral volume, opportunity saves/clicks.
-   - **Readiness & Geography:** Geographic distribution (DFW cities/counties → national states), NAICS/industry breakdown, AI & GovCon readiness distribution, cross-ecosystem referral clicks (`EVOGovCon`, `EVOBRAND AI`, `EVOCore`).
+   - **Readiness & Geography:** Geographic distribution (DFW cities/counties → national states), NAICS/industry breakdown, AI & GovCon readiness distribution, cross-ecosystem referral clicks (`EVOGOVCON`, `EVOBRAND AI`, `EVOCORE`).
    - **Strict Metric Labeling:** Every metric badge explicitly distinguishes **Verified Platform Data** (computed from MySQL records) from **Member Self-Reported Outcomes**.
 8. **Governance & Advisory Councils (`/board`, `/committees`, `/meetings`, `/voting`, `/documents`, `/advocacy`):** Retained from ChamberCore and rebranded as Alliance Leadership / Advisory Councils so zero existing capability is lost.

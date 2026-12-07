@@ -17,8 +17,8 @@ export function AllianceMap() {
         </svg>
         <div className="map-center"><span>YOUR NEXT CHAPTER</span><strong>Your business.</strong><span>Connected to possibility.</span></div>
         <Link href="/network" className="map-node map-north"><span>CONNECT ↗</span><strong>Relationships</strong><small>EVOALLIANCE</small></Link>
-        <Link href="/ecosystem" className="map-node map-east"><span>COMPETE ↗</span><strong>Opportunities</strong><small>EVOGovCon</small></Link>
-        <Link href="/ecosystem#evocore" className="map-node map-south"><span>EXECUTE ↗</span><strong>Transformation</strong><small>EVOCore</small></Link>
+        <Link href="/ecosystem" className="map-node map-east"><span>COMPETE ↗</span><strong>Opportunities</strong><small>EVOGOVCON</small></Link>
+        <Link href="/ecosystem#evocore" className="map-node map-south"><span>EXECUTE ↗</span><strong>Transformation</strong><small>EVOCORE</small></Link>
         <Link href="/resources" className="map-node map-west"><span>EVOLVE ↗</span><strong>Intelligence</strong><small>EVOBRAND AI</small></Link>
       </div>
       <div className="map-footer"><span>One ecosystem. Built around you.</span><Link href="/ecosystem" aria-label="Explore the EVOBRAND ONE ecosystem">Explore <span aria-hidden="true">↗</span></Link></div>

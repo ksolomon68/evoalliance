@@ -29,7 +29,7 @@ const ECOSYSTEM_PILLARS = [
   },
   {
     pillar: "COMPETE",
-    name: "EVOGovCon",
+    name: "EVOGOVCON",
     description:
       "Government contracting, procurement intelligence, workforce connections, teaming opportunities, and contract readiness.",
     href: "https://evogovcon.com/",
@@ -45,7 +45,7 @@ const ECOSYSTEM_PILLARS = [
   },
   {
     pillar: "EXECUTE",
-    name: "EVOCore",
+    name: "EVOCORE",
     description:
       "Custom software development, AI agents, intelligent automation, business process optimization, and digital transformation.",
     href: "https://evobrand.net/evocore/",
@@ -325,12 +325,12 @@ export default async function HomePage() {
       <section className="border-y border-white/10 bg-[#003258]/40 px-6 py-20 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2">
           <Card className="border-[#22C8E5]/25">
-            <Badge tone="cyan">COMPETE · EVOGovCon</Badge>
+            <Badge tone="cyan">COMPETE · EVOGOVCON</Badge>
             <h3 className="mt-4 font-display text-2xl font-bold text-white">
               Government Contracting &amp; Teaming Readiness
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Position your business for municipal, state, and federal procurement. Build NAICS-aligned teaming partnerships inside EVOALLIANCE and connect seamlessly with EVOGovCon for deep procurement intelligence and contract readiness.
+              Position your business for municipal, state, and federal procurement. Build NAICS-aligned teaming partnerships inside EVOALLIANCE and connect seamlessly with EVOGOVCON for deep procurement intelligence and contract readiness.
             </p>
             <div className="mt-6">
               <a
@@ -339,18 +339,18 @@ export default async function HomePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#22C8E5] hover:underline"
               >
-                Visit EVOGovCon.com ↗
+                Visit EVOGOVCON.com ↗
               </a>
             </div>
           </Card>
 
           <Card className="border-[#22C8E5]/25">
-            <Badge tone="cyan">EVOLVE · EVOBRAND AI &amp; EXECUTE · EVOCore</Badge>
+            <Badge tone="cyan">EVOLVE · EVOBRAND AI &amp; EXECUTE · EVOCORE</Badge>
             <h3 className="mt-4 font-display text-2xl font-bold text-white">
               AI Education, Governance &amp; Intelligent Execution
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Move from AI curiosity to disciplined execution. Benchmark your organization&apos;s AI readiness, train leadership through EVOBRAND AI, and deploy custom AI agents and workflow automation with EVOCore.
+              Move from AI curiosity to disciplined execution. Benchmark your organization&apos;s AI readiness, train leadership through EVOBRAND AI, and deploy custom AI agents and workflow automation with EVOCORE.
             </p>
             <div className="mt-6 flex flex-wrap gap-6">
               <a
@@ -367,7 +367,7 @@ export default async function HomePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#22C8E5]"
               >
-                Explore EVOCore ↗
+                Explore EVOCORE ↗
               </a>
             </div>
           </Card>

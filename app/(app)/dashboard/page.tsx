@@ -88,7 +88,7 @@ export default async function DashboardPage() {
               {pendingOpportunities} Pending · {liveOpportunities} Live
             </div>
             <p className="mt-1 text-xs text-slate-400">
-              Review member RFPs, partnerships, and curated EVOGovCon listings.
+              Review member RFPs, partnerships, and curated EVOGOVCON listings.
             </p>
           </div>
           <Link

@@ -33,7 +33,7 @@ export function ReadinessAssessmentSuite({
           Run a Structured Readiness Diagnostic
         </h2>
         <p className="mt-1 text-xs text-slate-400">
-          Assess your organization&apos;s current maturity to receive tailored action items across EVOALLIANCE, EVOGovCon, EVOBRAND AI, and EVOCore.
+          Assess your organization&apos;s current maturity to receive tailored action items across EVOALLIANCE, EVOGOVCON, EVOBRAND AI, and EVOCORE.
         </p>
 
         <form action={rAction} className="mt-4 flex flex-col gap-4">
@@ -122,7 +122,7 @@ export function ReadinessAssessmentSuite({
               className="mt-0.5 accent-[#22C8E5]"
             />
             <span>
-              <strong>COMPETE · EVOGovCon:</strong> Share NAICS codes, certifications, and teaming interests when EVOGovCon interoperability is active.
+              <strong>COMPETE · EVOGOVCON:</strong> Share NAICS codes, certifications, and teaming interests when EVOGOVCON interoperability is active.
             </span>
           </label>
 
@@ -146,7 +146,7 @@ export function ReadinessAssessmentSuite({
               className="mt-0.5 accent-[#22C8E5]"
             />
             <span>
-              <strong>EXECUTE · EVOCore:</strong> Share stated technology &amp; automation needs when requesting custom solution scoping.
+              <strong>EXECUTE · EVOCORE:</strong> Share stated technology &amp; automation needs when requesting custom solution scoping.
             </span>
           </label>
 

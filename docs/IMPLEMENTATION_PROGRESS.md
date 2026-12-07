@@ -54,7 +54,7 @@
 ### Phase 4: Intelligence & Ecosystem Integration *(Queued)*
 - [ ] Business, GovCon, and AI Readiness Assessments (`006_readiness_bolt_and_ecosystem.sql`).
 - [ ] Modular Bolt AI Business Concierge service & UI drawer (RBAC + consent enforced).
-- [ ] EVOBRAND ONE `/api/v1/ecosystem/*` signed interfaces, SSO/OIDC hooks, consent ledger, and integration audit logs for EVOGovCon, EVOBRAND AI, and EVOCore.
+- [ ] EVOBRAND ONE `/api/v1/ecosystem/*` signed interfaces, SSO/OIDC hooks, consent ledger, and integration audit logs for EVOGOVCON, EVOBRAND AI, and EVOCORE.
 
 ### Phase 5: Launch Readiness *(Queued)*
 - [ ] Functional, RBAC/security, WCAG 2.2 AA accessibility, and mobile/desktop responsive test suites.

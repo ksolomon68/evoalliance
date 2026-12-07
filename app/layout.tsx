@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   description:
     "EVOALLIANCE is an intelligent business network within EVOBRAND ONE connecting entrepreneurs, executives, organizations, and strategic partners in Dallas-Fort Worth and nationwide.",
   icons: {
-    icon: "/favicon.png",
+    icon: "/favicon-2026.png",
   },
 };
 

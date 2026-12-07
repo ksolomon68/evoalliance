@@ -20,7 +20,7 @@ export default async function ContactPage({
         Executive, Partnership &amp; Founding Cohort Inquiries
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-slate-300">
-        Connect with EVOALLIANCE leadership regarding corporate partnerships, sponsorships, Dallas–Fort Worth Founding Memberships, or cross-ecosystem initiatives across EVOGovCon, EVOBRAND AI, and EVOCore.
+        Connect with EVOALLIANCE leadership regarding corporate partnerships, sponsorships, Dallas–Fort Worth Founding Memberships, or cross-ecosystem initiatives across EVOGOVCON, EVOBRAND AI, and EVOCORE.
       </p>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -44,7 +44,7 @@ export default async function ContactPage({
         <Card>
           <div className="text-xs font-bold uppercase tracking-wider text-[#22C8E5]">
             {sp.topic === "evocore"
-              ? "EXECUTE · EVOCore Inquiry"
+              ? "EXECUTE · EVOCORE Inquiry"
               : "Enterprise & Ecosystem Alignment"}
           </div>
           <h2 className="mt-2 font-display text-lg font-bold text-white">
@@ -60,7 +60,7 @@ export default async function ContactPage({
               rel="noopener noreferrer"
               className="font-semibold text-[#22C8E5] hover:underline"
             >
-              EVOGovCon.com ↗
+              EVOGOVCON.com ↗
             </a>
             <a
               href="https://evobrandai.com/"

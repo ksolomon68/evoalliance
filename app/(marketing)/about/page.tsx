@@ -50,7 +50,7 @@ export default function AboutPage() {
             Connected to EVOBRAND ONE
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-slate-300">
-            Interoperable by design with EVOGovCon, EVOBRAND AI, EVOCore, and the Bolt AI Business Concierge.
+            Interoperable by design with EVOGOVCON, EVOBRAND AI, EVOCORE, and the Bolt AI Business Concierge.
           </p>
         </Card>
       </div>

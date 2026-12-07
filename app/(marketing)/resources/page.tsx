@@ -39,12 +39,12 @@ export default function ResourcesPage() {
 
         <Card className="flex flex-col justify-between">
           <div>
-            <Badge tone="cyan">COMPETE · EVOGovCon</Badge>
+            <Badge tone="cyan">COMPETE · EVOGOVCON</Badge>
             <h2 className="mt-4 font-display text-lg font-bold text-white">
               Procurement &amp; Teaming Intelligence
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-slate-300">
-              Explore contract readiness, capability statement standards, and public-sector teaming strategies powered by EVOGovCon.
+              Explore contract readiness, capability statement standards, and public-sector teaming strategies powered by EVOGOVCON.
             </p>
           </div>
           <div className="mt-6 pt-4 border-t border-white/10">
@@ -54,7 +54,7 @@ export default function ResourcesPage() {
               rel="noopener noreferrer"
               className="text-xs font-semibold text-[#22C8E5] hover:underline"
             >
-              Visit EVOGovCon.com ↗
+              Visit EVOGOVCON.com ↗
             </a>
           </div>
         </Card>

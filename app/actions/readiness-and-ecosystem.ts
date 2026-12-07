@@ -44,7 +44,7 @@ export async function submitReadinessAssessment(
     recommendations.push(
       total < 6
         ? "Establish an executive AI acceptable-use and data governance policy via EVOBRAND AI."
-        : "Identify 1–2 high-friction administrative workflows for EVOCore automation piloting."
+        : "Identify 1–2 high-friction administrative workflows for EVOCORE automation piloting."
     );
     recommendations.push(
       "Update your AI Readiness & Technology Needs tags on your EVOALLIANCE Business Profile."
@@ -54,7 +54,7 @@ export async function submitReadinessAssessment(
       "Publish NAICS codes, certifications (HUB, 8(a), WOSB, SDVOSB), and Capability Statement on EVOALLIANCE."
     );
     recommendations.push(
-      "Connect with complementary prime/subcontracting peers in DFW and activate EVOGovCon solicitation tracking."
+      "Connect with complementary prime/subcontracting peers in DFW and activate EVOGOVCON solicitation tracking."
     );
   } else {
     recommendations.push(

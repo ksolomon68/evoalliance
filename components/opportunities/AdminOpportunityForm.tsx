@@ -30,7 +30,7 @@ export function AdminOpportunityForm() {
             </label>
             <select name="sourceType" defaultValue="alliance" className={inputCls}>
               <option value="alliance">EVOALLIANCE Curated</option>
-              <option value="evogovcon">EVOGovCon Sourced</option>
+              <option value="evogovcon">EVOGOVCON Sourced</option>
               <option value="partner">Strategic Partner Sourced</option>
             </select>
           </div>
