@@ -62,7 +62,7 @@ export function ResetPasswordForm({ token }: { token?: string }) {
 
       {reqState?.success && (
         <p className="text-xs leading-relaxed text-emerald-300">
-          If that email is registered with EVOAlliance, a single-use reset link has been queued.
+          If that email is registered with EVOALLIANCE, a single-use reset link has been queued.
         </p>
       )}
       {reqState?.error && (

@@ -16,7 +16,7 @@ export function AllianceMap() {
           <circle cx="155" cy="220" r="4" fill="var(--evo-cyan)" />
         </svg>
         <div className="map-center"><span>YOUR NEXT CHAPTER</span><strong>Your business.</strong><span>Connected to possibility.</span></div>
-        <Link href="/network" className="map-node map-north"><span>CONNECT ↗</span><strong>Relationships</strong><small>EVOAlliance</small></Link>
+        <Link href="/network" className="map-node map-north"><span>CONNECT ↗</span><strong>Relationships</strong><small>EVOALLIANCE</small></Link>
         <Link href="/ecosystem" className="map-node map-east"><span>COMPETE ↗</span><strong>Opportunities</strong><small>EVOGovCon</small></Link>
         <Link href="/ecosystem#evocore" className="map-node map-south"><span>EXECUTE ↗</span><strong>Transformation</strong><small>EVOCore</small></Link>
         <Link href="/resources" className="map-node map-west"><span>EVOLVE ↗</span><strong>Intelligence</strong><small>EVOBRAND AI</small></Link>

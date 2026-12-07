@@ -25,7 +25,7 @@ export function SignupForm({
         <input
           name="chamberName"
           required
-          defaultValue="EVOAlliance"
+          defaultValue="EVOALLIANCE"
           className="w-full rounded-lg border border-card-border bg-obsidian px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#22C8E5]"
         />
       </div>

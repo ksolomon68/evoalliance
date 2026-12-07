@@ -8,7 +8,7 @@ export default function AdminSetupPage() {
         Alliance Administrator Setup
       </h1>
       <p className="mt-1 mb-6 text-sm text-slate-300">
-        Initialize the executive administration console for EVOAlliance. Looking to enroll your company as a member?{" "}
+        Initialize the executive administration console for EVOALLIANCE. Looking to enroll your company as a member?{" "}
         <Link href="/join" className="font-semibold text-[#22C8E5] hover:underline">
           Join the Alliance →
         </Link>

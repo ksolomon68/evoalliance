@@ -36,7 +36,7 @@ export default async function PortalMessagesPage() {
           Private Business Messaging
         </h1>
         <p className="mt-1 text-sm text-slate-300">
-          Direct executive correspondence with fellow EVOAlliance member organizations.
+          Direct executive correspondence with fellow EVOALLIANCE member organizations.
         </p>
       </div>
 

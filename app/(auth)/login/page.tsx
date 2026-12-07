@@ -14,7 +14,7 @@ export default async function LoginPage({
         Member &amp; Administrator Sign In
       </h1>
       <p className="mt-1 text-sm text-slate-300">
-        Access your EVOAlliance Business Intelligence Hub or Executive Console.
+        Access your EVOALLIANCE Business Intelligence Hub or Executive Console.
       </p>
 
       {sp.reset === "success" && (

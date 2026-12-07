@@ -148,7 +148,7 @@ async function sendViaSmtpTls(params: {
 }
 
 /**
- * EVOAlliance notification adapter supporting:
+ * EVOALLIANCE notification adapter supporting:
  * - cPanel SMTP over TLS (`EMAIL_DELIVERY_MODE=smtp` + `SMTP_HOST/USER/PASS`)
  * - Resend HTTPS API (`EMAIL_DELIVERY_MODE=live` + `RESEND_API_KEY`)
  * - Sandboxed DB outbox (`EMAIL_DELIVERY_MODE=sandbox`)
@@ -182,7 +182,7 @@ export async function sendPlatformEmail(
 
   if (mode === "smtp") {
     const user = process.env.SMTP_USER!;
-    const fromHeader = process.env.EMAIL_FROM || `EVOAlliance <${user}>`;
+    const fromHeader = process.env.EMAIL_FROM || `EVOALLIANCE <${user}>`;
     const result = await sendViaSmtpTls({
       host: process.env.SMTP_HOST!,
       port: parseInt(process.env.SMTP_PORT || "465", 10),
@@ -216,7 +216,7 @@ export async function sendPlatformEmail(
   }
 
   const fromAddress =
-    process.env.EMAIL_FROM || "EVOAlliance <alliance@evobrand.net>";
+    process.env.EMAIL_FROM || "EVOALLIANCE <alliance@evobrand.net>";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {

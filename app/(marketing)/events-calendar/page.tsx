@@ -47,7 +47,7 @@ export default async function PublicEventsCalendarPage() {
           High-Signal Programming Built for Decision-Makers
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-300">
-          EVOAlliance convenes curated executive roundtables, structured matchmaking sessions, procurement workshops, and applied AI briefings across Dallas–Fort Worth and virtual cohorts.
+          EVOALLIANCE convenes curated executive roundtables, structured matchmaking sessions, procurement workshops, and applied AI briefings across Dallas–Fort Worth and virtual cohorts.
         </p>
       </div>
 

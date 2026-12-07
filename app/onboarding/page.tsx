@@ -11,7 +11,7 @@ export default async function OnboardingPage() {
           Account Setup Pending
         </h1>
         <p className="mt-3 text-sm text-slate-300">
-          Your user account is not yet linked to an active EVOAlliance organization or Business Intelligence Hub profile. Ask your Alliance Administrator for a team/representative invitation or enroll your company directly.
+          Your user account is not yet linked to an active EVOALLIANCE organization or Business Intelligence Hub profile. Ask your Alliance Administrator for a team/representative invitation or enroll your company directly.
         </p>
         <div className="mt-6 flex flex-col gap-3">
           <Link

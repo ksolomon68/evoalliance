@@ -15,7 +15,7 @@ export default async function ResetPasswordPage({
       </h1>
       <p className="mt-1 mb-6 text-sm text-slate-300">
         {sp.token
-          ? "Enter a new password for your EVOAlliance account."
+          ? "Enter a new password for your EVOALLIANCE account."
           : "Enter your account email and we will send a single-use reset link."}
       </p>
 

@@ -4,11 +4,11 @@ import { BoltConciergeWidget } from "@/components/ui/BoltConciergeWidget";
 
 export const metadata: Metadata = {
   title: {
-    default: "EVOAlliance — Where Connections Become Opportunities",
-    template: "%s | EVOAlliance — The Intelligent Business Network",
+    default: "EVOALLIANCE — Where Connections Become Opportunities",
+    template: "%s | EVOALLIANCE — The Intelligent Business Network",
   },
   description:
-    "EVOAlliance is an intelligent business network within EVOBRAND ONE connecting entrepreneurs, executives, organizations, and strategic partners in Dallas-Fort Worth and nationwide.",
+    "EVOALLIANCE is an intelligent business network within EVOBRAND ONE connecting entrepreneurs, executives, organizations, and strategic partners in Dallas-Fort Worth and nationwide.",
   icons: {
     icon: "/favicon.png",
   },

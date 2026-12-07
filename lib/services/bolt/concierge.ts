@@ -1,6 +1,6 @@
 export type BoltPillarAction = {
   pillar: "CONNECT" | "COMPETE" | "EVOLVE" | "EXECUTE";
-  division: "EVOAlliance" | "EVOGovCon" | "EVOBRAND AI" | "EVOCore";
+  division: "EVOALLIANCE" | "EVOGovCon" | "EVOBRAND AI" | "EVOCore";
   headline: string;
   rationale: string;
   actionLabel: string;
@@ -64,11 +64,11 @@ export function buildBoltRecommendations(
 
   const recommendations: BoltPillarAction[] = [];
 
-  // 1. CONNECT | EVOAlliance (Always grounded in actual Hub state)
+  // 1. CONNECT | EVOALLIANCE (Always grounded in actual Hub state)
   if (ctx.completenessScore < 70 && ctx.missingProfileSteps.length > 0) {
     recommendations.push({
       pillar: "CONNECT",
-      division: "EVOAlliance",
+      division: "EVOALLIANCE",
       headline: `Strengthen ${ctx.businessName}'s Matchmaking Signal (${ctx.completenessScore}% Complete)`,
       rationale: `Next high-impact step: ${ctx.missingProfileSteps[0]}. Completing structured capabilities and NAICS codes unlocks higher-precision introductions.`,
       actionLabel: "Update Business Profile",
@@ -77,7 +77,7 @@ export function buildBoltRecommendations(
   } else if (ctx.matchedPeerNames.length > 0) {
     recommendations.push({
       pillar: "CONNECT",
-      division: "EVOAlliance",
+      division: "EVOALLIANCE",
       headline: "Initiate Explainable Strategic Introductions",
       rationale: `Verified counterparties currently aligned with your profile include: ${ctx.matchedPeerNames.slice(0, 3).join(", ")}.`,
       actionLabel: "Review Matches",
@@ -86,7 +86,7 @@ export function buildBoltRecommendations(
   } else {
     recommendations.push({
       pillar: "CONNECT",
-      division: "EVOAlliance",
+      division: "EVOALLIANCE",
       headline: "Publish or Bookmark Active Opportunities",
       rationale:
         ctx.activeOpportunityTitles.length > 0
@@ -104,7 +104,7 @@ export function buildBoltRecommendations(
       division: "EVOGovCon",
       headline: "Accelerate Government Contracting & Teaming Readiness",
       rationale:
-        "Ensure NAICS codes, certifications (HUB, 8(a), WOSB, SDVOSB, MBE), and your Capability Statement are populated on EVOAlliance for prime-sub teaming, then use EVOGovCon for live solicitation intelligence.",
+        "Ensure NAICS codes, certifications (HUB, 8(a), WOSB, SDVOSB, MBE), and your Capability Statement are populated on EVOALLIANCE for prime-sub teaming, then use EVOGovCon for live solicitation intelligence.",
       actionLabel: "Open EVOGovCon",
       actionUrl: "https://evogovcon.com/",
       external: true,
@@ -139,7 +139,7 @@ export function buildBoltRecommendations(
 
   return {
     mode: "deterministic",
-    summary: `Bolt Guided Intelligence analyzed your objective alongside ${ctx.businessName}'s authorized EVOAlliance profile (${ctx.completenessScore}% complete) and prepared ${recommendations.length} cross-ecosystem actions:`,
+    summary: `Bolt Guided Intelligence analyzed your objective alongside ${ctx.businessName}'s authorized EVOALLIANCE profile (${ctx.completenessScore}% complete) and prepared ${recommendations.length} cross-ecosystem actions:`,
     recommendations,
   };
 }

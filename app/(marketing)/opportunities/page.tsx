@@ -57,7 +57,7 @@ export default async function PublicOpportunitiesPage() {
             Where Capabilities Meet Active Demand
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-slate-300">
-            Discover moderated member-submitted and externally sourced procurement, teaming, subcontracting, joint venture, and commercial opportunities. For full federal/state solicitation intelligence, EVOAlliance connects directly with{" "}
+            Discover moderated member-submitted and externally sourced procurement, teaming, subcontracting, joint venture, and commercial opportunities. For full federal/state solicitation intelligence, EVOALLIANCE connects directly with{" "}
             <a
               href="https://evogovcon.com/"
               target="_blank"
@@ -106,7 +106,7 @@ export default async function PublicOpportunitiesPage() {
               </p>
             </div>
             <div className="mt-4 border-t border-white/10 pt-3 text-[11px] text-slate-400">
-              {opp.business_name ? `Posted by ${opp.business_name}` : "Curated by EVOAlliance"}
+              {opp.business_name ? `Posted by ${opp.business_name}` : "Curated by EVOALLIANCE"}
               {opp.location ? ` · ${opp.location}` : ""}
             </div>
           </Card>

@@ -96,7 +96,7 @@ export default async function PortalOpportunitiesPage({
 
               <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 text-xs text-slate-400">
                 <div>
-                  {opp.business_name ?? "EVOAlliance Curated"}
+                  {opp.business_name ?? "EVOALLIANCE Curated"}
                   {opp.expires_at
                     ? ` · Closes ${new Date(opp.expires_at).toLocaleDateString()}`
                     : ""}

@@ -20,7 +20,7 @@ export default async function ContactPage({
         Executive, Partnership &amp; Founding Cohort Inquiries
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-slate-300">
-        Connect with EVOAlliance leadership regarding corporate partnerships, sponsorships, Dallas–Fort Worth Founding Memberships, or cross-ecosystem initiatives across EVOGovCon, EVOBRAND AI, and EVOCore.
+        Connect with EVOALLIANCE leadership regarding corporate partnerships, sponsorships, Dallas–Fort Worth Founding Memberships, or cross-ecosystem initiatives across EVOGovCon, EVOBRAND AI, and EVOCore.
       </p>
 
       <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -51,7 +51,7 @@ export default async function ContactPage({
             EVOBRAND ONE Concierge Desk
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-slate-300">
-            Initial Market: Dallas–Fort Worth, Texas · National Expansion. Direct email routing is sandboxed until final EVOAlliance domain inbox configuration is approved.
+            Initial Market: Dallas–Fort Worth, Texas · National Expansion. Direct email routing is sandboxed until final EVOALLIANCE domain inbox configuration is approved.
           </p>
           <div className="mt-5 flex flex-wrap gap-3 text-xs">
             <a

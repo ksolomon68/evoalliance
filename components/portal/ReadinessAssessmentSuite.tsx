@@ -33,7 +33,7 @@ export function ReadinessAssessmentSuite({
           Run a Structured Readiness Diagnostic
         </h2>
         <p className="mt-1 text-xs text-slate-400">
-          Assess your organization&apos;s current maturity to receive tailored action items across EVOAlliance, EVOGovCon, EVOBRAND AI, and EVOCore.
+          Assess your organization&apos;s current maturity to receive tailored action items across EVOALLIANCE, EVOGovCon, EVOBRAND AI, and EVOCore.
         </p>
 
         <form action={rAction} className="mt-4 flex flex-col gap-4">
@@ -98,7 +98,7 @@ export function ReadinessAssessmentSuite({
           EVOBRAND ONE Consent-Based Data Sharing
         </h2>
         <p className="mt-1 text-xs text-slate-400">
-          EVOAlliance operates independently by default. Explicitly choose which EVOBRAND ONE divisions may access your structured business capabilities for cross-platform recommendations.
+          EVOALLIANCE operates independently by default. Explicitly choose which EVOBRAND ONE divisions may access your structured business capabilities for cross-platform recommendations.
         </p>
 
         <form action={cAction} className="mt-4 flex flex-col gap-3 text-xs text-slate-200">
@@ -110,7 +110,7 @@ export function ReadinessAssessmentSuite({
               className="mt-0.5 accent-[#22C8E5]"
             />
             <span>
-              <strong>BOLT · Unified AI Business Concierge:</strong> Allow Bolt to read your authorized EVOAlliance business profile to build personalized roadmaps.
+              <strong>BOLT · Unified AI Business Concierge:</strong> Allow Bolt to read your authorized EVOALLIANCE business profile to build personalized roadmaps.
             </span>
           </label>
 

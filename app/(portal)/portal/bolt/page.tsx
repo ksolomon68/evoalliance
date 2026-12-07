@@ -38,7 +38,7 @@ export default async function PortalBoltPage() {
           Bolt Business Concierge — {member.businessName}
         </h1>
         <p className="mt-1 text-sm text-slate-300">
-          Role-scoped, consent-aware guidance connecting EVOAlliance, EVOGovCon, EVOBRAND AI, and EVOCore.
+          Role-scoped, consent-aware guidance connecting EVOALLIANCE, EVOGovCon, EVOBRAND AI, and EVOCore.
         </p>
       </div>
 

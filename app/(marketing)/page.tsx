@@ -21,7 +21,7 @@ const MEMBER_QUESTIONS = [
 const ECOSYSTEM_PILLARS = [
   {
     pillar: "CONNECT",
-    name: "EVOAlliance",
+    name: "EVOALLIANCE",
     description:
       "Business relationships, strategic networking, verified capability profiles, collaboration, and Strategic Referrals.",
     href: "/about",
@@ -95,7 +95,7 @@ export default async function HomePage() {
           <div className="hero-copy">
             <div className="hero-eyebrow"><span /> THE INTELLIGENT BUSINESS NETWORK</div>
             <h1>Where connections become <em>opportunities.</em></h1>
-            <p>EVOAlliance connects entrepreneurs, executives, and strategic partners to the relationships, resources, and opportunities that move business forward.</p>
+            <p>EVOALLIANCE connects entrepreneurs, executives, and strategic partners to the relationships, resources, and opportunities that move business forward.</p>
             <div className="hero-actions">
               <ButtonLink href="/join" size="lg">Join the Alliance <span aria-hidden="true">↗</span></ButtonLink>
               <Link href="/about" className="hero-secondary">Discover the difference <span aria-hidden="true">→</span></Link>
@@ -118,7 +118,7 @@ export default async function HomePage() {
         </div>
       </nav>
 
-      {/* 2. Introduction to EVOAlliance & 3. Why EVOAlliance Is Different */}
+      {/* 2. Introduction to EVOALLIANCE & 3. Why EVOALLIANCE Is Different */}
       <section className="network-intro px-6 py-20 lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
@@ -129,7 +129,7 @@ export default async function HomePage() {
               A network that works as hard as you do.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-300">
-              Traditional business organizations rely on static directories and casual mixers. EVOAlliance replaces passive networking with structured business intelligence, capability-driven introductions, curated opportunities, and direct pathways into government contracting, applied AI education, and operational automation.
+              Traditional business organizations rely on static directories and casual mixers. EVOALLIANCE replaces passive networking with structured business intelligence, capability-driven introductions, curated opportunities, and direct pathways into government contracting, applied AI education, and operational automation.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               <Card className="!p-5">
@@ -150,7 +150,7 @@ export default async function HomePage() {
           <div className="lg:col-span-6">
             <Card className="member-questions border-[#22C8E5]/25 bg-[#06213B]">
               <div className="text-xs font-bold uppercase tracking-wider text-[#22C8E5]">
-                Questions EVOAlliance Helps Every Member Answer
+                Questions EVOALLIANCE Helps Every Member Answer
               </div>
               <ul className="mt-5 flex flex-col gap-3">
                 {MEMBER_QUESTIONS.map((q) => (
@@ -330,7 +330,7 @@ export default async function HomePage() {
               Government Contracting &amp; Teaming Readiness
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Position your business for municipal, state, and federal procurement. Build NAICS-aligned teaming partnerships inside EVOAlliance and connect seamlessly with EVOGovCon for deep procurement intelligence and contract readiness.
+              Position your business for municipal, state, and federal procurement. Build NAICS-aligned teaming partnerships inside EVOALLIANCE and connect seamlessly with EVOGovCon for deep procurement intelligence and contract readiness.
             </p>
             <div className="mt-6">
               <a
@@ -384,7 +384,7 @@ export default async function HomePage() {
             One Ecosystem. Endless Possibilities.
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-300">
-            EVOAlliance operates as the relationship and collaboration engine connecting all four divisions of EVOBRAND ONE.
+            EVOALLIANCE operates as the relationship and collaboration engine connecting all four divisions of EVOBRAND ONE.
           </p>
         </div>
 
@@ -454,7 +454,7 @@ export default async function HomePage() {
             Your next opportunity starts with a connection.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Join executives, growth-stage founders, government contractors, and enterprise leaders shaping the inaugural Dallas–Fort Worth cohort of EVOAlliance.
+            Join executives, growth-stage founders, government contractors, and enterprise leaders shaping the inaugural Dallas–Fort Worth cohort of EVOALLIANCE.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <ButtonLink href="/join" size="lg">

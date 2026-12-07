@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  /* Official EVOAlliance Brand Palette */
+  /* Official EVOALLIANCE Brand Palette */
   --evo-navy: #003258;
   --evo-obsidian: #031120;
   --evo-surface: #06213b;
@@ -18,7 +18,7 @@
   --evo-border: rgba(255, 255, 255, 0.11);
   --evo-border-strong: rgba(34, 200, 229, 0.35);
 
-  /* Mapped Semantic Tokens (ensuring 100% of retained modules inherit EVOAlliance palette) */
+  /* Mapped Semantic Tokens (ensuring 100% of retained modules inherit EVOALLIANCE palette) */
   --color-navy: var(--evo-obsidian);
   --color-navy-mid: var(--evo-navy);
   --color-navy-light: var(--evo-surface-elevated);

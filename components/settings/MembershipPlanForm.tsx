@@ -20,7 +20,7 @@ export function MembershipPlanForm() {
         Create or Update Membership Tier
       </h2>
       <p className="mt-1 text-xs text-slate-400">
-        Leave pricing fields blank until executive pricing is approved — EVOAlliance never hardcodes unapproved membership fees.
+        Leave pricing fields blank until executive pricing is approved — EVOALLIANCE never hardcodes unapproved membership fees.
       </p>
 
       <form action={action} className="mt-4 flex flex-col gap-4">

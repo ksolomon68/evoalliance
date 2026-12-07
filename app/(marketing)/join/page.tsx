@@ -17,7 +17,7 @@ export default async function JoinAlliancePage({
   return (
     <div className="mx-auto max-w-4xl px-6 py-16 lg:px-8">
       <div className="text-center">
-        <Badge tone="cyan">EVOAlliance Membership Enrollment</Badge>
+        <Badge tone="cyan">EVOALLIANCE Membership Enrollment</Badge>
         <h1 className="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">
           Join the Intelligent Business Network
         </h1>

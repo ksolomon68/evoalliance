@@ -47,8 +47,8 @@ export async function requestBusinessConnection(formData: FormData) {
     await sendPlatformEmail({
       orgId: member.orgId,
       to: recipient.email,
-      subject: `EVOAlliance: New ${connectionType} request from ${member.businessName}`,
-      textBody: `${member.businessName} requested a strategic ${connectionType} on EVOAlliance.\n\nReview in your Business Intelligence Hub: /portal/connections`,
+      subject: `EVOALLIANCE: New ${connectionType} request from ${member.businessName}`,
+      textBody: `${member.businessName} requested a strategic ${connectionType} on EVOALLIANCE.\n\nReview in your Business Intelligence Hub: /portal/connections`,
       category: "connection_request",
     });
   }
@@ -163,7 +163,7 @@ export async function createStrategicReferral(
     await sendPlatformEmail({
       orgId: member.orgId,
       to: target.email,
-      subject: `EVOAlliance Strategic Referral from ${member.businessName}`,
+      subject: `EVOALLIANCE Strategic Referral from ${member.businessName}`,
       textBody: `${member.businessName} sent you a Strategic Referral (${d.prospectOrganization}). View details in /portal/referrals.`,
       category: "referral",
     });

@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Stripe Customer Portal is sandboxed until EVOAlliance production billing credentials are activated.",
+          "Stripe Customer Portal is sandboxed until EVOALLIANCE production billing credentials are activated.",
       },
       { status: 503 }
     );

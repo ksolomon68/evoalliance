@@ -26,11 +26,11 @@ const GUIDED_SCENARIOS: GuidedScenario[] = [
     prompt:
       "I own a construction company and want to pursue government contracts while reducing my administrative workload.",
     summary:
-      "Cross-ecosystem roadmap generated using EVOAlliance's deterministic capability & ecosystem routing rules:",
+      "Cross-ecosystem roadmap generated using EVOALLIANCE's deterministic capability & ecosystem routing rules:",
     pillars: [
       {
         pillar: "CONNECT",
-        division: "EVOAlliance",
+        division: "EVOALLIANCE",
         recommendation:
           "Add NAICS 236/237/238, bonding capacity, and certifications (HUB, SDVOSB, WOSB, MBE) to your Intelligent Business Profile to match with DFW prime contractors, estimators, and subcontracting opportunities.",
         actionLabel: "Open Business Intelligence Hub",
@@ -70,11 +70,11 @@ const GUIDED_SCENARIOS: GuidedScenario[] = [
     prompt:
       "How do I find complementary strategic partners and qualified referrals in Dallas-Fort Worth?",
     summary:
-      "EVOAlliance matches members using transparent capability, industry, and objective alignment — never opaque scores:",
+      "EVOALLIANCE matches members using transparent capability, industry, and objective alignment — never opaque scores:",
     pillars: [
       {
         pillar: "CONNECT",
-        division: "EVOAlliance Matchmaking",
+        division: "EVOALLIANCE Matchmaking",
         recommendation:
           "Complete Core Capabilities, Target Customers, and Partnership Interests in your profile so Strategic Matchmaking surfaces explainable partner introductions and Strategic Referrals.",
         actionLabel: "Browse Business Network",
@@ -95,11 +95,11 @@ const GUIDED_SCENARIOS: GuidedScenario[] = [
     prompt:
       "How can our executive team assess AI readiness and modernize operations safely?",
     summary:
-      "Structured readiness pathway across EVOAlliance, EVOBRAND AI, and EVOCore:",
+      "Structured readiness pathway across EVOALLIANCE, EVOBRAND AI, and EVOCore:",
     pillars: [
       {
         pillar: "CONNECT",
-        division: "EVOAlliance Readiness",
+        division: "EVOALLIANCE Readiness",
         recommendation:
           "Complete the Business & AI Readiness Assessment inside your Business Intelligence Hub to benchmark governance, data, and workflow maturity.",
         actionLabel: "Take Readiness Assessment",
@@ -177,7 +177,7 @@ export function BoltConciergeWidget() {
                 <div className="mb-1 flex items-center gap-2">
                   <Badge tone="cyan">Transparent Rules Mode</Badge>
                 </div>
-                Bolt connects <strong>CONNECT (EVOAlliance)</strong>,{" "}
+                Bolt connects <strong>CONNECT (EVOALLIANCE)</strong>,{" "}
                 <strong>COMPETE (EVOGovCon)</strong>,{" "}
                 <strong>EVOLVE (EVOBRAND AI)</strong>, and{" "}
                 <strong>EXECUTE (EVOCore)</strong>. Select a strategic objective below or open your{" "}

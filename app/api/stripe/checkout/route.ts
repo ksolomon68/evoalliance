@@ -16,7 +16,7 @@ async function buildCheckoutUrl(
   if (isBillingSandboxed()) {
     return {
       error:
-        "Billing is currently in EVOAlliance Sandbox Mode pending final membership pricing and Stripe configuration.",
+        "Billing is currently in EVOALLIANCE Sandbox Mode pending final membership pricing and Stripe configuration.",
       status: 503,
     };
   }

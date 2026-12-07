@@ -3,19 +3,19 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 
 export const metadata = {
-  title: "About EVOAlliance",
+  title: "About EVOALLIANCE",
 };
 
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-20 lg:px-8">
       <div className="max-w-3xl">
-        <Badge tone="cyan">About EVOAlliance · CONNECT Pillar</Badge>
+        <Badge tone="cyan">About EVOALLIANCE · CONNECT Pillar</Badge>
         <h1 className="mt-4 font-display text-4xl font-extrabold text-white sm:text-5xl">
           The Strategic Relationship &amp; Collaboration Engine of EVOBRAND ONE
         </h1>
         <p className="mt-5 text-base leading-relaxed text-slate-300">
-          Developed by EVOBRAND CONCEPTS, LLC, EVOAlliance transforms traditional business membership into an intelligent, outcome-oriented network. Launching in Dallas–Fort Worth, Texas with national expansion architecture, EVOAlliance connects organizations around verified capabilities, complementary strengths, and concrete growth opportunities.
+          Developed by EVOBRAND CONCEPTS, LLC, EVOALLIANCE transforms traditional business membership into an intelligent, outcome-oriented network. Launching in Dallas–Fort Worth, Texas with national expansion architecture, EVOALLIANCE connects organizations around verified capabilities, complementary strengths, and concrete growth opportunities.
         </p>
       </div>
 

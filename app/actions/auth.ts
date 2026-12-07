@@ -43,7 +43,7 @@ async function ensureCanonicalAllianceOrg(conn: any): Promise<{
   const canonicalId = "00000000-0000-4000-8000-000000000001";
   await conn.execute(
     `INSERT IGNORE INTO organizations (id, name, slug, primary_color, plan_tier, member_limit)
-     VALUES (?, 'EVOAlliance', ?, '#003258', 'enterprise', NULL)`,
+     VALUES (?, 'EVOALLIANCE', ?, '#003258', 'enterprise', NULL)`,
     [canonicalId, DEFAULT_ORG_SLUG]
   );
   return { id: canonicalId, slug: DEFAULT_ORG_SLUG };
@@ -62,8 +62,8 @@ const JoinAllianceSchema = z.object({
 });
 
 /**
- * Primary EVOAlliance public onboarding action (`/join` — "Join the Alliance").
- * Enrolls a business account into the canonical EVOAlliance network with a structured
+ * Primary EVOALLIANCE public onboarding action (`/join` — "Join the Alliance").
+ * Enrolls a business account into the canonical EVOALLIANCE network with a structured
  * Business Intelligence Profile, Directory Listing, and Primary Authorized Representative.
  */
 export async function joinAlliance(
@@ -107,7 +107,7 @@ export async function joinAlliance(
     console.error("Join DB lookup failed:", err);
     return {
       error:
-        "Cannot connect to the EVOAlliance MySQL database. Verify MYSQL_HOST, MYSQL_DATABASE, MYSQL_USER, and MYSQL_PASSWORD in .env.local (and that schema_mysql.sql is imported).",
+        "Cannot connect to the EVOALLIANCE MySQL database. Verify MYSQL_HOST, MYSQL_DATABASE, MYSQL_USER, and MYSQL_PASSWORD in .env.local (and that schema_mysql.sql is imported).",
     };
   }
   if (existingUser) {
@@ -205,7 +205,7 @@ export async function joinAlliance(
       );
     });
   } catch (err) {
-    console.error("EVOAlliance onboarding transaction failed:", err);
+    console.error("EVOALLIANCE onboarding transaction failed:", err);
     return {
       error:
         "Unable to complete membership registration right now. Verify database connectivity and try again.",
@@ -223,8 +223,8 @@ export async function joinAlliance(
 
   await sendPlatformEmail({
     to: emailLower,
-    subject: "Welcome to EVOAlliance — Your Business Intelligence Hub Is Ready",
-    textBody: `Welcome to EVOAlliance, ${d.contactName} (${d.businessName}). Complete your Intelligent Business Profile in the Business Intelligence Hub to unlock strategic matchmaking and opportunities.`,
+    subject: "Welcome to EVOALLIANCE — Your Business Intelligence Hub Is Ready",
+    textBody: `Welcome to EVOALLIANCE, ${d.contactName} (${d.businessName}). Complete your Intelligent Business Profile in the Business Intelligence Hub to unlock strategic matchmaking and opportunities.`,
     category: "welcome",
   });
 
@@ -281,7 +281,7 @@ export async function signup(
   }
 
   const parsed = AdminOrgSetupSchema.safeParse({
-    chamberName: formData.get("chamberName") || "EVOAlliance",
+    chamberName: formData.get("chamberName") || "EVOALLIANCE",
     email: rawEmail,
     password: formData.get("password"),
     planTier: formData.get("planTier") || "enterprise",
@@ -304,7 +304,7 @@ export async function signup(
     console.error("Admin setup DB lookup failed:", err);
     return {
       error:
-        "Cannot connect to the EVOAlliance MySQL database. Verify MYSQL_HOST, MYSQL_DATABASE, MYSQL_USER, and MYSQL_PASSWORD in .env.local (and that schema_mysql.sql is imported).",
+        "Cannot connect to the EVOALLIANCE MySQL database. Verify MYSQL_HOST, MYSQL_DATABASE, MYSQL_USER, and MYSQL_PASSWORD in .env.local (and that schema_mysql.sql is imported).",
     };
   }
 
@@ -326,7 +326,7 @@ export async function signup(
         [userId, emailLower, passwordHash]
       );
 
-      // If setting up EVOAlliance for the first time and canonical seed org exists with 0 owners, claim it
+      // If setting up EVOALLIANCE for the first time and canonical seed org exists with 0 owners, claim it
       const [existingCanonical] = await conn.query(
         "SELECT id FROM organizations WHERE slug = ? LIMIT 1",
         [baseSlug]
@@ -438,7 +438,7 @@ export async function login(
   } catch {
     return {
       error:
-        "Database connection unavailable. Confirm your isolated EVOAlliance MySQL service is running.",
+        "Database connection unavailable. Confirm your isolated EVOALLIANCE MySQL service is running.",
     };
   }
 
@@ -523,7 +523,7 @@ export async function login(
   }
 
   return {
-    error: "No active EVOAlliance organization or member profile is linked to this account.",
+    error: "No active EVOALLIANCE organization or member profile is linked to this account.",
   };
 }
 
@@ -584,8 +584,8 @@ export async function requestPasswordReset(
 
       await sendPlatformEmail({
         to: emailLower,
-        subject: "EVOAlliance Password Reset Request",
-        textBody: `Use the single-use link below within 60 minutes to reset your EVOAlliance password:\n\n${resetUrl}`,
+        subject: "EVOALLIANCE Password Reset Request",
+        textBody: `Use the single-use link below within 60 minutes to reset your EVOALLIANCE password:\n\n${resetUrl}`,
         category: "auth_reset",
       });
 

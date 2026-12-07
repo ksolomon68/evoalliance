@@ -5,35 +5,35 @@
 
 ---
 
-## 1. ChamberCore-to-EVOAlliance Feature Transformation Matrix (Deliverable #4)
+## 1. ChamberCore-to-EVOALLIANCE Feature Transformation Matrix (Deliverable #4)
 
-Every existing module across `chambercore/` (Next.js production codebase) and `chambercore-platform.html` (validated prototype concepts), plus required EVOAlliance capabilities, is classified using the 7-tier transformation taxonomy:
+Every existing module across `chambercore/` (Next.js production codebase) and `chambercore-platform.html` (validated prototype concepts), plus required EVOALLIANCE capabilities, is classified using the 7-tier transformation taxonomy:
 
 1. **Retain as-is** — Keep underlying logic and structure unchanged.
-2. **Rebrand** — Apply EVOAlliance visual system, logo, and terminology.
+2. **Rebrand** — Apply EVOALLIANCE visual system, logo, and terminology.
 3. **Enhance** — Preserve core module and extend schema, UI, and workflows.
 4. **Refactor** — Restructure internal architecture, security, or tenancy flow while keeping domain capability.
-5. **Replace** — Supersede ChamberCore-specific implementation with an EVOAlliance-native module.
+5. **Replace** — Supersede ChamberCore-specific implementation with an EVOALLIANCE-native module.
 6. **Remove** — Purge legacy/inherited ChamberCore artifacts or credentials that pose risk or conflict.
-7. **Develop as a new module** — Net-new strategic capability required for EVOAlliance.
+7. **Develop as a new module** — Net-new strategic capability required for EVOALLIANCE.
 
 | # | Module / Capability | Current Location | Classification | Transformation Specification |
 |---|---|---|---|---|
 | 1 | **MySQL Connection Pool & Transactions** | `lib/db/mysql.ts` | **1. Retain as-is** | Keep `mysql2/promise` pool, parameterized queries, and `transaction()` helper; point env default to `evoalliance`. |
 | 2 | **Password Hashing (`scrypt`)** | `lib/auth/password.ts` | **1. Retain as-is** | Retain Node native `crypto.scrypt` + 16-byte random salt + `timingSafeEqual`. |
 | 3 | **Core UI Primitives** | `components/ui/{Badge,Button,Card,Modal,ProgressBar,StatCard,Tabs}.tsx` | **2. Rebrand** | Preserve clean React 19 primitives; swap `--color-gold`/`#0a1628` tokens to Midnight Navy `#003258`, Electric Cyan `#22C8E5`, and WCAG AA neutral slates. |
-| 4 | **Document Vault & Streaming Download** | `app/(app)/documents`, `app/(portal)/portal/documents`, `app/api/documents/[id]/download` | **3. Enhance** | Rebrand to EVOAlliance; add MIME/size validation (25 MB cap), path-traversal guard, capability-statement & readiness-playbook categories, and visibility scoping. |
+| 4 | **Document Vault & Streaming Download** | `app/(app)/documents`, `app/(portal)/portal/documents`, `app/api/documents/[id]/download` | **3. Enhance** | Rebrand to EVOALLIANCE; add MIME/size validation (25 MB cap), path-traversal guard, capability-statement & readiness-playbook categories, and visibility scoping. |
 | 5 | **Board, Committees, Meetings & Voting** | `app/(app)/{board,committees,meetings,voting}`, `app/(portal)/portal/*` | **2. Rebrand** *(+ security fix)* | Retain all governance workflows; rebrand as **Alliance Leadership**, **Advisory Councils & Committees**, and **Council Polls**; add cross-tenant `org_id` checks on RSVPs/votes. |
 | 6 | **Legislative Action / Advocacy** | `app/(app)/advocacy`, `app/(portal)/portal/advocacy` | **2. Rebrand** | Retain working module (never delete working features); reframe as **Policy & Market Intelligence** with admin toggle to show/hide in member nav. |
-| 7 | **JWT Session, Auth & Onboarding Flow** | `lib/auth/jwt.ts`, `lib/auth/session.ts`, `proxy.ts`, `app/actions/auth.ts`, `app/(auth)/*` | **4. Refactor** | Fix critical `JWT_SECRET` fallback bug; rename cookie `cc_session` → `evo_session`; complete password reset token flow; add rate limiting; refactor `/signup` → `/join` so applicants join **EVOAlliance** as Business Members rather than spinning up separate chamber SaaS tenants. |
+| 7 | **JWT Session, Auth & Onboarding Flow** | `lib/auth/jwt.ts`, `lib/auth/session.ts`, `proxy.ts`, `app/actions/auth.ts`, `app/(auth)/*` | **4. Refactor** | Fix critical `JWT_SECRET` fallback bug; rename cookie `cc_session` → `evo_session`; complete password reset token flow; add rate limiting; refactor `/signup` → `/join` so applicants join **EVOALLIANCE** as Business Members rather than spinning up separate chamber SaaS tenants. |
 | 8 | **Role-Based Access Control & Team Invites** | `lib/auth/permissions.ts`, `app/actions/team.ts`, `app/api/invites/[token]/accept` | **3. Enhance** | Preserve `owner`, `admin` (*Alliance Administrator*), `staff` roles; add multi-representative business account roles (`primary_rep`, `authorized_rep`) so one company can have multiple logins. |
-| 9 | **Public Marketing Website** | `app/(marketing)/*`, `components/marketing/*` | **5. Replace** | Replace the B2B SaaS chamber software pitch (*"$299/mo Chamber Management"*) with the 10-route **EVOAlliance** business network website (*"Where Connections Become Opportunities."*), DFW launch positioning, and EVOBRAND ONE showcase. |
+| 9 | **Public Marketing Website** | `app/(marketing)/*`, `components/marketing/*` | **5. Replace** | Replace the B2B SaaS chamber software pitch (*"$299/mo Chamber Management"*) with the 10-route **EVOALLIANCE** business network website (*"Where Connections Become Opportunities."*), DFW launch positioning, and EVOBRAND ONE showcase. |
 | 10 | **Member Portal Home (`/portal`)** | `app/(portal)/portal/page.tsx` | **5. Replace** | Replace the static 11-card shortcut grid with the personalized **Business Intelligence Hub** (completeness meter, top explainable matches, matched opportunities, readiness insights, upcoming events, and Bolt drawer). |
 | 11 | **Member Roster & Profiles** | `app/(app)/members/*`, `app/(portal)/portal/profile`, `components/portal/ProfileForm.tsx` | **3. Enhance** | Expand basic 6-field profile into **Intelligent Business Profiles** (20+ structured attributes: NAICS, capabilities, certifications, business size, service areas, partnership interests, AI/GovCon readiness, capability statement upload, and field-level `public`/`members_only`/`private` privacy controls). |
-| 12 | **Business Directory** | `app/(app)/directory`, `app/(public)/c/[orgSlug]` | **3. Enhance** | Transform into **EVOAlliance Business Network** (`/network` public + `/portal/network` authenticated) with multi-faceted search/filtering by industry, NAICS, certification, capability, DFW/region, and partnership intent. |
+| 12 | **Business Directory** | `app/(app)/directory`, `app/(public)/c/[orgSlug]` | **3. Enhance** | Transform into **EVOALLIANCE Business Network** (`/network` public + `/portal/network` authenticated) with multi-faceted search/filtering by industry, NAICS, certification, capability, DFW/region, and partnership intent. |
 | 13 | **M2M Marketplace (`Deal` / `Job`)** | `app/(app)/marketplace`, `app/(portal)/portal/marketplace` | **3. Enhance** | Evolve into the **Business Opportunity Center** (`/opportunities`, `/portal/opportunities`) supporting 12 structured categories (RFPs, RFQs, GovCon, commercial contracts, subcontracting, supplier needs, JVs, strategic partnerships, referrals, workforce, sponsorships, deals), saved opportunities, source badges (`Member` vs. `Alliance` vs. `EVOGovCon`), expiration filters, and moderation. |
 | 14 | **Membership Tiers, Dues & Stripe Billing** | `lib/stripe/plans.ts`, `app/(app)/dues`, `app/api/stripe/*`, `app/(app)/settings/billing` | **4. Refactor** | Remove hardcoded SaaS chamber pricing (`$299`/`$499`) and hardcoded `ENUM('bronze','silver','gold')` lock-in; build database-driven **Admin Membership Configuration** supporting Founding, Individual, Business, Corporate, Enterprise, Strategic Partner, and Sponsorship tiers, monthly/annual cadences, promo pricing, representative seats, entitlements, and sandboxed Stripe member checkout. |
-| 15 | **Events & Registration** | `app/(app)/events`, `app/(portal)/portal/events` | **3. Enhance** | Expand to support 12 EVOAlliance event formats (Executive Roundtables, Matchmaking Sessions, GovCon Workshops, AI Implementation Workshops, Virtual/Hybrid, Private Founding Gatherings), capacity enforcement, attendance check-in tracking, `.ics` calendar export, sponsorship linking, and profile-based event recommendations. |
+| 15 | **Events & Registration** | `app/(app)/events`, `app/(portal)/portal/events` | **3. Enhance** | Expand to support 12 EVOALLIANCE event formats (Executive Roundtables, Matchmaking Sessions, GovCon Workshops, AI Implementation Workshops, Virtual/Hybrid, Private Founding Gatherings), capacity enforcement, attendance check-in tracking, `.ics` calendar export, sponsorship linking, and profile-based event recommendations. |
 | 16 | **Admin Dashboard & Analytics** | `app/(app)/dashboard`, `app/(app)/analytics` | **3. Enhance** | Expand into **Executive Intelligence Console** tracking growth, retention, renewals, revenue, directory/connection/referral/opportunity velocity, readiness trends, DFW/geographic distribution, moderation queues, and ecosystem referral telemetry (strictly separating verified DB counts from estimates). |
 | 17 | **ChamberCore FAQ Chatbot Widget** | `components/ui/AssistantWidget.tsx`, `chambercore-assistant-embed.html` | **5. Replace** | Remove hardcoded ChamberCore Q&A and WhatsApp number; replace with the modular **Bolt AI Business Concierge** UI shell and RBAC-scoped context/recommendation service. |
 | 18 | **Strategic Business Matchmaking & Connections** | *(Prototype concept in `chambercore-platform.html`; absent in Next.js)* | **7. Develop as a new module** | Build transparent, rules-based compatibility engine (capabilities, NAICS, geography, partnership objectives, certifications, challenges) with human-readable match reasons, connection requests, leadership introductions, and saved profiles. |
@@ -49,7 +49,7 @@ Every existing module across `chambercore/` (Next.js production codebase) and `c
 ### 2.1 Core Principles
 - **Zero Destructive Drops or Table Renames:** Preserve all 24 existing tables (`organizations`, `members`, `events`, `documents`, etc.) so existing queries, foreign keys, and governance modules remain rock-solid.
 - **Forward-Only Numbered Migrations:** Introduce `db/migrations/` with a `schema_migrations` ledger table instead of re-running `DROP TABLE` scripts.
-- **Independent EVOAlliance Database:** Initialize a clean `evoalliance` MySQL 8.0+ (`utf8mb4_unicode_ci`) schema containing zero ChamberCore customer data, seeded only with the primary `EVOAlliance` organization record (`slug = 'evoalliance'`, `primary_color = '#003258'`) and configurable placeholder tiers.
+- **Independent EVOALLIANCE Database:** Initialize a clean `evoalliance` MySQL 8.0+ (`utf8mb4_unicode_ci`) schema containing zero ChamberCore customer data, seeded only with the primary `EVOALLIANCE` organization record (`slug = 'evoalliance'`, `primary_color = '#003258'`) and configurable placeholder tiers.
 
 ### 2.2 Planned Additive Tables & Non-Destructive Column Extensions
 
@@ -159,15 +159,15 @@ erDiagram
 
 ### 3.1 Single-Network + Regional Chapter Tenancy Model
 - **How ChamberCore Works Today:** Public visitors click "Start Free Trial" (`/signup`), which creates a brand-new tenant in `organizations` and makes the visitor `owner` of their own mini-chamber.
-- **How EVOAlliance Should Operate:**
+- **How EVOALLIANCE Should Operate:**
   - Preserve the `org_id` multi-tenant column across all tables (zero breaking query changes, and supports future regional chapters or enterprise sub-networks if ever desired!).
-  - Configure a primary canonical organization (`EVOAlliance`, configurable via `DEFAULT_ORG_SLUG=evoalliance`) with a `market_region` attribute on members/events/opportunities (`DFW` initially → `Houston`, `Austin`, `San Antonio`, `National`).
-  - Refactor public `/join` ("Join the Alliance") so prospective businesses apply/register as **Alliance Members** under EVOAlliance (creating a `users` account + `members` + `business_profiles` record in `pending` or `active` state based on admin approval/payment settings), while `/signup` for creating new organizations is disabled on the public internet and restricted to super-administrators.
+  - Configure a primary canonical organization (`EVOALLIANCE`, configurable via `DEFAULT_ORG_SLUG=evoalliance`) with a `market_region` attribute on members/events/opportunities (`DFW` initially → `Houston`, `Austin`, `San Antonio`, `National`).
+  - Refactor public `/join` ("Join the Alliance") so prospective businesses apply/register as **Alliance Members** under EVOALLIANCE (creating a `users` account + `members` + `business_profiles` record in `pending` or `active` state based on admin approval/payment settings), while `/signup` for creating new organizations is disabled on the public internet and restricted to super-administrators.
 
 ### 3.2 Domain Service Layer (`lib/services/`)
 Extract business rules out of UI components and thin server actions into testable, RBAC-aware domain services:
 - `lib/services/matchmaking.ts` — Deterministic rules-based compatibility engine producing explainable `MatchReason[]` objects (never opaque/fake percentages), designed with a clean `MatchProvider` interface so vector/LLM re-ranking can plug in during Phase 4.
 - `lib/services/entitlements.ts` — Evaluates `membership_plans.entitlements_json` (e.g., max representatives, opportunity posting quota, matchmaking introductions, founding badge, private event access) without hardcoded tier checks.
-- `lib/services/notifications.ts` — Pluggable notification port (`SandboxNotificationAdapter` writing to DB/logs in dev/staging until `ResendNotificationAdapter` is explicitly enabled for EVOAlliance).
-- `lib/services/billing.ts` — Sandboxed billing adapter (`BILLING_SANDBOX_MODE=true` by default) separating EVOAlliance member dues subscriptions from ChamberCore's legacy SaaS billing.
+- `lib/services/notifications.ts` — Pluggable notification port (`SandboxNotificationAdapter` writing to DB/logs in dev/staging until `ResendNotificationAdapter` is explicitly enabled for EVOALLIANCE).
+- `lib/services/billing.ts` — Sandboxed billing adapter (`BILLING_SANDBOX_MODE=true` by default) separating EVOALLIANCE member dues subscriptions from ChamberCore's legacy SaaS billing.
 - `lib/services/bolt/` — Modular AI Business Concierge context assembler, tool registry, and consent-checked recommendation engine.

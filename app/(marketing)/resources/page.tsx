@@ -22,7 +22,7 @@ export default function ResourcesPage() {
       <div className="mt-12 grid gap-6 md:grid-cols-3">
         <Card className="flex flex-col justify-between">
           <div>
-            <Badge tone="cyan">CONNECT · EVOAlliance</Badge>
+            <Badge tone="cyan">CONNECT · EVOALLIANCE</Badge>
             <h2 className="mt-4 font-display text-lg font-bold text-white">
               Business &amp; Partnership Readiness
             </h2>

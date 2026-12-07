@@ -54,7 +54,7 @@ export default async function PortalReferralsPage() {
           Strategic Referrals
         </h1>
         <p className="mt-1 text-sm text-slate-300">
-          Exchange high-trust client leads, teaming opportunities, and supplier introductions across EVOAlliance.
+          Exchange high-trust client leads, teaming opportunities, and supplier introductions across EVOALLIANCE.
         </p>
       </div>
 

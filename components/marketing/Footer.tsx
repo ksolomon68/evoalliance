@@ -18,10 +18,10 @@ export function Footer() {
 
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-[#22C8E5]">
-              EVOAlliance Platform
+              EVOALLIANCE Platform
             </div>
             <ul className="mt-4 flex flex-col gap-2.5 text-xs">
-              <li><Link href="/about" className="hover:text-white">About EVOAlliance</Link></li>
+              <li><Link href="/about" className="hover:text-white">About EVOALLIANCE</Link></li>
               <li><Link href="/network" className="hover:text-white">Business Network</Link></li>
               <li><Link href="/membership" className="hover:text-white">Business Membership</Link></li>
               <li><Link href="/opportunities" className="hover:text-white">Opportunity Center</Link></li>
@@ -37,7 +37,7 @@ export function Footer() {
             <ul className="mt-4 flex flex-col gap-2.5 text-xs">
               <li>
                 <Link href="/ecosystem" className="hover:text-white">
-                  CONNECT · EVOAlliance
+                  CONNECT · EVOALLIANCE
                 </Link>
               </li>
               <li>

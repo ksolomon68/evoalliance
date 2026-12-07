@@ -23,7 +23,7 @@ export function BoltHubConsole() {
         Describe Your Strategic Objective
       </h2>
       <p className="mt-1 text-xs text-slate-400">
-        Bolt evaluates your authorized EVOAlliance Business Profile, live peer matches, and Opportunity Center records using transparent deterministic routing. External LLM synthesis remains disabled until explicitly configured.
+        Bolt evaluates your authorized EVOALLIANCE Business Profile, live peer matches, and Opportunity Center records using transparent deterministic routing. External LLM synthesis remains disabled until explicitly configured.
       </p>
 
       <form action={action} className="mt-4 flex flex-col gap-3">

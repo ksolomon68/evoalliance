@@ -1,5 +1,5 @@
 -- =====================================================================
--- EVOAlliance — Authoritative Non-Destructive MySQL Schema DDL
+-- EVOALLIANCE — Authoritative Non-Destructive MySQL Schema DDL
 -- EVOBRAND CONCEPTS, LLC | EVOBRAND ONE (CONNECT Pillar)
 -- Safe idempotent bootstrap (`CREATE TABLE IF NOT EXISTS` — zero DROP TABLE)
 -- =====================================================================
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS users (
   INDEX idx_users_email (email)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 2. Organizations (Canonical EVOAlliance Network + Regional Chapters/Tenants)
+-- 2. Organizations (Canonical EVOALLIANCE Network + Regional Chapters/Tenants)
 CREATE TABLE IF NOT EXISTS organizations (
   id VARCHAR(36) NOT NULL PRIMARY KEY,
   name VARCHAR(255) NOT NULL,
@@ -723,12 +723,12 @@ CREATE OR REPLACE VIEW public_org_profile AS
 SELECT id, name, slug, logo_url, primary_color, market_region
 FROM organizations;
 
--- 22. Canonical Seed: EVOAlliance Primary Network & Configurable Unpriced Tier Templates
+-- 22. Canonical Seed: EVOALLIANCE Primary Network & Configurable Unpriced Tier Templates
 INSERT IGNORE INTO organizations (
   id, name, slug, primary_color, market_region, advocacy_enabled, plan_tier, member_limit
 ) VALUES (
   '00000000-0000-4000-8000-000000000001',
-  'EVOAlliance',
+  'EVOALLIANCE',
   'evoalliance',
   '#003258',
   'Dallas-Fort Worth, TX',

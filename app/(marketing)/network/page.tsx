@@ -55,7 +55,7 @@ export default async function PublicNetworkPage({
     <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div>
-          <Badge tone="cyan">EVOAlliance Business Network</Badge>
+          <Badge tone="cyan">EVOALLIANCE Business Network</Badge>
           <h1 className="mt-3 font-display text-3xl font-extrabold text-white sm:text-4xl">
             Verified Alliance Member Organizations
           </h1>

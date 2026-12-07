@@ -25,14 +25,14 @@ export default function EcosystemPage() {
             Pillar 01 · CONNECT
           </div>
           <h2 className="mt-2 font-display text-2xl font-bold text-white">
-            EVOAlliance
+            EVOALLIANCE
           </h2>
           <p className="mt-2 text-sm text-slate-300">
             Business relationships, strategic networking, verified business intelligence profiles, purposeful matchmaking, Opportunity Center, and Strategic Referrals.
           </p>
           <div className="mt-5">
             <ButtonLink href="/join" size="sm">
-              Join EVOAlliance
+              Join EVOALLIANCE
             </ButtonLink>
           </div>
         </Card>
@@ -114,7 +114,7 @@ export default function EcosystemPage() {
           Consent-Gated Intelligence Connecting All Four Divisions
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-200">
-          Bolt is engineered as a modular intelligence layer with strict role-based access control and member-controlled data sharing. Whether you need DFW subcontracting partners via EVOAlliance, procurement readiness via EVOGovCon, executive AI training via EVOBRAND AI, or operational automation via EVOCore, Bolt synthesizes actionable next steps grounded in verified platform records.
+          Bolt is engineered as a modular intelligence layer with strict role-based access control and member-controlled data sharing. Whether you need DFW subcontracting partners via EVOALLIANCE, procurement readiness via EVOGovCon, executive AI training via EVOBRAND AI, or operational automation via EVOCore, Bolt synthesizes actionable next steps grounded in verified platform records.
         </p>
       </Card>
     </div>

@@ -9,7 +9,7 @@ import { logAuditEvent } from "@/lib/security/audit";
 export async function POST(request: NextRequest) {
   if (isBillingSandboxed() || !process.env.STRIPE_WEBHOOK_SECRET) {
     return NextResponse.json(
-      { error: "Webhook disabled while EVOAlliance billing is in sandbox mode." },
+      { error: "Webhook disabled while EVOALLIANCE billing is in sandbox mode." },
       { status: 503 }
     );
   }

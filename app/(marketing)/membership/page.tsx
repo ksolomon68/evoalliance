@@ -59,7 +59,7 @@ export default async function MembershipPage() {
           Membership Designed Around Strategic Return
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          EVOAlliance supports Founding, Individual, Business, Corporate, Enterprise, Strategic Partner, and Sponsorship tiers — managed dynamically by Alliance Administrators with monthly and annual billing options.
+          EVOALLIANCE supports Founding, Individual, Business, Corporate, Enterprise, Strategic Partner, and Sponsorship tiers — managed dynamically by Alliance Administrators with monthly and annual billing options.
         </p>
       </div>
 

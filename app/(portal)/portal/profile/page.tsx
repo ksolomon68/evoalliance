@@ -90,7 +90,7 @@ export default async function PortalProfilePage() {
         Intelligent Business Profile
       </h1>
       <p className="mt-1 mb-6 text-sm text-slate-300">
-        Structure your organization&apos;s capabilities, NAICS codes, certifications, readiness, and privacy preferences to power explainable matchmaking across EVOAlliance.
+        Structure your organization&apos;s capabilities, NAICS codes, certifications, readiness, and privacy preferences to power explainable matchmaking across EVOALLIANCE.
       </p>
 
       <IntelligentProfileEditor initial={initial} representatives={reps} />

@@ -47,11 +47,11 @@ export async function submitReadinessAssessment(
         : "Identify 1–2 high-friction administrative workflows for EVOCore automation piloting."
     );
     recommendations.push(
-      "Update your AI Readiness & Technology Needs tags on your EVOAlliance Business Profile."
+      "Update your AI Readiness & Technology Needs tags on your EVOALLIANCE Business Profile."
     );
   } else if (assessmentType === "govcon_readiness") {
     recommendations.push(
-      "Publish NAICS codes, certifications (HUB, 8(a), WOSB, SDVOSB), and Capability Statement on EVOAlliance."
+      "Publish NAICS codes, certifications (HUB, 8(a), WOSB, SDVOSB), and Capability Statement on EVOALLIANCE."
     );
     recommendations.push(
       "Connect with complementary prime/subcontracting peers in DFW and activate EVOGovCon solicitation tracking."

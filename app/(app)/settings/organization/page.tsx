@@ -27,7 +27,7 @@ export default async function OrganizationSettingsPage() {
         <code className="font-mono text-[#22C8E5]">/c/{fullOrg?.slug}</code>.
       </p>
       <OrganizationForm
-        defaultName={fullOrg?.name ?? "EVOAlliance"}
+        defaultName={fullOrg?.name ?? "EVOALLIANCE"}
         defaultColor={fullOrg?.primary_color ?? "#003258"}
         defaultRegion={org?.marketRegion ?? "Dallas-Fort Worth, TX"}
         defaultAdvocacyEnabled={org?.advocacyEnabled ?? true}

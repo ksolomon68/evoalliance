@@ -1,8 +1,8 @@
-# EVOAlliance — Master Platform Brief
+# EVOALLIANCE — Master Platform Brief
 
 **Parent Company:** EVOBRAND CONCEPTS, LLC  
 **Parent Ecosystem:** EVOBRAND ONE (*The Intelligent Business Ecosystem — "One Ecosystem. Endless Possibilities."*)  
-**Platform Name:** EVOAlliance  
+**Platform Name:** EVOALLIANCE  
 **Ecosystem Pillar:** CONNECT  
 **Category:** The Intelligent Business Network  
 **Tagline:** *Where Connections Become Opportunities.*  
@@ -15,11 +15,11 @@
 
 ## 1. Strategic Vision & Positioning
 
-EVOAlliance is the strategic relationship, membership, and business collaboration engine of the **EVOBRAND ONE** ecosystem. While built upon the proven multi-tenant operational foundation of EVOBRAND's **ChamberCore** platform, EVOAlliance is **not** a traditional chamber of commerce and must never operate as a passive directory or civic club.
+EVOALLIANCE is the strategic relationship, membership, and business collaboration engine of the **EVOBRAND ONE** ecosystem. While built upon the proven multi-tenant operational foundation of EVOBRAND's **ChamberCore** platform, EVOALLIANCE is **not** a traditional chamber of commerce and must never operate as a passive directory or civic club.
 
-EVOAlliance is engineered around measurable commercial outcomes. Every screen, data model, workflow, and intelligence surface must help member organizations answer seven core business questions:
+EVOALLIANCE is engineered around measurable commercial outcomes. Every screen, data model, workflow, and intelligence surface must help member organizations answer seven core business questions:
 
-| # | Core Member Question | EVOAlliance Platform Capability |
+| # | Core Member Question | EVOALLIANCE Platform Capability |
 |---|---|---|
 | 1 | **Who should I connect with?** | Structured Business Intelligence Profiles + Transparent Strategic Matchmaking with human-readable match explanations |
 | 2 | **What business opportunities are available to me?** | Centralized Business Opportunity Center (RFPs, RFQs, subcontracting, joint ventures, commercial & government contracts, referrals) |
@@ -34,8 +34,8 @@ EVOAlliance is engineered around measurable commercial outcomes. Every screen, d
 ## 2. Brand Identity & Design System Specification
 
 ### 2.1 Official Brand Asset Governance
-- **Logo Policy:** Only the official uploaded **EVOAlliance** logo may be used across navigation headers, authentication screens, emails, favicons, and public/member surfaces. Its proportions, typography, globe icon, and visual identity must never be recreated, distorted, or reinterpreted.
-- **Phase 1 Asset Finding:** The workspace currently contains ChamberCore's gold emblem (`logo.png`, `chambercore/public/logo.png`, `favicon.png`) and an EVOBRAND cover graphic (`evobrand-profile-cover.png`), **not** the standalone EVOAlliance logo file. Supplying the official EVOAlliance primary logo (SVG/PNG for dark and light surfaces + favicon mark) is a mandatory gate prior to Phase 2 visual implementation.
+- **Logo Policy:** Only the official uploaded **EVOALLIANCE** logo may be used across navigation headers, authentication screens, emails, favicons, and public/member surfaces. Its proportions, typography, globe icon, and visual identity must never be recreated, distorted, or reinterpreted.
+- **Phase 1 Asset Finding:** The workspace currently contains ChamberCore's gold emblem (`logo.png`, `chambercore/public/logo.png`, `favicon.png`) and an EVOBRAND cover graphic (`evobrand-profile-cover.png`), **not** the standalone EVOALLIANCE logo file. Supplying the official EVOALLIANCE primary logo (SVG/PNG for dark and light surfaces + favicon mark) is a mandatory gate prior to Phase 2 visual implementation.
 
 ### 2.2 Color Architecture (WCAG 2.2 AA Compliant)
 
@@ -59,16 +59,16 @@ ChamberCore's legacy palette (`--color-navy: #0a1628`, `--color-gold: #c8942a`, 
 | **Semantic Danger** | `--evo-rose` | `#EF4444` | Lapsed status, overdue items, destructive actions |
 
 ### 2.3 Typography & Visual Character
-- **Replace Chamber Editorial Serif:** ChamberCore uses `Playfair Display` (a traditional editorial/civic serif) paired with `DM Sans`. For EVOAlliance's executive technology aesthetic, replace `Playfair Display` with a clean geometric/grotesque executive sans-serif such as **`Plus Jakarta Sans`** or **`Inter`** for headings and **`Inter`** / **`DM Sans`** for UI and data density, plus **`JetBrains Mono`** for NAICS codes, solicitation IDs, and financial metrics.
+- **Replace Chamber Editorial Serif:** ChamberCore uses `Playfair Display` (a traditional editorial/civic serif) paired with `DM Sans`. For EVOALLIANCE's executive technology aesthetic, replace `Playfair Display` with a clean geometric/grotesque executive sans-serif such as **`Plus Jakarta Sans`** or **`Inter`** for headings and **`Inter`** / **`DM Sans`** for UI and data density, plus **`JetBrains Mono`** for NAICS codes, solicitation IDs, and financial metrics.
 - **Visual Guardrails:** Generous whitespace, sharp hierarchy, restrained 150–200ms transitions respecting `prefers-reduced-motion`, accessible data visualizations, mobile-first layouts, and zero fabricated metrics, stock clichés, or excessive neon/glassmorphism.
 
 ---
 
 ## 3. Terminology Transformation Dictionary
 
-All user-facing copy, navigation labels, page metadata, notifications, emails, and reports will transition to EVOAlliance terminology, while internal database table/column identifiers remain stable where renaming would introduce unnecessary migration risk:
+All user-facing copy, navigation labels, page metadata, notifications, emails, and reports will transition to EVOALLIANCE terminology, while internal database table/column identifiers remain stable where renaming would introduce unnecessary migration risk:
 
-| Legacy ChamberCore Term | Official EVOAlliance Term | Scope |
+| Legacy ChamberCore Term | Official EVOALLIANCE Term | Scope |
 |---|---|---|
 | Chamber | **Alliance** | Global UI, copy, onboarding, settings |
 | Chamber Member | **Alliance Member** | Admin roster, badges, directory, invites |
@@ -89,12 +89,12 @@ All user-facing copy, navigation labels, page metadata, notifications, emails, a
 
 ## 4. Proposed Public Website Sitemap (Deliverable #7)
 
-The current marketing site (`app/(marketing)/page.tsx`) is a B2B SaaS sales page pitching software to chambers of commerce (*"Stop Running Your Chamber on Spreadsheets — $299/mo"*). It will be replaced with EVOAlliance's public business network website while preserving clean modular route groups under `app/(marketing)/`:
+The current marketing site (`app/(marketing)/page.tsx`) is a B2B SaaS sales page pitching software to chambers of commerce (*"Stop Running Your Chamber on Spreadsheets — $299/mo"*). It will be replaced with EVOALLIANCE's public business network website while preserving clean modular route groups under `app/(marketing)/`:
 
 ```mermaid
 flowchart TD
     Root["/ (Homepage)"]
-    About["/about (About EVOAlliance)"]
+    About["/about (About EVOALLIANCE)"]
     Network["/network (Business Network Directory)"]
     Membership["/membership (Business Membership & Founding Tiers)"]
     Opportunities["/opportunities (Public Opportunity Preview)"]
@@ -118,18 +118,18 @@ flowchart TD
 ```
 
 ### 4.1 Primary Navigation Bar
-- **Left:** Official EVOAlliance Logo
-- **Center Links:** `Home` · `About EVOAlliance` · `Business Network` · `Membership` · `Opportunities` · `Events` · `Resources` · `EVOBRAND ONE`
+- **Left:** Official EVOALLIANCE Logo
+- **Center Links:** `Home` · `About EVOALLIANCE` · `Business Network` · `Membership` · `Opportunities` · `Events` · `Resources` · `EVOBRAND ONE`
 - **Right Actions:** `Member Login` (secondary link) · `Join the Alliance` (primary Electric Cyan CTA)
 
 ### 4.2 Homepage Section Blueprint (`/`)
 1. **Hero Section:**
    - **Headline:** *Where Connections Become Opportunities.*
-   - **Supporting Copy:** *EVOAlliance is an intelligent business network connecting entrepreneurs, executives, organizations and strategic partners to the relationships, resources and opportunities that drive meaningful business growth.*
+   - **Supporting Copy:** *EVOALLIANCE is an intelligent business network connecting entrepreneurs, executives, organizations and strategic partners to the relationships, resources and opportunities that drive meaningful business growth.*
    - **Primary CTA:** `Join the Alliance` (`/join`) | **Secondary CTA:** `Explore the Ecosystem` (`/ecosystem`)
    - **Market Indicator:** *Launching in Dallas–Fort Worth · Built for National Scale*
-2. **Introduction to EVOAlliance:** Positioning as an outcome-driven business network vs. passive civic membership.
-3. **Why EVOAlliance Is Different:** Structured business intelligence, purposeful matchmaking, verified capability profiles, and ecosystem interoperability.
+2. **Introduction to EVOALLIANCE:** Positioning as an outcome-driven business network vs. passive civic membership.
+3. **Why EVOALLIANCE Is Different:** Structured business intelligence, purposeful matchmaking, verified capability profiles, and ecosystem interoperability.
 4. **Member Advantages:** Strategic introductions, opportunity access, executive roundtables, capability visibility, and readiness growth (driven by admin-configurable copy, no hardcoded unapproved pricing).
 5. **Intelligent Business Matchmaking:** Transparent explanation of how capability, NAICS, industry, and partnership matching works.
 6. **Strategic Partnership Opportunities:** Teaming, subcontracting, joint ventures, and supplier/vendor alignment.
