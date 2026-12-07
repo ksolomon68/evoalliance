@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AllianceMap } from "@/components/marketing/AllianceMap";
+import { AllianceHero } from "@/components/marketing/AllianceHero";
 import { safeQuery } from "@/lib/db/mysql";
 import { DEFAULT_ORG_SLUG } from "@/lib/auth/constants";
 import { ButtonLink } from "@/components/ui/Button";
@@ -91,22 +91,7 @@ export default async function HomePage() {
 
   return (
     <div className="alliance-home">
-      <section className="alliance-hero">
-        <div className="hero-layout">
-          <div className="hero-copy">
-            <div className="hero-eyebrow"><span /> THE INTELLIGENT BUSINESS NETWORK</div>
-            <h1>Where connections become <em>opportunities.</em></h1>
-            <p>EVOALLIANCE connects entrepreneurs, executives, and strategic partners to the relationships, resources, and opportunities that move business forward.</p>
-            <div className="hero-actions">
-              <ButtonLink href="/join" size="lg">Join the Alliance <span aria-hidden="true">↗</span></ButtonLink>
-              <Link href="/about" className="hero-secondary">Discover the difference <span aria-hidden="true">→</span></Link>
-            </div>
-            <div className="hero-location"><span className="location-symbol" aria-hidden="true">◎</span><div><strong>Rooted in Dallas–Fort Worth.</strong><span>Built for connections nationwide.</span></div></div>
-          </div>
-          <AllianceMap />
-        </div>
-        <div className="hero-foundation"><span>STRATEGIC RELATIONSHIPS. SHARED SUCCESS.</span><a href="#member-advantages">See what moves you forward <span aria-hidden="true">↓</span></a></div>
-      </section>
+      <AllianceHero />
 
       <nav className="ecosystem-strip" aria-label="Explore our ecosystem">
         <div className="ecosystem-strip-inner">

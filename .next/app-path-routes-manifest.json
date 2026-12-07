@@ -74,14 +74,14 @@
   "/(portal)/portal/referrals/page": "/portal/referrals",
   "/(portal)/portal/stories/page": "/portal/stories",
   "/(portal)/portal/voting/page": "/portal/voting",
+  "/(marketing)/ecosystem/page": "/ecosystem",
   "/(marketing)/about/page": "/about",
   "/(marketing)/contact/page": "/contact",
   "/(marketing)/join/page": "/join",
-  "/(marketing)/events-calendar/page": "/events-calendar",
-  "/(marketing)/ecosystem/page": "/ecosystem",
-  "/(marketing)/membership/page": "/membership",
   "/(marketing)/network/page": "/network",
-  "/(marketing)/opportunities/page": "/opportunities",
+  "/(marketing)/events-calendar/page": "/events-calendar",
+  "/(marketing)/membership/page": "/membership",
   "/(marketing)/resources/page": "/resources",
-  "/(marketing)/page": "/"
+  "/(marketing)/page": "/",
+  "/(marketing)/opportunities/page": "/opportunities"
 }
