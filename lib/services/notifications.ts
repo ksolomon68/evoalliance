@@ -1,6 +1,7 @@
 import "server-only";
 import crypto from "crypto";
 import tls from "tls";
+import { isIP } from "net";
 import { execute } from "@/lib/db/mysql";
 
 export type TransactionalEmailInput = {
@@ -52,13 +53,16 @@ async function sendViaSmtpTls(params: {
   to: string;
   subject: string;
   textBody: string;
-}): Promise<boolean> {
+}): Promise<{ ok: boolean; error?: string }> {
   return new Promise((resolve) => {
+    const isLocal = params.host === "127.0.0.1" || params.host === "localhost";
     const socket = tls.connect(
       {
         host: params.host,
         port: params.port,
-        rejectUnauthorized: process.env.SMTP_REJECT_UNAUTHORIZED !== "false",
+        servername: isIP(params.host) ? undefined : params.host,
+        rejectUnauthorized:
+          !isLocal && process.env.SMTP_REJECT_UNAUTHORIZED !== "false",
       },
       () => {
         // Connected; wait for 220 greeting
@@ -68,6 +72,7 @@ async function sendViaSmtpTls(params: {
     socket.setTimeout(15_000);
     let buffer = "";
     let step = 0;
+    let settled = false;
 
     const safeSubject = params.subject.replace(/[\r\n]+/g, " ");
     const safeBody = params.textBody.replace(/^\./gm, "..").replace(/\r?\n/g, "\r\n");
@@ -94,17 +99,20 @@ async function sendViaSmtpTls(params: {
       "QUIT",
     ];
 
-    const finish = (ok: boolean) => {
+    const finish = (ok: boolean, error?: string) => {
+      if (settled) return;
+      settled = true;
       try {
         socket.destroy();
       } catch {}
-      resolve(ok);
+      resolve({ ok, error });
     };
 
-    socket.on("timeout", () => finish(false));
+    socket.on("timeout", () => finish(false, "SMTP connection timed out (15s)"));
+    socket.on("close", () => finish(false, "SMTP socket closed unexpectedly"));
     socket.on("error", (err) => {
       console.error("SMTP delivery error:", err.message);
-      finish(false);
+      finish(false, err.message);
     });
 
     socket.on("data", (chunk) => {
@@ -116,8 +124,15 @@ async function sendViaSmtpTls(params: {
         if (!line || line[3] === "-") continue; // Multi-line SMTP response
         const code = parseInt(line.slice(0, 3), 10);
         if (code >= 400) {
-          console.error("SMTP rejected command at step", step, ":", line);
-          finish(false);
+          const msg = `SMTP step ${step} rejected: ${line}`;
+          console.error(msg);
+          finish(false, msg);
+          return;
+        }
+        // DATA accepted: delivery succeeded even if the server closes before QUIT.
+        if (step === 8 && code === 250) {
+          socket.write("QUIT\r\n");
+          finish(true);
           return;
         }
         if (step < commands.length) {
@@ -168,7 +183,7 @@ export async function sendPlatformEmail(
   if (mode === "smtp") {
     const user = process.env.SMTP_USER!;
     const fromHeader = process.env.EMAIL_FROM || `EVOAlliance <${user}>`;
-    const ok = await sendViaSmtpTls({
+    const result = await sendViaSmtpTls({
       host: process.env.SMTP_HOST!,
       port: parseInt(process.env.SMTP_PORT || "465", 10),
       user,
@@ -179,7 +194,25 @@ export async function sendPlatformEmail(
       subject: input.subject,
       textBody: input.textBody,
     });
-    return { delivered: ok, sandboxed: false, messageId };
+    if (!result.ok) {
+      try {
+        await execute(
+          `INSERT INTO sandbox_outbox_emails (
+            id, org_id, recipient_email, subject, body_text, category, delivery_mode
+          ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          [
+            messageId,
+            input.orgId ?? null,
+            input.to.toLowerCase(),
+            input.subject,
+            `${input.textBody}\n\n[SMTP_ERROR]: ${result.error || "Unknown error"}`,
+            input.category,
+            "smtp_failed",
+          ]
+        );
+      } catch {}
+    }
+    return { delivered: result.ok, sandboxed: false, messageId };
   }
 
   const fromAddress =
