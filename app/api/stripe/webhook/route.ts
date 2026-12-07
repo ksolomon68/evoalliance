@@ -5,6 +5,7 @@ import { getStripeClientOrNull, isBillingSandboxed } from "@/lib/stripe/client";
 import { planByPriceId } from "@/lib/stripe/plans";
 import { execute, transaction } from "@/lib/db/mysql";
 import { logAuditEvent } from "@/lib/security/audit";
+import { handleMemberBillingEvent } from "@/lib/stripe/member-webhook";
 
 export async function POST(request: NextRequest) {
   if (isBillingSandboxed() || !process.env.STRIPE_WEBHOOK_SECRET) {
@@ -38,6 +39,15 @@ export async function POST(request: NextRequest) {
       { error: `Invalid signature: ${(err as Error).message}` },
       { status: 400 }
     );
+  }
+
+  try {
+    if (await handleMemberBillingEvent(stripe, event)) {
+      return NextResponse.json({ received: true });
+    }
+  } catch (error) {
+    console.error("Member billing webhook failed", error instanceof Error ? error.message : "Unknown error");
+    return NextResponse.json({ error: "Unable to synchronize member billing. Retry this event." }, { status: 500 });
   }
 
   switch (event.type) {

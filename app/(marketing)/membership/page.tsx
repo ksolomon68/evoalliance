@@ -1,153 +1,61 @@
-import { safeQuery } from "@/lib/db/mysql";
-import { DEFAULT_ORG_SLUG } from "@/lib/auth/constants";
-import { Card } from "@/components/ui/Card";
+import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
-import type { MembershipPlanRow } from "@/lib/types/database.types";
+import { MEMBERSHIP_LEVELS, FOUNDING_OFFER } from "@/lib/membership-catalog";
 
-export const dynamic = "force-dynamic";
+export const metadata = { title: "Business Membership" };
+const dollars = (value: number) => `$${value.toLocaleString("en-US")}`;
 
-export const metadata = {
-  title: "Business Membership",
-};
-
-const FALLBACK_CONFIGURABLE_TIERS = [
-  {
-    slug: "founding-alliance",
-    name: "Founding Membership",
-    category: "Charter Cohort · Dallas-Fort Worth",
-    isFounding: true,
-    seats: 3,
-    summary:
-      "Charter recognition, priority strategic matchmaking introductions, executive roundtable invitations, and multi-representative Business Intelligence Hub access.",
-  },
-  {
-    slug: "business-membership",
-    name: "Business Membership",
-    category: "Growth & Small-to-Midsize Enterprises",
-    isFounding: false,
-    seats: 2,
-    summary:
-      "Structured Intelligent Business Profile, capability search visibility, Opportunity Center publishing, Alliance Events access, and Bolt Concierge guidance.",
-  },
-  {
-    slug: "corporate-enterprise",
-    name: "Corporate & Enterprise Partner",
-    category: "Multi-Seat Corporate & Strategic Partners",
-    isFounding: false,
-    seats: 10,
-    summary:
-      "Expanded authorized representative seats, supplier & subcontracting opportunity broadcasting, sponsorship options, and cross-ecosystem alignment.",
-  },
-];
-
-export default async function MembershipPage() {
-  const { rows: dbPlans } = await safeQuery<MembershipPlanRow>(
-    `SELECT mp.*
-     FROM membership_plans mp
-     INNER JOIN organizations o ON o.id = mp.org_id
-     WHERE o.slug = ? AND mp.is_public = 1 AND mp.is_active = 1
-     ORDER BY mp.sort_order ASC, mp.name ASC`,
-    [DEFAULT_ORG_SLUG]
-  );
-
+export default function MembershipPage() {
   return (
     <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
       <div className="max-w-3xl">
-        <Badge tone="cyan">Business Membership Architecture</Badge>
-        <h1 className="mt-4 font-display text-4xl font-extrabold text-white sm:text-5xl">
-          Membership Designed Around Strategic Return
-        </h1>
-        <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-          EVOALLIANCE supports Founding, Individual, Business, Corporate, Enterprise, Strategic Partner, and Sponsorship tiers — managed dynamically by Alliance Administrators with monthly and annual billing options.
-        </p>
+        <Badge tone="cyan">Your next chapter starts here</Badge>
+        <h1 className="mt-5 font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">The right connections.<br />A membership that grows with you.</h1>
+        <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-300">Choose the level of access and personal support that fits your business. Rooted in Dallas–Fort Worth. Built for opportunity nationwide.</p>
+        <p className="mt-5 text-sm font-semibold text-[#56DAF0]">Choose annual billing and save the equivalent of two months.</p>
       </div>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-3">
-        {dbPlans.length > 0
-          ? dbPlans.map((plan) => (
-              <Card
-                key={plan.id}
-                className={`flex flex-col justify-between ${
-                  plan.is_founding ? "border-[#22C8E5]/50 bg-[#06213B]" : ""
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge tone={plan.is_founding ? "cyan" : "muted"}>
-                      {plan.tier_category.replace("_", " ").toUpperCase()}
-                    </Badge>
-                    <span className="text-xs text-slate-400">
-                      Up to {plan.included_seats} rep{plan.included_seats === 1 ? "" : "s"}
-                    </span>
-                  </div>
-                  <h2 className="mt-4 font-display text-xl font-bold text-white">
-                    {plan.name}
-                  </h2>
-                  <div className="mt-3 font-mono text-lg font-bold text-[#22C8E5]">
-                    {plan.annual_price != null
-                      ? `$${Number(plan.annual_price).toLocaleString()}/yr`
-                      : plan.monthly_price != null
-                        ? `$${Number(plan.monthly_price).toLocaleString()}/mo`
-                        : "[Pricing Configured Upon Final Approval]"}
-                  </div>
-                  {plan.description && (
-                    <p className="mt-3 text-xs leading-relaxed text-slate-300">
-                      {plan.description}
-                    </p>
-                  )}
-                </div>
-                <div className="mt-6 pt-4 border-t border-white/10">
-                  <ButtonLink
-                    href={`/join?plan=${encodeURIComponent(plan.slug)}`}
-                    className="w-full"
-                    variant={plan.is_founding ? "filled" : "outline"}
-                  >
-                    Apply for {plan.is_founding ? "Founding Cohort" : "Membership"}
-                  </ButtonLink>
-                </div>
-              </Card>
-            ))
-          : FALLBACK_CONFIGURABLE_TIERS.map((tier) => (
-              <Card
-                key={tier.slug}
-                className={`flex flex-col justify-between ${
-                  tier.isFounding ? "border-[#22C8E5]/50 bg-[#06213B]" : ""
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <Badge tone={tier.isFounding ? "cyan" : "muted"}>
-                      {tier.category}
-                    </Badge>
-                    <span className="text-xs text-slate-400">
-                      {tier.seats} Authorized Seats
-                    </span>
-                  </div>
-                  <h2 className="mt-4 font-display text-xl font-bold text-white">
-                    {tier.name}
-                  </h2>
-                  <div className="mt-3">
-                    <Badge tone="amber">
-                      Placeholder — Tier Pricing Pending Executive Approval
-                    </Badge>
-                  </div>
-                  <p className="mt-4 text-xs leading-relaxed text-slate-300">
-                    {tier.summary}
-                  </p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-white/10">
-                  <ButtonLink
-                    href={`/join?plan=${tier.slug}`}
-                    className="w-full"
-                    variant={tier.isFounding ? "filled" : "outline"}
-                  >
-                    Express Membership Interest
-                  </ButtonLink>
-                </div>
-              </Card>
-            ))}
+        {MEMBERSHIP_LEVELS.map((plan) => {
+          const recommended = plan.slug === "growth-alliance";
+          return (
+            <article key={plan.slug} className={`flex flex-col rounded-2xl border p-7 sm:p-8 ${recommended ? "border-[#22C8E5] bg-[#0a2c43] shadow-xl shadow-black/15" : "border-white/15 bg-[#06213B]/60"}`}>
+              <div className="min-h-7">{recommended ? <Badge tone="cyan">Recommended</Badge> : <span className="text-xs font-semibold uppercase tracking-widest text-slate-400">{plan.seats} representatives included</span>}</div>
+              <h2 className="mt-5 font-display text-2xl font-bold">{plan.name}</h2>
+              <p className="mt-3 min-h-16 text-sm leading-relaxed text-slate-300">{plan.description}</p>
+              <div className="mt-7"><span className="font-display text-4xl font-semibold tracking-tight">{dollars(plan.annual)}</span><span className="ml-2 text-sm text-slate-300">/ year</span></div>
+              <p className="mt-2 text-sm text-slate-300">Or {dollars(plan.monthly)} billed monthly</p>
+              <p className="mt-3 text-xs font-semibold text-[#56DAF0]">Save {dollars(plan.monthly * 12 - plan.annual)} annually · Up to {plan.seats} representatives</p>
+              <ul className="my-7 flex-1 space-y-4 border-t border-white/10 pt-7">
+                {plan.features.map((feature) => <li key={feature} className="flex gap-3 text-sm leading-relaxed text-slate-200"><span aria-hidden="true" className="text-[#56DAF0]">✓</span>{feature}</li>)}
+              </ul>
+              <ButtonLink href={`/join?plan=${plan.slug}`} variant={recommended ? "filled" : "outline"} className="w-full">Apply for {plan.name} <span aria-hidden="true">↗</span></ButtonLink>
+            </article>
+          );
+        })}
       </div>
+      <p className="mt-5 text-xs leading-relaxed text-slate-400">All prices in USD, before any applicable taxes. Annual plans are billed once per year; monthly plans are billed each month. Applying does not charge your card.</p>
+
+      <section aria-labelledby="founding-heading" className="mt-14 grid gap-8 rounded-2xl border border-[#22C8E5]/30 bg-[#003258]/40 p-7 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+        <div>
+          <Badge tone="cyan">Dallas–Fort Worth founding cohort</Badge>
+          <h2 id="founding-heading" className="mt-4 text-3xl font-semibold">Help shape what comes next.</h2>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">The first {FOUNDING_OFFER.limit} approved founding businesses receive Growth Alliance membership, permanent founding recognition, and a personal onboarding session.</p>
+          <p className="mt-3 text-sm text-slate-300">Founding recognition stays with you. The introductory price applies to your first year only.</p>
+        </div>
+        <div className="lg:max-w-xs">
+          <p><strong className="text-4xl font-semibold">{dollars(FOUNDING_OFFER.firstYear)}</strong><span className="ml-2 text-sm text-slate-300">first year</span></p>
+          <p className="mt-2 text-sm text-slate-300">Renews at {dollars(FOUNDING_OFFER.renewal)}/year.</p>
+          <ButtonLink href={`/join?plan=${FOUNDING_OFFER.slug}`} className="mt-6 w-full">Apply for Founding Membership</ButtonLink>
+          <p className="mt-3 text-xs text-slate-400">Annual billing only. Subject to approval and availability.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="membership-details" className="mt-16 grid gap-10 border-t border-white/10 pt-10 md:grid-cols-2">
+        <div><h2 id="membership-details" className="text-xl font-semibold">Built on meaningful connections.</h2><p className="mt-3 text-sm leading-relaxed text-slate-300">Curated introductions depend on suitable matches and mutual interest. Membership does not guarantee leads, contracts, or revenue.</p></div>
+        <div><h2 className="text-xl font-semibold">Need something more tailored?</h2><p className="mt-3 text-sm leading-relaxed text-slate-300">Premium events, certification programs, consulting, custom automation, and sponsorships are priced separately.</p><Link href="/contact" className="mt-4 inline-block text-sm font-semibold text-[#56DAF0] hover:underline">Talk with us about partnerships →</Link></div>
+      </section>
     </div>
   );
 }

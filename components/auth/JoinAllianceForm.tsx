@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { joinAlliance, type FormState } from "@/app/actions/auth";
 import { Button } from "@/components/ui/Button";
+import { MEMBERSHIP_LEVELS, FOUNDING_OFFER } from "@/lib/membership-catalog";
 
 const INDUSTRIES = [
   "Construction, Architecture & Engineering",
@@ -18,6 +19,8 @@ const INDUSTRIES = [
 ];
 
 export function JoinAllianceForm({ defaultPlan }: { defaultPlan?: string }) {
+  const selectedPlan = MEMBERSHIP_LEVELS.find((plan) => plan.slug === defaultPlan);
+  const isFounding = defaultPlan === FOUNDING_OFFER.slug;
   const [state, action, pending] = useActionState<FormState, FormData>(
     joinAlliance,
     undefined
@@ -25,6 +28,15 @@ export function JoinAllianceForm({ defaultPlan }: { defaultPlan?: string }) {
 
   return (
     <form action={action} className="flex flex-col gap-4">
+      {(selectedPlan || isFounding) && (
+        <div className="rounded-xl border border-[#22C8E5]/30 bg-[#003258]/40 p-4 text-sm">
+          <p className="font-semibold text-white">{isFounding ? "Founding Membership · Growth Alliance" : selectedPlan?.name}</p>
+          <p className="mt-1 text-slate-300">{isFounding
+            ? "$790 for your first year; renews at $990/year. Subject to approval and availability."
+            : `$${selectedPlan!.annual.toLocaleString("en-US")}/year or $${selectedPlan!.monthly}/month.`}</p>
+          <p className="mt-2 text-xs text-slate-400">This application does not charge your card.</p>
+        </div>
+      )}
       {defaultPlan && (
         <input type="hidden" name="planSlug" value={defaultPlan} />
       )}

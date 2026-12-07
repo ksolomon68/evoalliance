@@ -1,16 +1,20 @@
 import { requireMember } from "@/lib/auth/session";
-import { query, queryOne } from "@/lib/db/mysql";
+import { query, safeQueryOne } from "@/lib/db/mysql";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { TierBadge } from "@/components/members/TierBadge";
+import { MemberBillingPanel } from "@/components/portal/MemberBillingPanel";
+import { isBillingSandboxed } from "@/lib/stripe/client";
 
-export default async function PortalDuesPage() {
+export default async function PortalDuesPage({ searchParams }: { searchParams: Promise<{ checkout?: string }> }) {
   const member = await requireMember();
+  const params = await searchParams;
 
-  const pricing = await queryOne<{ annual_price: number }>(
-    "SELECT annual_price FROM dues_tier_pricing WHERE org_id = ? AND tier = ?",
-    [member.orgId, member.tier]
-  );
+  const { row: billing, dbAvailable } = await safeQueryOne<{
+    stripe_customer_id: string | null; subscription_status: string | null;
+    founding_approved: number; founding_redeemed: number;
+    cancel_at_period_end: number; current_period_end: Date | string | null;
+  }>("SELECT * FROM member_billing WHERE member_id = ?", [member.id]);
+  const { row: plan } = await safeQueryOne<{ slug: string }>("SELECT slug FROM membership_plans WHERE id = ? AND org_id = ?", [member.planId, member.orgId]);
 
   const invoices = await query<{
     id: string;
@@ -41,35 +45,25 @@ export default async function PortalDuesPage() {
       <p className="mt-1 mb-6 text-sm text-text-muted">
         Your membership plan and dues payment history.
       </p>
+      {params.checkout === "success" && <p role="status" className="mb-6 rounded-lg border border-cyan/30 bg-cyan/10 p-4 text-sm">Checkout returned successfully. Your membership status updates when Stripe confirms payment. Refresh this page in a moment if it is still pending.</p>}
+      {params.checkout === "cancelled" && <p role="status" className="mb-6 text-sm text-slate-300">Checkout was canceled. You can choose a membership and try again.</p>}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <div className="mb-3 flex items-center justify-between">
-            <div className="font-display text-xl font-bold text-off-white capitalize">
-              {member.tier} Membership
-            </div>
-            <TierBadge tier={member.tier} />
-          </div>
-          <div className="text-sm text-text-muted">
-            {pricing?.annual_price != null
-              ? `$${Number(pricing.annual_price).toLocaleString()} / year`
-              : "Annual price not set by your chamber yet."}
-          </div>
-          {outstanding.length > 0 ? (
-            <div className="mt-4 rounded-lg border border-red-500/25 bg-red-500/10 p-3 text-sm text-red-300">
-              You have {outstanding.length} outstanding invoice
-              {outstanding.length === 1 ? "" : "s"} totaling $
-              {outstandingTotal.toLocaleString()}. Contact your chamber to pay.
-            </div>
-          ) : (
-            <div className="mt-4 text-sm text-green">No outstanding balance.</div>
-          )}
-        </Card>
+        <MemberBillingPanel
+          defaultPlan={billing?.founding_redeemed && plan?.slug === "founding-alliance" ? "growth-alliance" : plan?.slug || "business-membership"}
+          canManage={["primary", "billing"].includes(member.repRole) && member.status !== "archived"}
+          available={dbAvailable && !isBillingSandboxed() && !!process.env.STRIPE_WEBHOOK_SECRET}
+          hasCustomer={!!billing?.stripe_customer_id} status={billing?.subscription_status || null}
+          foundingApproved={!!billing?.founding_approved} foundingRedeemed={!!billing?.founding_redeemed}
+          cancelAtPeriodEnd={!!billing?.cancel_at_period_end}
+          periodEnd={billing?.current_period_end ? new Date(billing.current_period_end).toLocaleDateString("en-US", { timeZone: "America/Chicago" }) : null}
+        />
 
         <Card className="!p-0 overflow-hidden">
           <div className="px-5 pt-4 pb-2 text-sm font-semibold text-off-white">
-            Payment History
+            Other Alliance Invoices
           </div>
+          <p className="px-5 pb-3 text-xs text-slate-400">Subscription invoices and receipts are available in Manage billing. {outstanding.length > 0 ? `Other outstanding invoices: $${outstandingTotal.toLocaleString()}. Contact EVOAlliance to arrange payment.` : ""}</p>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="bg-white/5 text-xs uppercase tracking-wide text-text-muted">

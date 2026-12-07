@@ -4,9 +4,16 @@ import { MembershipPlanForm } from "@/components/settings/MembershipPlanForm";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import type { MembershipPlanRow } from "@/lib/types/database.types";
+import { FoundingApprovalButton } from "@/components/settings/FoundingApprovalButton";
 
 export default async function AdminMembershipSettingsPage() {
   const org = await requireOrg();
+  const { rows: applicants, dbAvailable: billingReady } = await safeQuery<{
+    id: string; business_name: string; founding_approved: number | null; founding_redeemed: number | null;
+  }>(`SELECT m.id, m.business_name, b.founding_approved, b.founding_redeemed
+      FROM members m LEFT JOIN member_billing b ON b.member_id = m.id
+      WHERE m.org_id = ? AND m.is_founding = 1 AND m.status <> 'archived'
+      ORDER BY m.created_at ASC`, [org.id]);
 
   const { rows: plans } = await safeQuery<MembershipPlanRow>(
     "SELECT * FROM membership_plans WHERE org_id = ? ORDER BY sort_order ASC, name ASC",
@@ -20,11 +27,19 @@ export default async function AdminMembershipSettingsPage() {
           Configurable Membership Architecture
         </h1>
         <p className="mt-1 text-sm text-slate-300">
-          Configure Founding, Individual, Business, Corporate, Enterprise, Strategic Partner, and Sponsorship offerings dynamically without code changes.
+          Manage member plan records and founding approvals. Public launch pricing and Stripe checkout use the approved membership catalog; keep these records aligned with that catalog.
         </p>
       </div>
 
       <MembershipPlanForm />
+
+      <Card>
+        <h2 className="text-xl font-semibold">Founding membership approvals</h2>
+        <p className="mt-2 text-sm text-slate-300">Approve up to 25 businesses for the $790 first year of annual Growth Alliance. Applying or checking the founding-interest box does not grant the discount. Stripe also enforces the coupon redemption limit.</p>
+        {!billingReady && <p className="mt-4 text-sm text-amber-200">Apply the member billing database migration to enable approvals.</p>}
+        {billingReady && !applicants.length && <p className="mt-4 text-sm text-slate-400">No founding applicants yet.</p>}
+        <ul className="mt-5 space-y-4">{applicants.map(member => <li key={member.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4"><span>{member.business_name}</span>{member.founding_redeemed ? <Badge tone="cyan">Redeemed</Badge> : member.founding_approved ? <Badge tone="cyan">Approved</Badge> : ["owner", "admin"].includes(org.role) ? <FoundingApprovalButton memberId={member.id} /> : <Badge tone="muted">Awaiting administrator approval</Badge>}</li>)}</ul>
+      </Card>
 
       <div className="grid gap-4 md:grid-cols-2">
         {plans.map((p) => (

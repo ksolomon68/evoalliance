@@ -17,6 +17,7 @@ import { checkRateLimit } from "@/lib/security/rate-limit";
 import { logAuditEvent } from "@/lib/security/audit";
 import { sendPlatformEmail } from "@/lib/services/notifications";
 import type { PlanTier } from "@/lib/types/database.types";
+import { MEMBERSHIP_LEVELS, FOUNDING_OFFER } from "@/lib/membership-catalog";
 
 export type FormState = { error?: string; success?: boolean; message?: string } | undefined;
 
@@ -129,6 +130,25 @@ export async function joinAlliance(
 
       let selectedPlanId: string | null = null;
       if (d.planSlug) {
+        const catalogPlan = MEMBERSHIP_LEVELS.find((plan) => plan.slug === d.planSlug);
+        const foundingPlan = d.planSlug === FOUNDING_OFFER.slug;
+        if (catalogPlan || foundingPlan) {
+          const plan = catalogPlan ?? MEMBERSHIP_LEVELS[1];
+          await conn.execute(
+            `INSERT INTO membership_plans
+              (id, org_id, slug, name, tier_category, description, monthly_price, annual_price,
+               promotional_price, promotional_label, included_seats, is_founding, is_public, is_active)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1)
+             ON DUPLICATE KEY UPDATE id = id`,
+            [crypto.randomUUID(), allianceOrg.id, d.planSlug,
+              foundingPlan ? "Founding Membership" : plan.name,
+              foundingPlan ? "founding" : plan.slug === "corporate-enterprise" ? "corporate" : "business",
+              plan.description, foundingPlan ? null : plan.monthly, plan.annual,
+              foundingPlan ? FOUNDING_OFFER.firstYear : null,
+              foundingPlan ? "First year only; renews at $990/year" : null,
+              plan.seats, foundingPlan ? 1 : 0]
+          );
+        }
         try {
           const [planRows] = await conn.query(
             "SELECT id FROM membership_plans WHERE org_id = ? AND slug = ? LIMIT 1",
@@ -139,6 +159,9 @@ export async function joinAlliance(
           }
         } catch {
           selectedPlanId = null;
+        }
+        if ((catalogPlan || foundingPlan) && !selectedPlanId) {
+          throw new Error("Selected membership plan could not be saved.");
         }
       }
 
@@ -243,7 +266,7 @@ export async function joinAlliance(
     maxAge: 60 * 60 * 24 * 14,
   });
 
-  redirect("/portal?welcome=1");
+  redirect(d.planSlug ? "/portal/dues?welcome=1" : "/portal?welcome=1");
 }
 
 /**
