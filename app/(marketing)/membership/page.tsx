@@ -41,14 +41,14 @@ export default function MembershipPage() {
         <div>
           <Badge tone="cyan">Dallas–Fort Worth founding cohort</Badge>
           <h2 id="founding-heading" className="mt-4 text-3xl font-semibold">Help shape what comes next.</h2>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">The first {FOUNDING_OFFER.limit} approved founding businesses receive Growth Alliance membership, permanent founding recognition, and a personal onboarding session.</p>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300">The first {FOUNDING_OFFER.limit} founding businesses receive Growth Alliance membership, permanent founding recognition, and a personal onboarding session — first-come, first-served.</p>
           <p className="mt-3 text-sm text-slate-300">Founding recognition stays with you. The introductory price applies to your first year only.</p>
         </div>
         <div className="lg:max-w-xs">
           <p><strong className="text-4xl font-semibold">{dollars(FOUNDING_OFFER.firstYear)}</strong><span className="ml-2 text-sm text-slate-300">first year</span></p>
           <p className="mt-2 text-sm text-slate-300">Renews at {dollars(FOUNDING_OFFER.renewal)}/year.</p>
           <ButtonLink href={`/join?plan=${FOUNDING_OFFER.slug}`} className="mt-6 w-full">Apply for Founding Membership</ButtonLink>
-          <p className="mt-3 text-xs text-slate-400">Annual billing only. Subject to approval and availability.</p>
+          <p className="mt-3 text-xs text-slate-400">Annual billing only. Limited to the first {FOUNDING_OFFER.limit} businesses.</p>
         </div>
       </section>
 

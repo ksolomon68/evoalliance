@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 
 type Props = {
   defaultPlan: string; canManage: boolean; available: boolean; hasCustomer: boolean;
-  status: string | null; foundingApproved: boolean; foundingRedeemed: boolean;
+  status: string | null; foundingSpotsRemaining: number; foundingRedeemed: boolean;
   cancelAtPeriodEnd: boolean; periodEnd: string | null;
 };
 export function MemberBillingPanel(props: Props) {
@@ -16,6 +16,7 @@ export function MemberBillingPanel(props: Props) {
   const [state, action, pending] = useActionState<MemberBillingState, FormData>(startMemberCheckout, undefined);
   const [portalState, portalAction, portalPending] = useActionState<MemberBillingState, FormData>(openMemberBillingPortal, undefined);
   const founding = plan === "founding-alliance";
+  const foundingSoldOut = founding && props.foundingSpotsRemaining <= 0;
   const selected = MEMBERSHIP_LEVELS.find(p => p.slug === plan) ?? MEMBERSHIP_LEVELS[1];
   const ongoing = !!props.status && !["canceled", "incomplete_expired"].includes(props.status);
   return (
@@ -29,7 +30,11 @@ export function MemberBillingPanel(props: Props) {
           <div><label htmlFor="membership-plan" className="mb-2 block text-sm font-medium">Membership level</label>
             <select id="membership-plan" name="plan" value={plan} onChange={e => { setPlan(e.target.value); if (e.target.value === "founding-alliance") setInterval("annual"); }} className="w-full rounded-lg border border-white/20 bg-[#031120] p-3">
               {MEMBERSHIP_LEVELS.map(p => <option key={p.slug} value={p.slug}>{p.name}</option>)}
-              {!props.foundingRedeemed && <option value="founding-alliance">Founding Membership · approval required</option>}
+              {!props.foundingRedeemed && props.foundingSpotsRemaining > 0 && (
+                <option value="founding-alliance">
+                  Founding Membership · $790 first year ({props.foundingSpotsRemaining} of 25 spots left)
+                </option>
+              )}
             </select>
           </div>
           <div><label htmlFor="membership-interval" className="mb-2 block text-sm font-medium">Billing frequency</label>
@@ -39,9 +44,9 @@ export function MemberBillingPanel(props: Props) {
             </select>
           </div>
           <p className="text-sm text-slate-200">{founding ? "$790 for the first year, then $990/year until canceled." : `$${(interval === "annual" ? selected.annual : selected.monthly).toLocaleString("en-US")} per ${interval === "annual" ? "year" : "month"}, renewing until canceled.`}</p>
-          {founding && !props.foundingApproved && <p className="text-sm text-amber-200">Your founding offer needs approval before payment. Please contact EVOAlliance to confirm your place.</p>}
+          {foundingSoldOut && <p className="text-sm text-amber-200">All 25 Founding Membership spots have been claimed. Please select a standard membership plan above.</p>}
           {state?.error && <p role="alert" className="text-sm text-rose-300">{state.error}</p>}
-          <Button type="submit" disabled={pending || !props.available || (founding && !props.foundingApproved)}>{pending ? "Opening Stripe…" : "Continue to secure checkout"}</Button>
+          <Button type="submit" disabled={pending || !props.available || foundingSoldOut}>{pending ? "Opening Stripe…" : "Continue to secure checkout"}</Button>
         </form>}
         {props.hasCustomer && <form action={portalAction} className="mt-5 border-t border-white/10 pt-5">
           <Button type="submit" variant="outline" disabled={portalPending || !props.available}>{portalPending ? "Opening billing…" : "Manage billing & receipts"}</Button>

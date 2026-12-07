@@ -76,7 +76,13 @@ function checkoutHarness(options = {}) {
     checkout: { sessions: { list: async () => ({ data: options.open ? [options.open] : [] }),
       expire: async () => {}, create: async params => { created.push(params); return { id: 'cs_new', url: 'https://checkout.stripe.com/new' }; } } },
   };
-  const conn = { query: async () => [[billing]], execute: async (sql, params) => { writes.push({ sql, params }); } };
+  const conn = {
+    query: async (sql) => {
+      if (sql.includes('COUNT(*)')) return [[{ total: options.foundingCount ?? 0 }]];
+      return [[billing]];
+    },
+    execute: async (sql, params) => { writes.push({ sql, params }); },
+  };
   const actions = load('app/actions/member-billing.ts', {
     '@/lib/auth/session': { getCurrentMember: async () => member },
     '@/lib/db/mysql': { execute: async () => {}, transaction: async fn => fn(conn) },
@@ -108,13 +114,15 @@ test('repeated requests resume the matching open checkout', async () => {
   const h = checkoutHarness({ open: { id: 'cs_open', url: 'https://checkout.stripe.com/existing', metadata: { billing_kind: 'membership', plan_slug: 'business-membership', interval: 'annual', checkout_attempt: 'attempt-1' } } });
   await assert.rejects(h.run(), /REDIRECT:.*existing/); assert.equal(h.created.length, 0);
 });
-test('self-declared founding interest cannot grant a discount', async () => {
-  const h = checkoutHarness(); assert.match((await h.run('founding-alliance')).error, /requires approval/); assert.equal(h.created.length, 0);
-});
-test('approved founding annual checkout applies the supplied coupon to Growth annual', async () => {
-  const h = checkoutHarness({ approved: true }); await assert.rejects(h.run('founding-alliance'), /REDIRECT:/);
+test('founding annual checkout is self-serve and applies the supplied coupon to Growth annual', async () => {
+  const h = checkoutHarness(); await assert.rejects(h.run('founding-alliance'), /REDIRECT:/);
   assert.equal(h.created[0].discounts[0].coupon, 'Iyi8sIRR');
   assert.equal(h.created[0].line_items[0].price, 'price_1UkAI5GaH1OVpslCB41dsIul');
+});
+test('founding checkout closes automatically once 25 spots have been redeemed', async () => {
+  const h = checkoutHarness({ foundingCount: 25 });
+  assert.match((await h.run('founding-alliance')).error, /All 25 Founding/);
+  assert.equal(h.created.length, 0);
 });
 test('a redeemed founding offer cannot be used again', async () => {
   const h = checkoutHarness({ approved: true, redeemed: true }); assert.ok((await h.run('founding-alliance')).error); assert.equal(h.created.length, 0);
@@ -132,7 +140,13 @@ function webhookHarness(options = {}) {
     latest_invoice: { status: options.invoiceStatus || 'paid' },
     items: { data: [{ price: { id: 'price_1UkAG6GaH1OVpslCwD3cLEcu' }, quantity: 1, current_period_end: 1900000000 }] } };
   const billing = { member_id: 'member-1', org_id: 'org-1', stripe_customer_id: options.wrongCustomer ? 'cus_other' : 'cus_member', stripe_subscription_id: null, checkout_attempt: 'attempt-1' };
-  const conn = { query: async () => [[billing]], execute: async (sql, params) => { writes.push({ sql, params }); } };
+  const conn = {
+    query: async (sql) => {
+      if (sql.includes('COUNT(*)')) return [[{ total: options.foundingCount ?? 0 }]];
+      return [[billing]];
+    },
+    execute: async (sql, params) => { writes.push({ sql, params }); },
+  };
   const handler = load('lib/stripe/member-webhook.ts', { '@/lib/db/mysql': { transaction: async fn => fn(conn) } });
   const stripe = { subscriptions: { retrieve: async () => sub } };
   const event = { type: 'customer.subscription.updated', data: { object: sub } };

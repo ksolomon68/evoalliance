@@ -18,6 +18,11 @@ export default async function PortalDuesPage({
     founding_approved: number; founding_redeemed: number;
     cancel_at_period_end: number; current_period_end: Date | string | null;
   }>("SELECT * FROM member_billing WHERE member_id = ?", [member.id]);
+  const { row: foundingStats } = await safeQueryOne<{ total: number }>(
+    "SELECT COUNT(*) AS total FROM member_billing WHERE org_id = ? AND founding_redeemed = 1",
+    [member.orgId]
+  );
+  const foundingSpotsRemaining = Math.max(0, 25 - Number(foundingStats?.total ?? 0));
   const { row: plan } = await safeQueryOne<{ slug: string }>("SELECT slug FROM membership_plans WHERE id = ? AND org_id = ?", [member.planId, member.orgId]);
 
   const invoices = await query<{
@@ -75,9 +80,7 @@ export default async function PortalDuesPage({
               ? "Your portal features are paused until billing is current. Choose a plan or open Manage billing below to restore full access."
               : member.status === "archived"
                 ? "Please contact EVOALLIANCE support if you believe this is an error."
-                : member.isFounding && !billing?.founding_approved
-                  ? "Your account has been created. Founding Membership pricing ($790 first year) unlocks here as soon as an administrator approves your cohort spot — or you can activate a standard plan below to unlock the portal immediately."
-                  : "Your account has been created. Select your membership level below and complete Stripe Checkout — your Business Intelligence Hub unlocks automatically as soon as payment is confirmed."}
+                : "Your account has been created. Select your membership level below and complete Stripe Checkout — your Business Intelligence Hub unlocks automatically as soon as payment is confirmed."}
           </p>
         </div>
       )}
@@ -86,11 +89,15 @@ export default async function PortalDuesPage({
 
       <div className="grid gap-6 lg:grid-cols-2">
         <MemberBillingPanel
-          defaultPlan={billing?.founding_redeemed && plan?.slug === "founding-alliance" ? "growth-alliance" : plan?.slug || "business-membership"}
+          defaultPlan={
+            (billing?.founding_redeemed || foundingSpotsRemaining === 0) && plan?.slug === "founding-alliance"
+              ? "growth-alliance"
+              : plan?.slug || "business-membership"
+          }
           canManage={["primary", "billing"].includes(member.repRole) && member.status !== "archived"}
           available={dbAvailable && !isBillingSandboxed() && !!process.env.STRIPE_WEBHOOK_SECRET}
           hasCustomer={!!billing?.stripe_customer_id} status={billing?.subscription_status || null}
-          foundingApproved={!!billing?.founding_approved} foundingRedeemed={!!billing?.founding_redeemed}
+          foundingSpotsRemaining={foundingSpotsRemaining} foundingRedeemed={!!billing?.founding_redeemed}
           cancelAtPeriodEnd={!!billing?.cancel_at_period_end}
           periodEnd={billing?.current_period_end ? new Date(billing.current_period_end).toLocaleDateString("en-US", { timeZone: "America/Chicago" }) : null}
         />

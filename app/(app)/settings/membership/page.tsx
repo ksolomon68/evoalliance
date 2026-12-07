@@ -4,7 +4,6 @@ import { MembershipPlanForm } from "@/components/settings/MembershipPlanForm";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import type { MembershipPlanRow } from "@/lib/types/database.types";
-import { FoundingApprovalButton } from "@/components/settings/FoundingApprovalButton";
 
 export default async function AdminMembershipSettingsPage() {
   const org = await requireOrg();
@@ -34,11 +33,11 @@ export default async function AdminMembershipSettingsPage() {
       <MembershipPlanForm />
 
       <Card>
-        <h2 className="text-xl font-semibold">Founding membership approvals</h2>
-        <p className="mt-2 text-sm text-slate-300">Approve up to 25 businesses for the $790 first year of annual Growth Alliance. Applying or checking the founding-interest box does not grant the discount. Stripe also enforces the coupon redemption limit.</p>
-        {!billingReady && <p className="mt-4 text-sm text-amber-200">Apply the member billing database migration to enable approvals.</p>}
-        {billingReady && !applicants.length && <p className="mt-4 text-sm text-slate-400">No founding applicants yet.</p>}
-        <ul className="mt-5 space-y-4">{applicants.map(member => <li key={member.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4"><span>{member.business_name}</span>{member.founding_redeemed ? <Badge tone="cyan">Redeemed</Badge> : member.founding_approved ? <Badge tone="cyan">Approved</Badge> : ["owner", "admin"].includes(org.role) ? <FoundingApprovalButton memberId={member.id} /> : <Badge tone="muted">Awaiting administrator approval</Badge>}</li>)}</ul>
+        <h2 className="text-xl font-semibold">Founding membership cohort</h2>
+        <p className="mt-2 text-sm text-slate-300">First-come, first-served for up to 25 businesses at $790 for the first year of annual Growth Alliance (renews at $990/year). Stripe and the database both enforce the 25-redemption limit automatically.</p>
+        {!billingReady && <p className="mt-4 text-sm text-amber-200">Apply the member billing database migration to track founding redemptions.</p>}
+        {billingReady && !applicants.length && <p className="mt-4 text-sm text-slate-400">No founding members yet.</p>}
+        <ul className="mt-5 space-y-4">{applicants.map(member => <li key={member.id} className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4"><span>{member.business_name}</span>{member.founding_redeemed ? <Badge tone="cyan">Redeemed</Badge> : <Badge tone="muted">Checkout pending</Badge>}</li>)}</ul>
       </Card>
 
       <div className="grid gap-4 md:grid-cols-2">

@@ -42,7 +42,7 @@ export async function startMemberCheckout(_previous: MemberBillingState, formDat
     await execute("INSERT IGNORE INTO member_billing (member_id, org_id) VALUES (?, ?)", [member.id, member.orgId]);
     const customerId = await transaction(async conn => {
       const [rows] = await conn.query<BillingRow[]>("SELECT * FROM member_billing WHERE member_id = ? FOR UPDATE", [member.id]);
-      if (selection.founding && (!rows[0].founding_approved || rows[0].founding_redeemed)) throw new Error("Founding pricing requires approval and is available once per business. Please contact us.");
+      if (selection.founding && rows[0].founding_redeemed) throw new Error("Founding pricing is available once per business.");
       if (rows[0].stripe_customer_id) return rows[0].stripe_customer_id;
       const customer = await stripe.customers.create({ name: member.businessName, email: member.email || undefined,
         metadata: { member_id: member.id, org_id: member.orgId, billing_kind: "membership" } }, { idempotencyKey: `member-customer:${member.id}` });
@@ -51,7 +51,16 @@ export async function startMemberCheckout(_previous: MemberBillingState, formDat
     });
     destination = await transaction(async conn => {
       const [rows] = await conn.query<BillingRow[]>("SELECT * FROM member_billing WHERE member_id = ? FOR UPDATE", [member.id]);
-      if (selection.founding && (!rows[0].founding_approved || rows[0].founding_redeemed)) throw new Error("Founding pricing requires approval and is available once per business.");
+      if (selection.founding) {
+        if (rows[0].founding_redeemed) throw new Error("Founding pricing is available once per business.");
+        const [counts] = await conn.query<RowDataPacket[]>(
+          "SELECT COUNT(*) AS total FROM member_billing WHERE org_id = ? AND founding_redeemed = 1 AND member_id <> ?",
+          [member.orgId, member.id]
+        );
+        if (Number(counts[0]?.total ?? 0) >= 25) {
+          throw new Error("All 25 Founding Membership spots have been claimed. Please select a standard membership plan.");
+        }
+      }
       const subscriptions = await stripe.subscriptions.list({ customer: customerId, status: "all", limit: 100 });
       if (subscriptions.has_more) throw new Error("A subscription already exists. Please contact support to review your billing history.");
       if (selection.founding && subscriptions.data.some(sub => sub.metadata?.founding_offer === "true")) {
@@ -92,7 +101,7 @@ export async function startMemberCheckout(_previous: MemberBillingState, formDat
     console.error("Member checkout failed", error instanceof Error ? error.message : "Unknown error");
     // Only expose our controlled validation messages, not SQL or provider internals.
     const message = error instanceof Error ? error.message : "";
-    return { error: /^(Select a valid|Founding |The Stripe price|The founding offer|A subscription already|Checkout could|Billing is not)/.test(message) ? message : "We couldn’t open membership checkout. Please try again or contact support." };
+    return { error: /^(Select a valid|Founding |All 25 Founding|The Stripe price|The founding offer|A subscription already|Checkout could|Billing is not)/.test(message) ? message : "We couldn’t open membership checkout. Please try again or contact support." };
   }
   redirect(destination);
 }

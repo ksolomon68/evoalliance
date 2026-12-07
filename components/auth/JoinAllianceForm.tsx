@@ -32,7 +32,7 @@ export function JoinAllianceForm({ defaultPlan }: { defaultPlan?: string }) {
         <div className="rounded-xl border border-[#22C8E5]/30 bg-[#003258]/40 p-4 text-sm">
           <p className="font-semibold text-white">{isFounding ? "Founding Membership · Growth Alliance" : selectedPlan?.name}</p>
           <p className="mt-1 text-slate-300">{isFounding
-            ? "$790 for your first year; renews at $990/year. Subject to approval and availability."
+            ? "$790 for your first year; renews at $990/year. First-come, first-served for the first 25 businesses."
             : `$${selectedPlan!.annual.toLocaleString("en-US")}/year or $${selectedPlan!.monthly}/month.`}</p>
           <p className="mt-2 text-xs text-slate-400">This application does not charge your card.</p>
         </div>
