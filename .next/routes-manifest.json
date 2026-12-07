@@ -131,6 +131,12 @@
       "namedRegex": "^/api/stripe/webhook(?:/)?$"
     },
     {
+      "page": "/api/v1/ecosystem/evogovcon/opportunities",
+      "regex": "^/api/v1/ecosystem/evogovcon/opportunities(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/v1/ecosystem/evogovcon/opportunities(?:/)?$"
+    },
+    {
       "page": "/board",
       "regex": "^/board(?:/)?$",
       "routeKeys": {},

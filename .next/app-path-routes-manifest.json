@@ -6,6 +6,7 @@
   "/api/stripe/checkout/route": "/api/stripe/checkout",
   "/api/stripe/portal/route": "/api/stripe/portal",
   "/api/stripe/webhook/route": "/api/stripe/webhook",
+  "/api/v1/ecosystem/evogovcon/opportunities/route": "/api/v1/ecosystem/evogovcon/opportunities",
   "/(public)/c/[orgSlug]/page": "/c/[orgSlug]",
   "/onboarding/page": "/onboarding",
   "/(app)/advocacy/new/page": "/advocacy/new",
@@ -63,13 +64,13 @@
   "/(portal)/portal/referrals/page": "/portal/referrals",
   "/(portal)/portal/voting/page": "/portal/voting",
   "/(marketing)/about/page": "/about",
-  "/(marketing)/ecosystem/page": "/ecosystem",
   "/(marketing)/contact/page": "/contact",
-  "/(marketing)/join/page": "/join",
-  "/(marketing)/opportunities/page": "/opportunities",
-  "/(marketing)/network/page": "/network",
-  "/(marketing)/resources/page": "/resources",
-  "/(marketing)/page": "/",
   "/(marketing)/events-calendar/page": "/events-calendar",
-  "/(marketing)/membership/page": "/membership"
+  "/(marketing)/ecosystem/page": "/ecosystem",
+  "/(marketing)/join/page": "/join",
+  "/(marketing)/membership/page": "/membership",
+  "/(marketing)/network/page": "/network",
+  "/(marketing)/opportunities/page": "/opportunities",
+  "/(marketing)/resources/page": "/resources",
+  "/(marketing)/page": "/"
 }

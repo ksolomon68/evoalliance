@@ -59,6 +59,51 @@ export function evogovconUrl(placement: string, path = ""): string {
   );
 }
 
+/**
+ * EVOGOVCON search URL pattern, e.g.
+ *   https://evogovcon.com/search?naics={naics}&set_aside={certifications}&state={state}
+ * Placeholders are replaced with comma-joined, URL-encoded values; query
+ * params left empty are dropped. Unset → the EVOGOVCON home page.
+ */
+function searchTemplate(): string {
+  // Read per request (server only) so it can be changed without a rebuild.
+  return process.env.EVOGOVCON_SEARCH_URL?.trim() || "";
+}
+
+/**
+ * Builds a member's personalized EVOGOVCON search link from their profile.
+ * Server-side only: the template comes from EVOGOVCON_SEARCH_URL.
+ * `personalized` is false when no template is configured or the profile has
+ * no NAICS codes or certifications to search with.
+ */
+export function evogovconSearchUrl(
+  profile: { naicsCodes: string[]; certifications: string[]; state?: string | null },
+  placement: string
+): { href: string; personalized: boolean } {
+  const values: Record<string, string> = {
+    naics: profile.naicsCodes.map((c) => c.replace(/\D/g, "")).filter(Boolean).join(","),
+    certifications: profile.certifications.join(","),
+    state: profile.state ?? "",
+  };
+  const hasCriteria = Boolean(values.naics || values.certifications);
+
+  const template = searchTemplate();
+  if (!template || !hasCriteria) {
+    return { href: evogovconUrl(placement), personalized: false };
+  }
+
+  try {
+    const filled = template.replace(/\{(\w+)\}/g, (_, key: string) =>
+      encodeURIComponent(values[key] ?? "")
+    );
+    const u = new URL(filled);
+    for (const [k, v] of [...u.searchParams.entries()]) if (!v) u.searchParams.delete(k);
+    return { href: withEvogovconTracking(u.toString(), placement), personalized: true };
+  } catch {
+    return { href: evogovconUrl(placement), personalized: false };
+  }
+}
+
 /** Opportunity categories: database value → display label. */
 export const OPPORTUNITY_CATEGORIES = [
   { value: "strategic_partnership", label: "Strategic Partnerships" },

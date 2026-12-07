@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import {
   categoryLabel,
+  evogovconSearchUrl,
   evogovconUrl,
   normalizeCategory,
   normalizeSource,
@@ -49,7 +50,7 @@ export default async function PortalOpportunitiesPage({
   const category = normalizeCategory(sp.category);
   const savedOnly = sp.saved === "1";
 
-  const [{ rows: opps }, { rows: savedRows }] = await Promise.all([
+  const [{ rows: opps }, { rows: savedRows }, { rows: myProfileRows }] = await Promise.all([
     safeQuery<OpportunityRow>(
       `SELECT opp.id, opp.member_id, opp.title, opp.category, opp.source_type, opp.summary,
               opp.location, opp.expires_at, opp.external_url,
@@ -65,7 +66,21 @@ export default async function PortalOpportunitiesPage({
       "SELECT opportunity_id FROM saved_opportunities WHERE member_id = ? AND org_id = ?",
       [member.id, member.orgId]
     ),
+    safeQuery<{ naics_codes_json: unknown; certifications_json: unknown }>(
+      "SELECT naics_codes_json, certifications_json FROM business_profiles WHERE member_id = ?",
+      [member.id]
+    ),
   ]);
+
+  const myNaics = parseStringArrayJson(myProfileRows[0]?.naics_codes_json);
+  const mySearch = evogovconSearchUrl(
+    {
+      naicsCodes: myNaics,
+      certifications: parseStringArrayJson(myProfileRows[0]?.certifications_json),
+      state: member.marketRegion.match(/,\s*([A-Z]{2})\b/)?.[1] ?? null,
+    },
+    "portal_opportunities_personal_search"
+  );
 
   const savedSet = new Set(savedRows.map((s) => s.opportunity_id));
   const filtered = opps.filter((o) => {
@@ -122,14 +137,32 @@ export default async function PortalOpportunitiesPage({
             Track solicitations on EVOGOVCON. Build your team here. Every opportunity links to the Alliance members best placed to win it with you.
           </p>
         </div>
-        <a
-          href={evogovconUrl("portal_opportunities_header")}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs font-semibold text-[#22C8E5] hover:underline"
-        >
-          Search Solicitations on EVOGOVCON ↗
-        </a>
+        <div className="flex flex-col items-start gap-1 sm:items-end">
+          <a
+            href={mySearch.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center rounded-lg border border-[#22C8E5]/50 px-4 py-2 text-xs font-semibold text-white hover:border-[#22C8E5]"
+          >
+            {mySearch.personalized
+              ? "Search EVOGOVCON for Your NAICS Codes ↗"
+              : "Search Solicitations on EVOGOVCON ↗"}
+          </a>
+          {mySearch.personalized && myNaics.length > 0 && (
+            <span className="text-[11px] text-slate-400">
+              Using {myNaics.slice(0, 4).join(", ")}
+              {myNaics.length > 4 ? ` +${myNaics.length - 4} more` : ""}
+            </span>
+          )}
+          {myNaics.length === 0 && (
+            <Link
+              href="/portal/profile"
+              className="text-[11px] text-slate-400 hover:text-[#22C8E5]"
+            >
+              Add NAICS codes to your profile to personalize this search
+            </Link>
+          )}
+        </div>
       </div>
 
       {/* Teaming partners for a selected opportunity */}
@@ -268,7 +301,8 @@ export default async function PortalOpportunitiesPage({
               <div className="mt-4 flex flex-col gap-3 border-t border-white/10 pt-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
                   <div>
-                    {opp.business_name ?? "EVOALLIANCE Curated"}
+                    {opp.business_name ??
+                      (opp.source_type === "evogovcon" ? "Sourced from EVOGOVCON" : "EVOALLIANCE Curated")}
                     {opp.expires_at
                       ? ` · Closes ${new Date(opp.expires_at).toLocaleDateString()}`
                       : ""}

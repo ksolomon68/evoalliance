@@ -268,6 +268,7 @@ CREATE TABLE IF NOT EXISTS opportunities (
   org_id VARCHAR(36) NOT NULL,
   member_id VARCHAR(36) NULL,
   source_type ENUM('member', 'alliance', 'evogovcon', 'partner') NOT NULL DEFAULT 'member',
+  external_source_id VARCHAR(191) NULL,
   category ENUM(
     'strategic_partnership',
     'gov_contract',
@@ -290,12 +291,14 @@ CREATE TABLE IF NOT EXISTS opportunities (
   location VARCHAR(255) NULL DEFAULT 'Dallas-Fort Worth, TX',
   estimated_value_band VARCHAR(100) NULL,
   external_url TEXT NULL,
+  external_updated_at DATETIME NULL,
   expires_at DATETIME NULL,
   status ENUM('pending', 'approved', 'archived', 'expired') NOT NULL DEFAULT 'pending',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (org_id) REFERENCES organizations(id) ON DELETE CASCADE,
   FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE SET NULL,
+  UNIQUE KEY uq_opp_external_source (org_id, source_type, external_source_id),
   INDEX idx_opp_org_status (org_id, status),
   INDEX idx_opp_category (category)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -776,3 +779,4 @@ INSERT IGNORE INTO membership_plans (
   );
 
 INSERT IGNORE INTO schema_migrations (version) VALUES ('001_evoalliance_initial_bootstrap');
+INSERT IGNORE INTO schema_migrations (version) VALUES ('002_evogovcon_opportunity_feed');

@@ -6,6 +6,7 @@
   "/api/stripe/checkout/route": "app/api/stripe/checkout/route.js",
   "/api/stripe/portal/route": "app/api/stripe/portal/route.js",
   "/api/stripe/webhook/route": "app/api/stripe/webhook/route.js",
+  "/api/v1/ecosystem/evogovcon/opportunities/route": "app/api/v1/ecosystem/evogovcon/opportunities/route.js",
   "/(public)/c/[orgSlug]/page": "app/(public)/c/[orgSlug]/page.js",
   "/onboarding/page": "app/onboarding/page.js",
   "/(app)/advocacy/new/page": "app/(app)/advocacy/new/page.js",
@@ -63,13 +64,13 @@
   "/(portal)/portal/referrals/page": "app/(portal)/portal/referrals/page.js",
   "/(portal)/portal/voting/page": "app/(portal)/portal/voting/page.js",
   "/(marketing)/about/page": "app/(marketing)/about/page.js",
-  "/(marketing)/ecosystem/page": "app/(marketing)/ecosystem/page.js",
   "/(marketing)/contact/page": "app/(marketing)/contact/page.js",
-  "/(marketing)/join/page": "app/(marketing)/join/page.js",
-  "/(marketing)/opportunities/page": "app/(marketing)/opportunities/page.js",
-  "/(marketing)/network/page": "app/(marketing)/network/page.js",
-  "/(marketing)/resources/page": "app/(marketing)/resources/page.js",
-  "/(marketing)/page": "app/(marketing)/page.js",
   "/(marketing)/events-calendar/page": "app/(marketing)/events-calendar/page.js",
-  "/(marketing)/membership/page": "app/(marketing)/membership/page.js"
+  "/(marketing)/ecosystem/page": "app/(marketing)/ecosystem/page.js",
+  "/(marketing)/join/page": "app/(marketing)/join/page.js",
+  "/(marketing)/membership/page": "app/(marketing)/membership/page.js",
+  "/(marketing)/network/page": "app/(marketing)/network/page.js",
+  "/(marketing)/opportunities/page": "app/(marketing)/opportunities/page.js",
+  "/(marketing)/resources/page": "app/(marketing)/resources/page.js",
+  "/(marketing)/page": "app/(marketing)/page.js"
 }

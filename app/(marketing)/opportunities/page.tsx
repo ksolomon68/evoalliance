@@ -166,7 +166,11 @@ export default async function PublicOpportunitiesPage({
             </div>
             <div className="mt-4 flex flex-col gap-3 border-t border-white/10 pt-3">
               <div className="text-[11px] text-slate-400">
-                {opp.business_name ? `Posted by ${opp.business_name}` : "Curated by EVOALLIANCE"}
+                {opp.business_name
+                  ? `Posted by ${opp.business_name}`
+                  : opp.source_type === "evogovcon"
+                    ? "Sourced from EVOGOVCON"
+                    : "Curated by EVOALLIANCE"}
                 {opp.location ? ` · ${opp.location}` : ""}
                 {opp.expires_at
                   ? ` · Closes ${new Date(opp.expires_at).toLocaleDateString()}`
