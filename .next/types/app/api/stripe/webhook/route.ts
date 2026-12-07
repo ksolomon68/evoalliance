@@ -1,4 +1,4 @@
-// File: C:\Users\KSOLO\OneDrive\Documents\chambercore\evoalliance\app\api\stripe\webhook\route.ts
+// File: /home/user/evoalliance/app/api/stripe/webhook/route.ts
 import * as entry from '../../../../../../app/api/stripe/webhook/route.js'
 import type { NextRequest } from 'next/server.js'
 
