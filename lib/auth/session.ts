@@ -259,8 +259,11 @@ export async function getCurrentMember(): Promise<CurrentMember | null> {
   };
 }
 
-export async function requireMember() {
+export async function requireMember(options?: { allowUnpaid?: boolean }) {
   const member = await getCurrentMember();
   if (!member) redirect("/login");
+  if (!options?.allowUnpaid && member.status !== "active") {
+    redirect("/portal/dues?required=1");
+  }
   return member;
 }

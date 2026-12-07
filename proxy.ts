@@ -38,7 +38,9 @@ export async function proxy(request: NextRequest) {
   );
 
   if (!isProtected) {
-    return NextResponse.next({ request });
+    const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-evo-pathname", pathname);
+  return NextResponse.next({ request: { headers: requestHeaders } });
   }
 
   const sessionCookie = request.cookies.get(AUTH_COOKIE_NAME)?.value;
@@ -50,7 +52,9 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  return NextResponse.next({ request });
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-evo-pathname", pathname);
+  return NextResponse.next({ request: { headers: requestHeaders } });
 }
 
 export const config = {

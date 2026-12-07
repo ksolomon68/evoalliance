@@ -266,7 +266,7 @@ export async function joinAlliance(
     maxAge: 60 * 60 * 24 * 14,
   });
 
-  redirect(d.planSlug ? "/portal/dues?welcome=1" : "/portal?welcome=1");
+  redirect("/portal/dues?welcome=1");
 }
 
 /**

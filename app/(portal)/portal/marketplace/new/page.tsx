@@ -1,7 +1,10 @@
+import { requireMember } from "@/lib/auth/session";
 import { MarketplaceForm } from "@/components/marketplace/MarketplaceForm";
 import { submitListing } from "@/app/actions/marketplace";
 
-export default function SubmitListingPage() {
+export default async function SubmitListingPage() {
+  await requireMember();
+
   return (
     <div>
       <h1 className="font-display text-2xl font-bold text-off-white">

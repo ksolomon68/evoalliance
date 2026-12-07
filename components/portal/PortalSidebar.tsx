@@ -72,17 +72,19 @@ function SidebarContent({
   orgName,
   businessName,
   pathname,
+  isLocked,
   onNavigate,
 }: {
   orgName: string;
   businessName: string;
   pathname: string;
+  isLocked: boolean;
   onNavigate?: () => void;
 }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex flex-col gap-2 border-b border-card-border px-4 py-4">
-        <EvoBrandLogo size="sm" href="/portal" />
+        <EvoBrandLogo size="sm" href={isLocked ? "/portal/dues" : "/portal"} />
         <div className="px-1">
           <div className="truncate text-[10px] font-bold uppercase tracking-wider text-[#22C8E5]">
             {orgName} · Business Hub
@@ -90,6 +92,11 @@ function SidebarContent({
           <div className="truncate text-xs font-semibold text-white">
             {businessName}
           </div>
+          {isLocked && (
+            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+              <span aria-hidden="true">🔒</span> Payment Required
+            </div>
+          )}
         </div>
       </div>
 
@@ -104,10 +111,32 @@ function SidebarContent({
             </div>
             <div className="flex flex-col gap-0.5">
               {section.items.map((item) => {
+                const isBillingLink = item.href === "/portal/dues";
+                const locked = isLocked && !isBillingLink;
                 const active =
                   pathname === item.href ||
                   (item.href !== "/portal" &&
                     pathname.startsWith(`${item.href}/`));
+                if (locked) {
+                  return (
+                    <span
+                      key={item.href}
+                      aria-disabled="true"
+                      title="Complete membership payment to unlock"
+                      className="flex cursor-not-allowed items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-500/80 select-none"
+                    >
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <span className="text-xs opacity-50" aria-hidden="true">
+                          {item.icon}
+                        </span>
+                        <span className="truncate">{item.label}</span>
+                      </span>
+                      <span className="text-[10px] opacity-60" aria-hidden="true">
+                        🔒
+                      </span>
+                    </span>
+                  );
+                }
                 return (
                   <Link
                     key={item.href}
@@ -142,14 +171,17 @@ function SidebarContent({
 export function PortalShell({
   orgName,
   businessName,
+  memberStatus = "active",
   children,
 }: {
   orgName: string;
   businessName: string;
+  memberStatus?: string;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isLocked = memberStatus !== "active";
 
   return (
     <div className="flex min-h-screen bg-obsidian text-white">
@@ -159,6 +191,7 @@ export function PortalShell({
           orgName={orgName}
           businessName={businessName}
           pathname={pathname}
+          isLocked={isLocked}
         />
       </aside>
 
@@ -182,6 +215,7 @@ export function PortalShell({
               orgName={orgName}
               businessName={businessName}
               pathname={pathname}
+              isLocked={isLocked}
               onNavigate={() => setMobileOpen(false)}
             />
           </aside>

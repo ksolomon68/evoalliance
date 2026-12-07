@@ -5,8 +5,12 @@ import { Badge } from "@/components/ui/Badge";
 import { MemberBillingPanel } from "@/components/portal/MemberBillingPanel";
 import { isBillingSandboxed } from "@/lib/stripe/client";
 
-export default async function PortalDuesPage({ searchParams }: { searchParams: Promise<{ checkout?: string }> }) {
-  const member = await requireMember();
+export default async function PortalDuesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ checkout?: string; welcome?: string; required?: string }>;
+}) {
+  const member = await requireMember({ allowUnpaid: true });
   const params = await searchParams;
 
   const { row: billing, dbAvailable } = await safeQueryOne<{
@@ -45,6 +49,38 @@ export default async function PortalDuesPage({ searchParams }: { searchParams: P
       <p className="mt-1 mb-6 text-sm text-text-muted">
         Your membership plan and dues payment history.
       </p>
+      {member.status !== "active" && (
+        <div
+          role="status"
+          className="mb-6 rounded-xl border border-[#22C8E5]/35 bg-[#003258]/60 p-4 text-sm text-slate-100"
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone={member.status === "lapsed" ? "danger" : "amber"}>
+              {member.status === "lapsed"
+                ? "Membership Lapsed"
+                : member.status === "archived"
+                  ? "Account Archived"
+                  : "Activation Required"}
+            </Badge>
+            <strong className="font-semibold text-white">
+              {member.status === "lapsed"
+                ? "Renew your membership to restore portal access."
+                : member.status === "archived"
+                  ? "This membership account is archived."
+                  : "Complete membership payment to unlock the Business Intelligence Hub."}
+            </strong>
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-slate-300">
+            {member.status === "lapsed"
+              ? "Your portal features are paused until billing is current. Choose a plan or open Manage billing below to restore full access."
+              : member.status === "archived"
+                ? "Please contact EVOALLIANCE support if you believe this is an error."
+                : member.isFounding && !billing?.founding_approved
+                  ? "Your account has been created. Founding Membership pricing ($790 first year) unlocks here as soon as an administrator approves your cohort spot — or you can activate a standard plan below to unlock the portal immediately."
+                  : "Your account has been created. Select your membership level below and complete Stripe Checkout — your Business Intelligence Hub unlocks automatically as soon as payment is confirmed."}
+          </p>
+        </div>
+      )}
       {params.checkout === "success" && <p role="status" className="mb-6 rounded-lg border border-cyan/30 bg-cyan/10 p-4 text-sm">Checkout returned successfully. Your membership status updates when Stripe confirms payment. Refresh this page in a moment if it is still pending.</p>}
       {params.checkout === "cancelled" && <p role="status" className="mb-6 text-sm text-slate-300">Checkout was canceled. You can choose a membership and try again.</p>}
 
