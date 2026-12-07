@@ -13,6 +13,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { StatusBadge } from "@/components/members/StatusBadge";
 import type { BusinessProfileRow } from "@/lib/types/database.types";
+import { evogovconUrl } from "@/lib/ecosystem/evogovcon";
 
 function rowToCandidate(
   m: {
@@ -382,7 +383,7 @@ export default async function BusinessIntelligenceHubPage() {
                 </Link>{" "}
                 or explore federal/state solicitations on{" "}
                 <a
-                  href="https://evogovcon.com/"
+                  href={evogovconUrl("portal_home")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-semibold text-[#22C8E5] underline"

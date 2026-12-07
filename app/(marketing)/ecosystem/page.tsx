@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
+import { evogovconUrl } from "@/lib/ecosystem/evogovcon";
 
 export const metadata = {
   title: "EVOBRAND ONE Ecosystem",
@@ -49,7 +50,7 @@ export default function EcosystemPage() {
           </p>
           <div className="mt-5">
             <a
-              href="https://evogovcon.com/"
+              href={evogovconUrl("ecosystem")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center rounded-lg border border-white/20 px-4 py-2 text-xs font-semibold text-white hover:border-[#22C8E5]"

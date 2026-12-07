@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
+import { evogovconUrl } from "@/lib/ecosystem/evogovcon";
 
 export const metadata = {
   title: "Alliance Insights & Readiness Resources",
@@ -49,7 +50,7 @@ export default function ResourcesPage() {
           </div>
           <div className="mt-6 pt-4 border-t border-white/10">
             <a
-              href="https://evogovcon.com/"
+              href={evogovconUrl("resources")}
               target="_blank"
               rel="noopener noreferrer"
               className="text-xs font-semibold text-[#22C8E5] hover:underline"

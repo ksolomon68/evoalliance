@@ -1,3 +1,5 @@
+import { evogovconUrl } from "@/lib/ecosystem/evogovcon";
+
 export type BoltPillarAction = {
   pillar: "CONNECT" | "COMPETE" | "EVOLVE" | "EXECUTE";
   division: "EVOALLIANCE" | "EVOGOVCON" | "EVOBRAND AI" | "EVOCORE";
@@ -106,7 +108,7 @@ export function buildBoltRecommendations(
       rationale:
         "Ensure NAICS codes, certifications (HUB, 8(a), WOSB, SDVOSB, MBE), and your Capability Statement are populated on EVOALLIANCE for prime-sub teaming, then use EVOGOVCON for live solicitation intelligence.",
       actionLabel: "Open EVOGOVCON",
-      actionUrl: "https://evogovcon.com/",
+      actionUrl: evogovconUrl("bolt_concierge"),
       external: true,
     });
   }

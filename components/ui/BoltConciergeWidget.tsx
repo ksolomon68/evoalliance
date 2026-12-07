@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
+import { evogovconUrl } from "@/lib/ecosystem/evogovcon";
 
 type PillarCard = {
   pillar: "CONNECT" | "COMPETE" | "EVOLVE" | "EXECUTE";
@@ -42,7 +43,7 @@ const GUIDED_SCENARIOS: GuidedScenario[] = [
         recommendation:
           "Access government procurement intelligence, solicitation readiness checklists, and teaming partner alignment.",
         actionLabel: "Explore EVOGOVCON",
-        actionHref: "https://evogovcon.com/",
+        actionHref: evogovconUrl("bolt_widget"),
         external: true,
       },
       {

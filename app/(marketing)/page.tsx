@@ -5,6 +5,7 @@ import { DEFAULT_ORG_SLUG } from "@/lib/auth/constants";
 import { ButtonLink } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import { evogovconUrl } from "@/lib/ecosystem/evogovcon";
 
 export const dynamic = "force-dynamic";
 
@@ -32,7 +33,7 @@ const ECOSYSTEM_PILLARS = [
     name: "EVOGOVCON",
     description:
       "Government contracting, procurement intelligence, workforce connections, teaming opportunities, and contract readiness.",
-    href: "https://evogovcon.com/",
+    href: evogovconUrl("home"),
     external: true,
   },
   {
@@ -334,7 +335,7 @@ export default async function HomePage() {
             </p>
             <div className="mt-6">
               <a
-                href="https://evogovcon.com/"
+                href={evogovconUrl("home")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#22C8E5] hover:underline"

@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
+import { evogovconUrl } from "@/lib/ecosystem/evogovcon";
 
 export const metadata = {
   title: "Strategic Partnerships & Executive Inquiries",
@@ -55,7 +56,7 @@ export default async function ContactPage({
           </p>
           <div className="mt-5 flex flex-wrap gap-3 text-xs">
             <a
-              href="https://evogovcon.com/"
+              href={evogovconUrl("contact")}
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-[#22C8E5] hover:underline"

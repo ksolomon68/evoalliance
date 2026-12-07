@@ -2,8 +2,7 @@ import { requireMember } from "@/lib/auth/session";
 import { safeQuery, safeQueryOne } from "@/lib/db/mysql";
 import {
   computeStrategicMatches,
-  parseStringArrayJson,
-  type MatchCandidateInput,
+  memberToMatchCandidate as toCandidate,
 } from "@/lib/services/matchmaking";
 import {
   requestBusinessConnection,
@@ -14,31 +13,6 @@ import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import type { BusinessProfileRow } from "@/lib/types/database.types";
-
-function toCandidate(
-  m: { id: string; business_name: string; category: string | null; market_region?: string | null },
-  bp?: BusinessProfileRow | null
-): MatchCandidateInput {
-  return {
-    memberId: m.id,
-    businessName: m.business_name,
-    industry: bp?.industry ?? m.category ?? null,
-    marketRegion: m.market_region ?? "Dallas-Fort Worth, TX",
-    headline: bp?.headline ?? null,
-    coreCapabilities: parseStringArrayJson(bp?.core_capabilities_json),
-    productsServices: parseStringArrayJson(bp?.products_services_json),
-    partnershipInterests: parseStringArrayJson(bp?.partnership_interests_json),
-    businessChallenges: parseStringArrayJson(bp?.business_challenges_json),
-    technologyNeeds: parseStringArrayJson(bp?.technology_needs_json),
-    naicsCodes: parseStringArrayJson(bp?.naics_codes_json),
-    certifications: parseStringArrayJson(bp?.certifications_json),
-    govconExperience: bp?.govcon_experience ?? "none",
-    serviceAreas: parseStringArrayJson(bp?.service_areas_json),
-    openToIntroductions:
-      bp?.open_to_introductions === undefined ? true : Boolean(bp.open_to_introductions),
-    visibilityLevel: bp?.visibility_level ?? "members_only",
-  };
-}
 
 export default async function PortalConnectionsPage() {
   const member = await requireMember();

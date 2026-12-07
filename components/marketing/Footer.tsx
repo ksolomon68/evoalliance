@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EvoBrandLogo } from "@/components/ui/EvoBrandLogo";
+import { evogovconUrl } from "@/lib/ecosystem/evogovcon";
 
 export function Footer() {
   return (
@@ -42,7 +43,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://evogovcon.com/"
+                  href={evogovconUrl("footer")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white"
