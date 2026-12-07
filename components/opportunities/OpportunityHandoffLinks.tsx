@@ -23,11 +23,13 @@ export function OpportunityHandoffLinks({
 }) {
   const fromEvogovcon = sourceType === "evogovcon" || isEvogovconUrl(externalUrl);
 
-  const detailsHref = fromEvogovcon
-    ? externalUrl && isEvogovconUrl(externalUrl)
-      ? withEvogovconTracking(externalUrl, placement)
-      : evogovconUrl(placement)
-    : externalUrl;
+  // Prefer the stored solicitation link (tracked when it is on EVOGOVCON's
+  // domain); fall back to the EVOGOVCON home page only when there is none.
+  const detailsHref = externalUrl
+    ? withEvogovconTracking(externalUrl, placement)
+    : fromEvogovcon
+      ? evogovconUrl(placement)
+      : null;
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

@@ -243,7 +243,7 @@ export default async function PortalOpportunitiesPage({
             </>
           ) : (
             <p className="text-xs text-slate-300">
-              That opportunity is no longer open.{" "}
+              That opportunity isn&apos;t available here right now. It may have closed, or it may still be awaiting Alliance review.{" "}
               <Link href={closeTeamHref} className="font-semibold text-[#22C8E5] hover:underline">
                 Back to all opportunities
               </Link>
