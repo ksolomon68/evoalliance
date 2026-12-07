@@ -8,12 +8,18 @@ import { EvoBrandLogo } from "@/components/ui/EvoBrandLogo";
 
 const HUB_LINKS = [
   { href: "/portal", label: "Intelligence Hub" },
+  { href: "/portal/features", label: "All Features" },
   { href: "/portal/profile", label: "Business Profile" },
   { href: "/portal/connections", label: "Matchmaking" },
   { href: "/portal/opportunities", label: "Opportunities" },
   { href: "/portal/referrals", label: "Referrals" },
   { href: "/portal/messages", label: "Messages" },
   { href: "/portal/events", label: "Events" },
+  { href: "/portal/ai-sandbox", label: "AI Sandbox" },
+  { href: "/portal/stories", label: "Stories" },
+  { href: "/portal/milestones", label: "Ribbon Cuttings" },
+  { href: "/portal/impact", label: "Impact" },
+  { href: "/portal/analytics", label: "Analytics" },
   { href: "/portal/readiness", label: "Readiness" },
   { href: "/portal/bolt", label: "Bolt Concierge" },
   { href: "/portal/dues", label: "Membership" },

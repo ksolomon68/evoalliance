@@ -149,6 +149,12 @@
       "namedRegex": "^/board/new(?:/)?$"
     },
     {
+      "page": "/checkin",
+      "regex": "^/checkin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/checkin(?:/)?$"
+    },
+    {
       "page": "/committees",
       "regex": "^/committees(?:/)?$",
       "routeKeys": {},
@@ -159,6 +165,12 @@
       "regex": "^/committees/new(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/committees/new(?:/)?$"
+    },
+    {
+      "page": "/communications",
+      "regex": "^/communications(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/communications(?:/)?$"
     },
     {
       "page": "/connections",
@@ -287,6 +299,12 @@
       "namedRegex": "^/membership(?:/)?$"
     },
     {
+      "page": "/milestones",
+      "regex": "^/milestones(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/milestones(?:/)?$"
+    },
+    {
       "page": "/network",
       "regex": "^/network(?:/)?$",
       "routeKeys": {},
@@ -321,6 +339,18 @@
       "regex": "^/portal/advocacy(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/portal/advocacy(?:/)?$"
+    },
+    {
+      "page": "/portal/ai-sandbox",
+      "regex": "^/portal/ai\\-sandbox(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/ai\\-sandbox(?:/)?$"
+    },
+    {
+      "page": "/portal/analytics",
+      "regex": "^/portal/analytics(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/analytics(?:/)?$"
     },
     {
       "page": "/portal/board",
@@ -365,6 +395,18 @@
       "namedRegex": "^/portal/events(?:/)?$"
     },
     {
+      "page": "/portal/features",
+      "regex": "^/portal/features(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/features(?:/)?$"
+    },
+    {
+      "page": "/portal/impact",
+      "regex": "^/portal/impact(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/impact(?:/)?$"
+    },
+    {
       "page": "/portal/marketplace",
       "regex": "^/portal/marketplace(?:/)?$",
       "routeKeys": {},
@@ -389,6 +431,12 @@
       "namedRegex": "^/portal/messages(?:/)?$"
     },
     {
+      "page": "/portal/milestones",
+      "regex": "^/portal/milestones(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/milestones(?:/)?$"
+    },
+    {
       "page": "/portal/opportunities",
       "regex": "^/portal/opportunities(?:/)?$",
       "routeKeys": {},
@@ -411,6 +459,12 @@
       "regex": "^/portal/referrals(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/portal/referrals(?:/)?$"
+    },
+    {
+      "page": "/portal/stories",
+      "regex": "^/portal/stories(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/stories(?:/)?$"
     },
     {
       "page": "/portal/voting",
@@ -465,6 +519,18 @@
       "regex": "^/signup(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/signup(?:/)?$"
+    },
+    {
+      "page": "/sponsorships",
+      "regex": "^/sponsorships(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/sponsorships(?:/)?$"
+    },
+    {
+      "page": "/stories",
+      "regex": "^/stories(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/stories(?:/)?$"
     },
     {
       "page": "/voting",

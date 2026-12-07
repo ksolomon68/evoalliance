@@ -1,4 +1,4 @@
-// File: /home/user/evoalliance/app/(auth)/invite/[token]/page.tsx
+// File: C:\Users\KSOLO\OneDrive\Documents\chambercore\evoalliance\app\(auth)\invite\[token]\page.tsx
 import * as entry from '../../../../../../app/(auth)/invite/[token]/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

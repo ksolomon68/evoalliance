@@ -1,4 +1,4 @@
-// File: /home/user/evoalliance/app/api/invites/[token]/accept/route.ts
+// File: C:\Users\KSOLO\OneDrive\Documents\chambercore\evoalliance\app\api\invites\[token]\accept\route.ts
 import * as entry from '../../../../../../../app/api/invites/[token]/accept/route.js'
 import type { NextRequest } from 'next/server.js'
 

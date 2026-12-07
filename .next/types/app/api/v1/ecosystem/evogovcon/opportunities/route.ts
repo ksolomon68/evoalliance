@@ -1,4 +1,4 @@
-// File: /home/user/evoalliance/app/api/v1/ecosystem/evogovcon/opportunities/route.ts
+// File: C:\Users\KSOLO\OneDrive\Documents\chambercore\evoalliance\app\api\v1\ecosystem\evogovcon\opportunities\route.ts
 import * as entry from '../../../../../../../../app/api/v1/ecosystem/evogovcon/opportunities/route.js'
 import type { NextRequest } from 'next/server.js'
 

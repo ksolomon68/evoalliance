@@ -1,4 +1,4 @@
-// File: /home/user/evoalliance/app/api/documents/[id]/download/route.ts
+// File: C:\Users\KSOLO\OneDrive\Documents\chambercore\evoalliance\app\api\documents\[id]\download\route.ts
 import * as entry from '../../../../../../../app/api/documents/[id]/download/route.js'
 import type { NextRequest } from 'next/server.js'
 

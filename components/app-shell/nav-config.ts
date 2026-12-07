@@ -28,11 +28,15 @@ export const NAV_SECTIONS: NavSection[] = [
     ],
   },
   {
-    label: "Opportunities & Events",
+    label: "Opportunities & Engagement",
     items: [
       { label: "Opportunity Center", href: "/opportunity-admin", icon: "🎯" },
       { label: "Member Offers & Jobs", href: "/marketplace", icon: "💼" },
       { label: "Alliance Events", href: "/events", icon: "🗓️" },
+      { label: "QR Event Check-In", href: "/checkin", icon: "📱" },
+      { label: "Ribbon Cuttings & Milestones", href: "/milestones", icon: "🎀" },
+      { label: "Community Stories", href: "/stories", icon: "📰" },
+      { label: "Communications Hub", href: "/communications", icon: "📧" },
     ],
   },
   {
@@ -40,6 +44,7 @@ export const NAV_SECTIONS: NavSection[] = [
     items: [
       { label: "Membership Tiers", href: "/settings/membership", icon: "⚙️" },
       { label: "Invoices & Billing", href: "/dues", icon: "💳" },
+      { label: "Sponsorship Management", href: "/sponsorships", icon: "⭐" },
     ],
   },
   {
