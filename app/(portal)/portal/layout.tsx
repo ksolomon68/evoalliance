@@ -12,8 +12,10 @@ export default async function PortalLayout({
   const h = await headers();
   const pathname = h.get("x-evo-pathname") || "";
 
+  const paymentRequired = !member.isOrgAdmin && member.status !== "active";
+
   if (
-    member.status !== "active" &&
+    paymentRequired &&
     pathname &&
     pathname !== "/portal/dues" &&
     !pathname.startsWith("/portal/dues/")
@@ -25,7 +27,7 @@ export default async function PortalLayout({
     <PortalShell
       orgName={member.orgName}
       businessName={member.businessName}
-      memberStatus={member.status}
+      memberStatus={member.isOrgAdmin ? "active" : member.status}
     >
       {children}
     </PortalShell>

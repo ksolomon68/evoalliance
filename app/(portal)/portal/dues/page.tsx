@@ -54,7 +54,7 @@ export default async function PortalDuesPage({
       <p className="mt-1 mb-6 text-sm text-text-muted">
         Your membership plan and dues payment history.
       </p>
-      {member.status !== "active" && (
+      {!member.isOrgAdmin && member.status !== "active" && (
         <div
           role="status"
           className="mb-6 rounded-xl border border-[#22C8E5]/35 bg-[#003258]/60 p-4 text-sm text-slate-100"

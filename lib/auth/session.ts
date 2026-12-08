@@ -159,6 +159,7 @@ export type CurrentMember = {
   orgSlug: string;
   primaryColor: string;
   repRole: "primary" | "representative" | "billing";
+  isOrgAdmin: boolean;
 };
 
 export async function getCurrentMember(): Promise<CurrentMember | null> {
@@ -238,6 +239,26 @@ export async function getCurrentMember(): Promise<CurrentMember | null> {
       ? member.member_since.toISOString().split("T")[0]
       : String(member.member_since);
 
+  let isOrgAdmin = ["admin", "owner", "superadmin"].includes(
+    (user.role || "").toLowerCase()
+  );
+  if (!isOrgAdmin) {
+    try {
+      const orgMember = await queryOne<{ role: string }>(
+        "SELECT role FROM org_members WHERE user_id = ? AND org_id = ? LIMIT 1",
+        [user.id, member.org_id]
+      );
+      if (
+        orgMember &&
+        ["owner", "admin", "staff"].includes(orgMember.role.toLowerCase())
+      ) {
+        isOrgAdmin = true;
+      }
+    } catch {
+      // org_members optional fallback
+    }
+  }
+
   return {
     id: member.id,
     orgId: member.org_id,
@@ -256,13 +277,14 @@ export async function getCurrentMember(): Promise<CurrentMember | null> {
     orgSlug: org.slug,
     primaryColor: org.primary_color,
     repRole,
+    isOrgAdmin,
   };
 }
 
 export async function requireMember(options?: { allowUnpaid?: boolean }) {
   const member = await getCurrentMember();
   if (!member) redirect("/login");
-  if (!options?.allowUnpaid && member.status !== "active") {
+  if (!options?.allowUnpaid && !member.isOrgAdmin && member.status !== "active") {
     redirect("/portal/dues?required=1");
   }
   return member;

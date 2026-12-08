@@ -1,6 +1,7 @@
 "use server";
 
 import crypto from "crypto";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getCurrentMember, requireRole } from "@/lib/auth/session";
 import { revalidatePath } from "next/cache";
@@ -13,12 +14,47 @@ import type { RowDataPacket } from "mysql2";
 export type MemberBillingState = { error: string } | undefined;
 type BillingRow = RowDataPacket & { stripe_customer_id: string | null; founding_approved: number; founding_redeemed: number };
 
-function billingOrigin() {
-  const url = new URL(process.env.NEXT_PUBLIC_SITE_URL || "");
-  if (url.protocol !== "https:" && !(process.env.NODE_ENV !== "production" && url.hostname === "localhost")) {
-    throw new Error("Billing is not configured. Please contact support.");
+async function billingOrigin() {
+  // Read via dynamic key lookup so webpack does not inline .env.local's localhost value at build time.
+  const envSiteKey = "NEXT_PUBLIC_SITE_URL";
+  const configured =
+    process.env.SITE_URL ||
+    process.env.APP_URL ||
+    process.env[envSiteKey] ||
+    "";
+
+  if (configured) {
+    try {
+      const url = new URL(configured);
+      if (
+        url.protocol === "https:" ||
+        (process.env.NODE_ENV !== "production" && url.hostname === "localhost")
+      ) {
+        return url.origin;
+      }
+    } catch {
+      // Fall through to request host detection.
+    }
   }
-  return url.origin;
+
+  try {
+    const h = await headers();
+    const rawHost = (h.get("x-forwarded-host") || h.get("host") || "")
+      .split(",")[0]
+      .trim();
+    if (rawHost && /^[a-z0-9.-]+(?::\d+)?$/i.test(rawHost)) {
+      const isLocal = /^localhost(?::\d+)?$/i.test(rawHost);
+      const proto =
+        isLocal && process.env.NODE_ENV !== "production" ? "http" : "https";
+      if (!isLocal || process.env.NODE_ENV !== "production") {
+        return `${proto}://${rawHost}`;
+      }
+    }
+  } catch {
+    // headers() unavailable outside request context.
+  }
+
+  throw new Error("Billing is not configured. Please contact support.");
 }
 
 export async function startMemberCheckout(_previous: MemberBillingState, formData: FormData): Promise<MemberBillingState> {
@@ -30,7 +66,7 @@ export async function startMemberCheckout(_previous: MemberBillingState, formDat
   let destination: string;
   try {
     const selection = memberPrice(String(formData.get("plan") || ""), String(formData.get("interval") || ""));
-    const origin = billingOrigin();
+    const origin = await billingOrigin();
     const price = await stripe.prices.retrieve(selection.priceId);
     validateMemberPrice(price, selection);
     if (selection.founding) {
@@ -137,7 +173,7 @@ export async function openMemberBillingPortal(_previous: MemberBillingState): Pr
   try {
     const billing = await queryOne<{ stripe_customer_id: string | null }>("SELECT stripe_customer_id FROM member_billing WHERE member_id = ? AND org_id = ?", [member.id, member.orgId]);
     if (!billing?.stripe_customer_id) return { error: "No Stripe billing account has been created for this membership yet." };
-    const portal = await stripe.billingPortal.sessions.create({ customer: billing.stripe_customer_id, return_url: `${billingOrigin()}/portal/dues` });
+    const portal = await stripe.billingPortal.sessions.create({ customer: billing.stripe_customer_id, return_url: `${await billingOrigin()}/portal/dues` });
     destination = portal.url;
   } catch { return { error: "We couldn’t open billing management. Please contact support." }; }
   redirect(destination);

@@ -69,14 +69,10 @@ const HUB_SECTIONS: HubNavSection[] = [
 ];
 
 function SidebarContent({
-  orgName,
-  businessName,
   pathname,
   isLocked,
   onNavigate,
 }: {
-  orgName: string;
-  businessName: string;
   pathname: string;
   isLocked: boolean;
   onNavigate?: () => void;
@@ -85,19 +81,13 @@ function SidebarContent({
     <div className="flex h-full flex-col">
       <div className="flex flex-col gap-2 border-b border-card-border px-4 py-4">
         <EvoBrandLogo size="sm" href={isLocked ? "/portal/dues" : "/portal"} />
-        <div className="px-1">
-          <div className="truncate text-[10px] font-bold uppercase tracking-wider text-[#22C8E5]">
-            {orgName} · Business Hub
-          </div>
-          <div className="truncate text-xs font-semibold text-white">
-            {businessName}
-          </div>
-          {isLocked && (
-            <div className="mt-2 inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+        {isLocked && (
+          <div className="px-1">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300">
               <span aria-hidden="true">🔒</span> Payment Required
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       <nav
@@ -179,6 +169,7 @@ export function PortalShell({
   memberStatus?: string;
   children: React.ReactNode;
 }) {
+  void orgName;
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const isLocked = memberStatus !== "active";
@@ -188,8 +179,6 @@ export function PortalShell({
       {/* Desktop Left Sidebar */}
       <aside className="hidden w-64 shrink-0 border-r border-card-border bg-[#003258]/45 md:flex md:flex-col">
         <SidebarContent
-          orgName={orgName}
-          businessName={businessName}
           pathname={pathname}
           isLocked={isLocked}
         />
@@ -212,8 +201,6 @@ export function PortalShell({
               ✕
             </button>
             <SidebarContent
-              orgName={orgName}
-              businessName={businessName}
               pathname={pathname}
               isLocked={isLocked}
               onNavigate={() => setMobileOpen(false)}
