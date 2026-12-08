@@ -162,11 +162,13 @@ export function PortalShell({
   orgName,
   businessName,
   memberStatus = "active",
+  isOrgAdmin = false,
   children,
 }: {
   orgName: string;
   businessName: string;
   memberStatus?: string;
+  isOrgAdmin?: boolean;
   children: React.ReactNode;
 }) {
   void orgName;
@@ -232,6 +234,14 @@ export function PortalShell({
           </div>
 
           <div className="flex items-center gap-3">
+            {isOrgAdmin && (
+              <Link
+                href="/dashboard"
+                className="rounded-lg border border-[#22C8E5]/40 bg-[#22C8E5]/15 px-3 py-1.5 text-xs font-semibold text-[#56DAF0] transition-colors hover:bg-[#22C8E5]/25 hover:text-white"
+              >
+                Admin Console →
+              </Link>
+            )}
             <Link
               href="/network"
               className="hidden text-xs font-medium text-[#22C8E5] hover:underline sm:inline"

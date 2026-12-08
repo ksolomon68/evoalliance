@@ -742,7 +742,7 @@
 .alliance-home .advantages-section h3 { font-size: 22px; line-height: 1.35; letter-spacing: -.025em; }
 .alliance-home > section:last-child { position: relative; background: radial-gradient(ellipse at 50% 100%, #0b45626b, transparent 70%), #04182c; }
 .alliance-home > section:last-child h2 { font-size: clamp(2rem, 4vw, 3.5rem); letter-spacing: -.05em; }
-@media (min-width: 1280px) and (max-width: 1450px) { .marketing-site header nav { gap: 12px; } .marketing-site header nav a { font-size: 10px; letter-spacing: 0; } }
+@media (min-width: 1280px) and (max-width: 1450px) { .marketing-site header nav { gap: 18px; } .marketing-site header nav a { font-size: 0.84375rem; letter-spacing: 0; } }
 @media (max-width: 1050px) {
   .hero-layout { gap: 30px; }
   .hero-copy h1 { font-size: 3.35rem; }

@@ -516,9 +516,13 @@ export async function login(
     redirect("/dashboard");
   }
 
-  const memberRecord = await queryOne<{ id: string; org_id: string }>(
-    "SELECT id, org_id FROM members WHERE user_id = ? LIMIT 1",
+  const memberRecord = await queryOne<{ id: string; org_id: string; status: string }>(
+    "SELECT id, org_id, status FROM members WHERE user_id = ? LIMIT 1",
     [user.id]
+  );
+
+  const isGlobalAdmin = ["admin", "owner", "superadmin"].includes(
+    (user.role || "").toLowerCase()
   );
 
   if (memberRecord) {
@@ -530,16 +534,31 @@ export async function login(
       entityType: "member",
       entityId: memberRecord.id,
     });
-    redirect("/portal");
+    redirect(
+      isGlobalAdmin || memberRecord.status === "active"
+        ? "/portal"
+        : "/portal/dues?required=1"
+    );
   }
 
   try {
-    const repRecord = await queryOne<{ member_id: string; org_id: string }>(
-      "SELECT member_id, org_id FROM business_representatives WHERE user_id = ? LIMIT 1",
+    const repRecord = await queryOne<{
+      member_id: string;
+      org_id: string;
+      status: string;
+    }>(
+      `SELECT br.member_id, br.org_id, m.status
+       FROM business_representatives br
+       INNER JOIN members m ON m.id = br.member_id
+       WHERE br.user_id = ? LIMIT 1`,
       [user.id]
     );
     if (repRecord) {
-      redirect("/portal");
+      redirect(
+        isGlobalAdmin || repRecord.status === "active"
+          ? "/portal"
+          : "/portal/dues?required=1"
+      );
     }
   } catch {
     // Optional table fallback

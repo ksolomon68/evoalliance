@@ -75,13 +75,13 @@
   "/(portal)/portal/stories/page": "app/(portal)/portal/stories/page.js",
   "/(portal)/portal/voting/page": "app/(portal)/portal/voting/page.js",
   "/(marketing)/about/page": "app/(marketing)/about/page.js",
-  "/(marketing)/contact/page": "app/(marketing)/contact/page.js",
   "/(marketing)/ecosystem/page": "app/(marketing)/ecosystem/page.js",
-  "/(marketing)/join/page": "app/(marketing)/join/page.js",
+  "/(marketing)/contact/page": "app/(marketing)/contact/page.js",
   "/(marketing)/events-calendar/page": "app/(marketing)/events-calendar/page.js",
+  "/(marketing)/join/page": "app/(marketing)/join/page.js",
   "/(marketing)/membership/page": "app/(marketing)/membership/page.js",
   "/(marketing)/network/page": "app/(marketing)/network/page.js",
   "/(marketing)/opportunities/page": "app/(marketing)/opportunities/page.js",
-  "/(marketing)/resources/page": "app/(marketing)/resources/page.js",
-  "/(marketing)/page": "app/(marketing)/page.js"
+  "/(marketing)/page": "app/(marketing)/page.js",
+  "/(marketing)/resources/page": "app/(marketing)/resources/page.js"
 }

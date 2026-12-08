@@ -28,6 +28,7 @@ export default async function PortalLayout({
       orgName={member.orgName}
       businessName={member.businessName}
       memberStatus={member.isOrgAdmin ? "active" : member.status}
+      isOrgAdmin={member.isOrgAdmin}
     >
       {children}
     </PortalShell>

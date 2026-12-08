@@ -23,12 +23,12 @@ export function NavBar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#031120]/92 backdrop-blur-lg">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-[1360px] items-center justify-between gap-4 px-5 lg:px-8">
         <EvoBrandLogo size="sm" href="/" />
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden items-center gap-5 xl:flex"
+          className="hidden items-center gap-6 xl:flex"
         >
           {NAV_LINKS.map((l) => {
             const active =
@@ -39,10 +39,10 @@ export function NavBar() {
                 key={l.href}
                 href={l.href}
                 aria-current={active ? "page" : undefined}
-                className={`text-xs font-semibold tracking-wide transition-colors ${
+                className={`whitespace-nowrap text-sm font-semibold tracking-normal transition-colors ${
                   active
                     ? "text-[#22C8E5]"
-                    : "text-slate-300 hover:text-white"
+                    : "text-slate-200 hover:text-white"
                 }`}
               >
                 {l.label}
@@ -54,11 +54,11 @@ export function NavBar() {
         <div className="hidden items-center gap-3 sm:flex">
           <Link
             href="/login"
-            className="rounded-lg px-3 py-2 text-xs font-semibold text-slate-200 transition-colors hover:text-white"
+            className="whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold text-slate-200 transition-colors hover:text-white"
           >
             Member Login
           </Link>
-          <ButtonLink href="/join" size="sm">
+          <ButtonLink href="/join" size="md" className="whitespace-nowrap">
             Join the Alliance
           </ButtonLink>
         </div>
@@ -85,7 +85,7 @@ export function NavBar() {
                 href={l.href}
                 onClick={() => setMobileOpen(false)}
                 aria-current={pathname === l.href ? "page" : undefined}
-                className="py-1.5 text-sm font-semibold text-slate-200 hover:text-[#22C8E5]"
+                className="py-2 text-base font-semibold text-slate-200 hover:text-[#22C8E5]"
               >
                 {l.label}
               </Link>
