@@ -62,9 +62,13 @@ export function formatInZone(d: Date | string | null | undefined, tz?: string | 
   if (Number.isNaN(date.getTime())) return "—";
   const zone = tz && isValidTimeZone(tz) ? tz : "UTC";
   return new Intl.DateTimeFormat("en-US", {
+    // dateStyle/timeStyle cannot be combined with timeZoneName.
     timeZone: zone,
-    dateStyle: "medium",
-    timeStyle: "short",
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
     timeZoneName: "short",
   }).format(date);
 }

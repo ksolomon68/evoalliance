@@ -226,8 +226,8 @@ export function PortalShell({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between border-b border-card-border bg-[#003258]/60 px-5 backdrop-blur-md">
-          <div className="flex items-center gap-3">
+        <header className="flex h-16 items-center justify-between gap-2 border-b border-card-border bg-[#003258]/60 px-3 backdrop-blur-md sm:px-5">
+          <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
@@ -241,7 +241,7 @@ export function PortalShell({
                 Business Intelligence Hub
               </div>
               {linkedBusinesses.length > 1 ? (
-                <form action={switchActiveBusiness} className="flex items-center gap-1.5">
+                <form action={switchActiveBusiness} className="flex min-w-0 items-center gap-1.5">
                   <label htmlFor="active-business" className="sr-only">
                     Acting for business
                   </label>
@@ -249,7 +249,7 @@ export function PortalShell({
                     id="active-business"
                     name="memberId"
                     defaultValue={activeMemberId}
-                    className="max-w-[12rem] truncate rounded-md border border-white/20 bg-[#031120] px-2 py-1 text-sm font-semibold text-white focus:border-[#22C8E5] focus:outline-none focus:ring-2 focus:ring-[#22C8E5]/50"
+                    className="min-w-0 max-w-[12rem] flex-1 truncate rounded-md border border-white/20 bg-[#031120] px-2 py-1 text-sm font-semibold text-white focus:border-[#22C8E5] focus:outline-none focus:ring-2 focus:ring-[#22C8E5]/50"
                   >
                     {linkedBusinesses.map((b) => (
                       <option key={b.memberId} value={b.memberId}>
@@ -259,7 +259,7 @@ export function PortalShell({
                   </select>
                   <button
                     type="submit"
-                    className="rounded-md border border-white/20 px-2 py-1 text-[11px] font-semibold text-white hover:border-[#22C8E5] focus:outline-none focus:ring-2 focus:ring-[#22C8E5]/50"
+                    className="shrink-0 rounded-md border border-white/20 px-2 py-1 text-[11px] font-semibold text-white hover:border-[#22C8E5] focus:outline-none focus:ring-2 focus:ring-[#22C8E5]/50"
                   >
                     Switch
                   </button>
@@ -272,13 +272,14 @@ export function PortalShell({
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             {!isLocked && (
               <Link
                 href="/portal/teams/new"
-                className="rounded-lg bg-[#22C8E5] px-3 py-1.5 text-xs font-bold text-[#031120] hover:bg-[#56DAF0] focus:outline-none focus:ring-2 focus:ring-white"
+                aria-label="Build a Team"
+                className="shrink-0 whitespace-nowrap rounded-lg bg-[#22C8E5] px-3 py-1.5 text-xs font-bold text-[#031120] hover:bg-[#56DAF0] focus:outline-none focus:ring-2 focus:ring-white"
               >
-                + Build a Team
+                + <span className="hidden sm:inline">Build a </span>Team
               </Link>
             )}
             {isOrgAdmin && (

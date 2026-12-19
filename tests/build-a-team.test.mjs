@@ -314,3 +314,28 @@ test("next action: invitation outranks growth task; dismissed and snoozed hidden
   const r = rankActions(acts, [{ key: "o", state: "dismissed" }, { key: "s", state: "snoozed", snoozedUntil: "2026-12-05" }], now);
   assert.deepEqual(r.map((a) => a.key), ["i", "g"]);
 });
+
+test("formatInZone renders a zoned timestamp without throwing", async () => {
+  const { formatInZone } = await import("../lib/time.ts");
+  const out = formatInZone(new Date("2027-01-15T18:00:00Z"), "America/Chicago");
+  assert.match(out, /Jan 15, 2027/);
+  assert.match(out, /12:00/);
+  assert.match(out, /CST/);
+  assert.equal(formatInZone(null, "UTC"), "—");
+});
+
+test("expired license for the gap capability is flagged even without named qualifications", () => {
+  const now = new Date("2026-12-19T00:00:00Z");
+  const ctx = {
+    ownerMemberId: "lead", viewerMemberId: "lead", location: "Dallas-Fort Worth", qualifications: [],
+    requirements: [{ id: "r1", label: "Electrical", capabilityId: "electrical", importance: "mandatory", weight: 1, holderScope: "team", confirmed: false }],
+    teamMemberIds: [], dismissedMemberIds: [],
+  };
+  const base = { capabilityIds: ["electrical"], serviceAreas: ["Dallas-Fort Worth"], locations: [], remoteAvailable: null, availability: "available_now",
+    willingToJoin: true, partnershipInterests: [], visibilityLevel: "members_only", openToIntroductions: true };
+  const valid = scorePartner({ ...base, memberId: "a", businessName: "A", credentials: [{ title: "Master Electrician", kind: "license", capabilityId: "electrical", expiresAt: "2027-06-01", evidenceStatus: "documented" }] }, ctx, undefined, now);
+  const lapsed = scorePartner({ ...base, memberId: "b", businessName: "B", credentials: [{ title: "Master Electrician", kind: "license", capabilityId: "electrical", expiresAt: "2026-11-01", evidenceStatus: "documented" }] }, ctx, undefined, now);
+  assert.equal(valid.disqualifiers.length, 0);
+  assert.match(lapsed.disqualifiers.join(" "), /Expired credential: Master Electrician/);
+  assert.ok(lapsed.fit < valid.fit, `${lapsed.fit} < ${valid.fit}`);
+});

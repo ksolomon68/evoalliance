@@ -1,0 +1,157 @@
+{
+  "ranAt": "2026-12-19T19:48:05.010Z",
+  "base": "http://localhost:3100",
+  "pursuitId": "59c61485-b3c1-480c-8a56-825366418cd0",
+  "results": [
+    {
+      "name": "Lead creates a pursuit from the $2.5M opportunity",
+      "ok": true,
+      "detail": "http://localhost:3100/portal/teams/59c61485-b3c1-480c-8a56-825366418cd0?tab=requirements&notice=Draft+saved.+Next%2C+confirm+the+requirements."
+    },
+    {
+      "name": "Pursuit stored once",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Listing capabilities become suggested requirements (not scored yet)",
+      "ok": true,
+      "detail": "General contracting, Electrical, Plumbing, HVAC"
+    },
+    {
+      "name": "Coverage shows Assessment pending before approval",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Six scorable requirements",
+      "ok": true,
+      "detail": "General contracting, Electrical, Plumbing, HVAC, Payment and performance bonding, Project management"
+    },
+    {
+      "name": "Regression 1: six items, two confirmed → 33.3%",
+      "ok": true,
+      "detail": "33.3%"
+    },
+    {
+      "name": "Gap search lists Brightline Electric",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Gap search lists Prairie Electric with an expired-credential warning",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Private profile never appears in discovery",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Gap search excludes non-electrical businesses",
+      "ok": true,
+      "detail": "Brightline Electric (Fictional) | Prairie Electric Services (Fictional)"
+    },
+    {
+      "name": "Invitation sent to Brightline",
+      "ok": true,
+      "detail": "Invitation sent to Brightline Electric (Fictional). (Email delivery is sandboxed in this environment.)"
+    },
+    {
+      "name": "Regression 2: invitation does not change confirmed coverage (33.3%)",
+      "ok": true,
+      "detail": "33.3%"
+    },
+    {
+      "name": "Duplicate open invitation is refused",
+      "ok": true,
+      "detail": "Brightline Electric (Fictional) already has an open invitation to this team."
+    },
+    {
+      "name": "Invitation email captured by the sandbox (no real delivery)",
+      "ok": true,
+      "detail": "outbox rows: 2"
+    },
+    {
+      "name": "Unrelated business gets 404 for a private team",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "Another business cannot open someone else's invitation",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "Opening marks the invitation viewed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Recipient lands in the workspace after accepting",
+      "ok": true,
+      "detail": "http://localhost:3100/portal/teams/59c61485-b3c1-480c-8a56-825366418cd0?tab=overview&notice=You+joined+the+team+for+%22Fictional+ISD+Gymnasium+Renovation+%E2%80%94+General+Contractor%22."
+    },
+    {
+      "name": "Exactly one membership after acceptance",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Regression 3: accept + confirm two → 66.7%",
+      "ok": true,
+      "detail": "66.7%, confirmed 2"
+    },
+    {
+      "name": "Regression 4: second firm covering the same items → still 66.7%",
+      "ok": true,
+      "detail": "66.7%"
+    },
+    {
+      "name": "Regression 5a: removing one of two covering firms keeps 66.7%",
+      "ok": true,
+      "detail": "66.7%"
+    },
+    {
+      "name": "Removed firm loses workspace access immediately",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "Removed firm cannot see the private team's summary either",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "Regression 5b: removing the last covering firm recomputes to 33.3%",
+      "ok": true,
+      "detail": "33.3%"
+    },
+    {
+      "name": "Decline recorded with reason",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Declined invitation cannot be accepted later",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Closed opportunity is flagged when building a team",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Mobile: Build a Team is visible on the dashboard",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Keyboard: workspace tabs are focusable links",
+      "ok": true,
+      "detail": "http://localhost:3100/portal/teams/59c61485-b3c1-480c-8a56-825366418cd0?tab=requirements"
+    }
+  ]
+}

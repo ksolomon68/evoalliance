@@ -242,6 +242,16 @@ export function scorePartner(
   }
   factors.push({ key: "certifications", label: FACTOR_LABELS.certifications, weight: weights.certifications, value: certValue, explanation: certText });
 
+  // A license/certification for a gap capability that has lapsed must stay
+  // visible even when the pursuit lists no named qualifications.
+  for (const capId of gapCaps) {
+    const forCap = certs.filter((x) => x.capabilityId === capId);
+    if (forCap.length > 0 && forCap.every((x) => isExpired(x, now))) {
+      const msg = `Expired credential: ${forCap.map((x) => x.title).join(", ")}.`;
+      if (!disqualifiers.includes(msg)) disqualifiers.push(msg);
+    }
+  }
+
   // Availability
   const availMap = { available_now: 1, limited: 0.5, booked: 0 } as const;
   factors.push({
@@ -272,7 +282,9 @@ export function scorePartner(
   const relevantEvidence = c.credentials.filter(
     (x) => (x.capabilityId && gapCaps.has(x.capabilityId)) || ctx.qualifications.some((q) => textMatch(q, x.title))
   );
-  const evScore = (s: CandidateCredential["evidenceStatus"]) => (s === "verified" ? 1 : s === "documented" ? 0.5 : 0);
+  // Expired evidence earns no verification credit.
+  const evScore = (x: CandidateCredential) =>
+    isExpired(x, now) ? 0 : x.evidenceStatus === "verified" ? 1 : x.evidenceStatus === "documented" ? 0.5 : 0;
   factors.push({
     key: "verification",
     label: FACTOR_LABELS.verification,
@@ -280,7 +292,7 @@ export function scorePartner(
     value:
       relevantEvidence.length === 0
         ? "unknown"
-        : relevantEvidence.reduce((s, x) => s + evScore(x.evidenceStatus), 0) / relevantEvidence.length,
+        : relevantEvidence.reduce((s, x) => s + evScore(x), 0) / relevantEvidence.length,
     explanation:
       relevantEvidence.length === 0
         ? "No relevant evidence on file."
