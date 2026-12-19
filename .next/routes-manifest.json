@@ -39,6 +39,22 @@
       "namedRegex": "^/api/invites/(?<nxtPtoken>[^/]+?)/accept(?:/)?$"
     },
     {
+      "page": "/api/teams/files/[id]",
+      "regex": "^/api/teams/files/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/teams/files/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/teams/[id]/package",
+      "regex": "^/api/teams/([^/]+?)/package(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/teams/(?<nxtPid>[^/]+?)/package(?:/)?$"
+    },
+    {
       "page": "/c/[orgSlug]",
       "regex": "^/c/([^/]+?)(?:/)?$",
       "routeKeys": {
@@ -61,6 +77,46 @@
         "nxtPmemberId": "nxtPmemberId"
       },
       "namedRegex": "^/members/(?<nxtPmemberId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/portal/opportunities/drafts/[id]",
+      "regex": "^/portal/opportunities/drafts/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/portal/opportunities/drafts/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/portal/teams/invitations/[id]",
+      "regex": "^/portal/teams/invitations/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/portal/teams/invitations/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/portal/teams/invite/[token]",
+      "regex": "^/portal/teams/invite/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtoken": "nxtPtoken"
+      },
+      "namedRegex": "^/portal/teams/invite/(?<nxtPtoken>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/portal/teams/[id]",
+      "regex": "^/portal/teams/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/portal/teams/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/portal/teams/[id]/join",
+      "regex": "^/portal/teams/([^/]+?)/join(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/portal/teams/(?<nxtPid>[^/]+?)/join(?:/)?$"
     }
   ],
   "staticRoutes": [
@@ -111,6 +167,18 @@
       "regex": "^/analytics(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/analytics(?:/)?$"
+    },
+    {
+      "page": "/api/cron/alerts",
+      "regex": "^/api/cron/alerts(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/cron/alerts(?:/)?$"
+    },
+    {
+      "page": "/api/impact/export",
+      "regex": "^/api/impact/export(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/api/impact/export(?:/)?$"
     },
     {
       "page": "/api/stripe/checkout",
@@ -243,6 +311,12 @@
       "regex": "^/events\\-calendar(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/events\\-calendar(?:/)?$"
+    },
+    {
+      "page": "/growth-admin",
+      "regex": "^/growth\\-admin(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/growth\\-admin(?:/)?$"
     },
     {
       "page": "/join",
@@ -401,6 +475,12 @@
       "namedRegex": "^/portal/features(?:/)?$"
     },
     {
+      "page": "/portal/growth",
+      "regex": "^/portal/growth(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/growth(?:/)?$"
+    },
+    {
       "page": "/portal/impact",
       "regex": "^/portal/impact(?:/)?$",
       "routeKeys": {},
@@ -443,10 +523,22 @@
       "namedRegex": "^/portal/opportunities(?:/)?$"
     },
     {
+      "page": "/portal/opportunities/drafts",
+      "regex": "^/portal/opportunities/drafts(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/opportunities/drafts(?:/)?$"
+    },
+    {
       "page": "/portal/profile",
       "regex": "^/portal/profile(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/portal/profile(?:/)?$"
+    },
+    {
+      "page": "/portal/profile/capabilities",
+      "regex": "^/portal/profile/capabilities(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/profile/capabilities(?:/)?$"
     },
     {
       "page": "/portal/readiness",
@@ -465,6 +557,18 @@
       "regex": "^/portal/stories(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/portal/stories(?:/)?$"
+    },
+    {
+      "page": "/portal/teams",
+      "regex": "^/portal/teams(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/teams(?:/)?$"
+    },
+    {
+      "page": "/portal/teams/new",
+      "regex": "^/portal/teams/new(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/portal/teams/new(?:/)?$"
     },
     {
       "page": "/portal/voting",
