@@ -57,6 +57,25 @@ A lead picks a gap (one requirement, or all open gaps). Every visible business i
 
 Each open listing shows **"You cover X of Y"** against its listed capabilities, plus the named gaps. This uses the same taxonomy resolution, so "electrician" and "electrical contracting" resolve to the same capability. A listing with no stated capabilities says fit cannot be assessed; it is never shown as a match.
 
+## Alerts
+
+The rule that decides whether a listing matches a saved search is `matchesSearch` in `lib/services/opportunity-search.ts`. The marketplace page and the alert job both use it, so an alert always corresponds to what the member would see by running the saved search.
+
+- **Listings considered:** approved, not closed, and not past their deadline or expiry.
+- **Filters:**
+  - keyword (title, summary and issuer)
+  - capability (taxonomy id)
+  - location
+  - minimum value (an unknown value does not match)
+  - due within N days (no deadline does not match)
+  - category and source
+  - "partly covered by me"
+  - saved only
+- **Partner needs:** a business matches when it lists the needed capability and passes the same privacy rules as partner discovery (`isPartnerNeedMatch`). Needs without a capability are never auto-matched.
+- **Baseline:** matches present when the search or need is created, or when alerts are turned on, are recorded as baseline and never shown.
+- **Email frequency:** `shouldEmail`, with the options instant, weekly (at most every 7 days) and in-app only.
+- **Dashboard:** unread alerts become an `alert` action, ranked above generic opportunity suggestions and below mandatory gaps.
+
 ## Growth assessment
 
 `lib/services/growth-assessment.ts` combines the member's answers with profile facts: capabilities, evidence, expiring credentials, teams and matching open opportunities. From those it produces strengths, evidence gaps, partner types, readiness bars, one "do this first" action and a 30-day plan. Every item is traceable to an answer or a stored fact. No paid AI service is used.

@@ -3,6 +3,8 @@ import { requireMember } from "@/lib/auth/session";
 import { safeQuery } from "@/lib/db/mysql";
 import { toggleSaveOpportunity } from "@/app/actions/opportunities";
 import { saveSearch, deleteSavedSearch, reportOpportunity } from "@/app/actions/opportunity-marketplace";
+import { toggleSearchAlerts } from "@/app/actions/alerts";
+import { AlertsPanel } from "@/components/alerts/AlertsPanel";
 import { MemberOpportunityForm } from "@/components/opportunities/MemberOpportunityForm";
 import { OpportunityFilters } from "@/components/opportunities/OpportunityFilters";
 import { OpportunityHandoffLinks } from "@/components/opportunities/OpportunityHandoffLinks";
@@ -20,7 +22,8 @@ import {
 import { parseStringArrayJson } from "@/lib/services/matchmaking";
 import { resolveCapabilities } from "@/lib/services/capabilities";
 import { loadTaxonomy } from "@/lib/teams/data";
-import { formatInZone, daysUntil } from "@/lib/time";
+import { formatInZone, daysUntil, nowMs } from "@/lib/time";
+import { matchesSearch, parseSearchQuery, SEARCH_KEYS } from "@/lib/services/opportunity-search";
 
 type OpportunityRow = {
   id: string;
@@ -103,28 +106,23 @@ export default async function PortalOpportunitiesPage({ searchParams }: { search
     const have = needed.filter((id) => mine.has(id));
     return { o, needed, have, missing: needed.filter((id) => !mine.has(id)) };
   });
-  const q = (sp.q ?? "").trim().toLowerCase();
-  const minValue = Number(sp.minValue) || 0;
-  const dueWithin = Number(sp.dueWithin) || 0;
-  const filtered = enriched.filter(({ o, needed, have }) => {
-    if (source && o.source_type !== source) return false;
-    if (category && o.category !== category) return false;
-    if (savedOnly && !savedSet.has(o.id)) return false;
-    if (q && !`${o.title} ${o.summary} ${o.issuer ?? ""}`.toLowerCase().includes(q)) return false;
-    if (sp.capability && !needed.includes(sp.capability)) return false;
-    if (sp.location && !(o.location ?? "").toLowerCase().includes(sp.location.toLowerCase())) return false;
-    if (minValue && !(Number(o.estimated_value) >= minValue)) return false;
-    if (dueWithin) {
-      const d = daysUntil(o.deadline_at ?? o.expires_at);
-      if (d === null || d > dueWithin) return false;
-    }
-    if (sp.fit === "1" && have.length === 0) return false;
-    return true;
-  });
+  const searchQuery = parseSearchQuery({ ...sp, source: source ?? undefined, category: category ?? undefined, saved: savedOnly ? "1" : undefined });
+  const searchCtx = { myCapabilityIds: [...mine], savedIds: savedSet, now: new Date(nowMs()) };
+  const filtered = enriched.filter(({ o, needed }) =>
+    matchesSearch(
+      {
+        id: o.id, title: o.title, summary: o.summary, issuer: o.issuer, sourceType: o.source_type, category: o.category,
+        location: o.location, estimatedValue: o.estimated_value === null ? null : Number(o.estimated_value),
+        deadline: o.deadline_at ? new Date(o.deadline_at) : o.expires_at ? new Date(o.expires_at) : null, capabilityIds: needed,
+      },
+      searchQuery,
+      searchCtx
+    )
+  );
 
   const teamFocus = sp.team ? enriched.find((e) => e.o.id === sp.team) ?? null : null;
   const currentQuery: Record<string, string> = {};
-  for (const k of ["q", "category", "source", "capability", "location", "minValue", "dueWithin", "saved", "fit"] as const) {
+  for (const k of SEARCH_KEYS) {
     const v = sp[k];
     if (v) currentQuery[k] = v;
   }
@@ -146,6 +144,7 @@ export default async function PortalOpportunitiesPage({ searchParams }: { search
         </div>
       </div>
       <Notice notice={sp.notice} error={sp.error} />
+      <AlertsPanel memberId={member.id} returnTo="/portal/opportunities#alerts" />
 
       {teamFocus && (
         <Card id="teaming" className="border-[#22C8E5]/40">
@@ -200,7 +199,11 @@ export default async function PortalOpportunitiesPage({ searchParams }: { search
                 return (
                   <li key={s.id} className="flex items-center gap-2">
                     <Link className="text-[#22C8E5] underline" href={`/portal/opportunities?${qs}`}>{s.label}</Link>
-                    {s.alerts_opt_in ? <span className="text-slate-500">alerts on</span> : null}
+                    <form action={toggleSearchAlerts}>
+                      <input type="hidden" name="searchId" value={s.id} />
+                      <input type="hidden" name="on" value={s.alerts_opt_in ? "0" : "1"} />
+                      <SubmitButton size="sm" variant="outline">{s.alerts_opt_in ? "Alerts on · turn off" : "Turn on alerts"}</SubmitButton>
+                    </form>
                     <form action={deleteSavedSearch}><input type="hidden" name="searchId" value={s.id} /><SubmitButton size="sm" variant="outline">Remove</SubmitButton></form>
                   </li>
                 );

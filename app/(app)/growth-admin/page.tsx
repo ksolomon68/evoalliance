@@ -3,7 +3,7 @@ import { canEditMembers } from "@/lib/auth/permissions";
 import { query, queryOne } from "@/lib/db/mysql";
 import { loadImpact } from "@/lib/impact/load";
 import { formatMoney } from "@/lib/services/impact-report";
-import { updateConcierge, enrollPilot, updatePilot } from "@/app/actions/growth-admin";
+import { updateConcierge, enrollPilot, updatePilot, runAlertsNow } from "@/app/actions/growth-admin";
 import { Card } from "@/components/ui/Card";
 import { Field, Notice, SubmitButton, inputClass } from "@/components/teams/ui";
 import { formatInZone } from "@/lib/time";
@@ -55,6 +55,17 @@ export default async function GrowthAdminPage({ searchParams }: { searchParams: 
     loadImpact({ orgId: org.id, memberId: null, from: null, to: null }),
   ]);
   const r = impact.report;
+  const [alertRuns, alertOptIns] = await Promise.all([
+    query<{ id: string; trigger_kind: string; started_at: Date; alerts_created: number; emails_sent: number; error: string | null }>(
+      "SELECT id, trigger_kind, started_at, alerts_created, emails_sent, error FROM alert_runs WHERE org_id = ? OR org_id IS NULL ORDER BY started_at DESC LIMIT 5",
+      [org.id]
+    ).catch(() => []),
+    queryOne<{ searches: number; needs: number }>(
+      `SELECT (SELECT COUNT(*) FROM saved_searches WHERE org_id = ? AND alerts_opt_in = 1) AS searches,
+              (SELECT COUNT(*) FROM partner_needs WHERE org_id = ? AND alerts_opt_in = 1 AND status = 'open') AS needs`,
+      [org.id, org.id]
+    ),
+  ]);
   const pct = (a: number, b: number) => (b ? `${Math.round((100 * a) / b)}%` : "—");
 
   const metrics: [string, string | number][] = [
@@ -110,6 +121,28 @@ export default async function GrowthAdminPage({ searchParams }: { searchParams: 
           Awards: {r.evidence.awards.verified} verified, {r.evidence.awards.documented} documented, {r.evidence.awards.self_reported} self-reported.
           Totals are not added across categories.
         </p>
+      </Card>
+
+      <Card id="alerts">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-lg font-bold text-white">Alerts</h2>
+          <form action={runAlertsNow}><SubmitButton size="sm">Run alerts now</SubmitButton></form>
+        </div>
+        <p className="mt-1 text-xs text-slate-400">
+          {Number(alertOptIns?.searches ?? 0)} saved search(es) and {Number(alertOptIns?.needs ?? 0)} partner need(s) have alerts on.
+          A scheduled job should call <code className="text-slate-200">POST /api/cron/alerts</code> with the CRON_SECRET (see the admin guide).
+          Each business gets at most one digest per run, following its email preference.
+        </p>
+        {alertRuns.length > 0 && (
+          <ul className="mt-3 text-xs text-slate-300">
+            {alertRuns.map((a) => (
+              <li key={a.id}>
+                {formatInZone(a.started_at, "America/Chicago")} · {a.trigger_kind} · {a.alerts_created} alert(s), {a.emails_sent} email(s)
+                {a.error ? <span className="text-red-300"> · failed: {a.error}</span> : null}
+              </li>
+            ))}
+          </ul>
+        )}
       </Card>
 
       <Card id="concierge">

@@ -55,6 +55,19 @@ export async function RecommendedAction({ member }: { member: CurrentMember }) {
   ]);
 
   const actions: CandidateAction[] = [];
+  const alertRows = await safeQuery<{ source_kind: string; n: number; latest: string }>(
+    `SELECT source_kind, COUNT(*) AS n, CONCAT(UNIX_TIMESTAMP(MAX(created_at)), '-', COUNT(*)) AS latest FROM member_alerts
+     WHERE member_id = ? AND is_baseline = 0 AND read_at IS NULL GROUP BY source_kind`,
+    [member.id]
+  );
+  for (const a of alertRows.rows) {
+    const n = Number(a.n);
+    if (a.source_kind === "saved_search") {
+      actions.push({ key: `alert:search-${a.latest}`, kind: "alert", title: `${n} new listing(s) match your saved searches`, rationale: "From the alerts you turned on.", href: "/portal/opportunities#alerts" });
+    } else {
+      actions.push({ key: `alert:need-${a.latest}`, kind: "alert", title: `${n} business(es) now match your partner need`, rationale: "From the alerts you turned on.", href: "/portal/growth#alerts" });
+    }
+  }
   for (const i of invites) {
     actions.push({ key: `invitation:${i.id}`, kind: "invitation", title: `Respond to the team invitation for “${i.title}”`, rationale: "A team lead is waiting for your answer.", href: `/portal/teams/invitations/${i.id}`, dueAt: i.expires_at });
   }

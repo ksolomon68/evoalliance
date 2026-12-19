@@ -21,6 +21,7 @@ import {
 } from "@/app/actions/growth";
 import { formatDate } from "@/lib/time";
 import { Card } from "@/components/ui/Card";
+import { AlertsPanel } from "@/components/alerts/AlertsPanel";
 import { Field, Notice, SubmitButton, inputClass, StatePill } from "@/components/teams/ui";
 
 const parse = <T,>(raw: unknown, fallback: T): T => {
@@ -253,6 +254,8 @@ export default async function GrowthPage({
           </form>
         </details>
       </Card>
+
+      <AlertsPanel memberId={member.id} returnTo="/portal/growth#alerts" showPreference={false} />
 
       <Card id="need">
         <h2 className="font-display text-lg font-bold text-white">Partner needs</h2>

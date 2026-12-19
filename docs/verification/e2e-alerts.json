@@ -1,0 +1,118 @@
+{
+  "ranAt": "2026-12-19T20:30:50.803Z",
+  "base": "http://localhost:3100",
+  "passed": 22,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Preference: business chooses instant alert emails",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Baseline: a listing that already matched when the search was saved is recorded silently",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Admin publishes a new matching listing",
+      "ok": true,
+      "detail": "approved"
+    },
+    {
+      "name": "Admin run reports its result (sandbox)",
+      "ok": true,
+      "detail": "Alert run complete: 1 new alert(s), 1 email digest(s) (sandbox outbox, nothing sent)."
+    },
+    {
+      "name": "Alert created for the new listing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Instant preference: digest emailed (sandbox outbox) and marked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Digest names the listing and links to settings",
+      "ok": true,
+      "detail": "1 new match for Cedar Plumbing Co (Fictional) on EVOALLIANCE"
+    },
+    {
+      "name": "No alert for a listing that was already there",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Re-running creates no duplicate alert or email",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Dashboard surfaces the new match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "In-app alert shown on the Opportunity Center",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Mark all read clears the alert",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Alerts can be turned off per search",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Partner need saved with alerts (capability only is accepted)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Existing HVAC businesses recorded as baseline, not alerted",
+      "ok": true,
+      "detail": "baseline 1"
+    },
+    {
+      "name": "Need alert: business that newly lists HVAC is surfaced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Need alert: private business is never surfaced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "In-app-only preference: no email sent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Need alert visible in-app on the Growth Plan",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Cron endpoint is closed without a configured secret / valid token",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "Cron endpoint rejects a wrong token",
+      "ok": true,
+      "detail": "status 401"
+    },
+    {
+      "name": "Cron endpoint runs every chapter with the right token",
+      "ok": true,
+      "detail": "status 200, orgs 1, sandboxed true"
+    }
+  ]
+}

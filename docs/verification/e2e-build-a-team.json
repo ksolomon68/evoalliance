@@ -1,12 +1,12 @@
 {
-  "ranAt": "2026-12-19T20:14:25.669Z",
+  "ranAt": "2026-12-19T20:29:09.553Z",
   "base": "http://localhost:3100",
-  "pursuitId": "0d85a370-7fb0-4e97-973f-a283df1ee2d1",
+  "pursuitId": "453f5f8d-5a03-49c8-a034-0fb8a80c2266",
   "results": [
     {
       "name": "Lead creates a pursuit from the $2.5M opportunity",
       "ok": true,
-      "detail": "http://localhost:3100/portal/teams/0d85a370-7fb0-4e97-973f-a283df1ee2d1?tab=requirements&notice=Draft+saved.+Next%2C+confirm+the+requirements."
+      "detail": "http://localhost:3100/portal/teams/453f5f8d-5a03-49c8-a034-0fb8a80c2266?tab=requirements&notice=Draft+saved.+Next%2C+confirm+the+requirements."
     },
     {
       "name": "Pursuit stored once",
@@ -71,7 +71,7 @@
     {
       "name": "Invitation email captured by the sandbox (no real delivery)",
       "ok": true,
-      "detail": "outbox rows: 4"
+      "detail": "outbox rows: 5"
     },
     {
       "name": "Unrelated business gets 404 for a private team",
@@ -91,7 +91,7 @@
     {
       "name": "Recipient lands in the workspace after accepting",
       "ok": true,
-      "detail": "http://localhost:3100/portal/teams/0d85a370-7fb0-4e97-973f-a283df1ee2d1?tab=overview&notice=You+joined+the+team+for+%22Fictional+ISD+Gymnasium+Renovation+%E2%80%94+General+Contractor%22."
+      "detail": "http://localhost:3100/portal/teams/453f5f8d-5a03-49c8-a034-0fb8a80c2266?tab=overview&notice=You+joined+the+team+for+%22Fictional+ISD+Gymnasium+Renovation+%E2%80%94+General+Contractor%22."
     },
     {
       "name": "Exactly one membership after acceptance",
@@ -151,7 +151,7 @@
     {
       "name": "Keyboard: workspace tabs are focusable links",
       "ok": true,
-      "detail": "http://localhost:3100/portal/teams/0d85a370-7fb0-4e97-973f-a283df1ee2d1?tab=requirements"
+      "detail": "http://localhost:3100/portal/teams/453f5f8d-5a03-49c8-a034-0fb8a80c2266?tab=requirements"
     }
   ]
 }

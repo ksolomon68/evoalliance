@@ -55,10 +55,9 @@ The older general matchmaking page (`/portal/connections`) still uses the earlie
 - Build a Team and recruiting-team links
 - EVOGOVCON links
 
-**Partial:**
+**Alerts (done):** saved searches and partner needs alert only on new matches, in-app (Alerts panel, dashboard) and by email digest per the business's choice (instant, weekly, in-app only), through the sandbox-aware sender. Runs from `POST /api/cron/alerts` (needs `CRON_SECRET`) or staff "Run alerts now". Migration `005_alerts.sql`.
 
-- Alert delivery for saved searches is not implemented; only the opt-in is stored.
-- Members still submit listings straight to moderation. There is no member draft or preview step.
+**Partial:** members still submit listings straight to moderation. There is no member draft or preview step.
 
 ## 5. Personalized assessment
 
@@ -106,7 +105,7 @@ The misleading "(Verified)" counts and the value estimator were removed from the
 
 **Pilot readiness:** ready for a **staging** pilot with fictional data now. Before real members:
 
-1. Apply migration 004 to staging after verifying the target (`docs/MIGRATIONS.md`).
+1. Apply migrations 004 and 005 to staging after verifying the target (`docs/MIGRATIONS.md`).
 2. Configure real email delivery and test it with staff addresses only.
 3. Run both E2E suites against staging.
 4. Do an accessibility pass.
@@ -118,7 +117,7 @@ The pilot tooling (consent, cohort cap of 50, reviews, tagged concierge requests
 
 - SMTP/email provider credentials for production. Development uses the sandbox outbox.
 - `EVOGOVCON_FEED_SECRET`, shared with EVOGOVCON, for the live opportunity feed.
-- A scheduler (cron) for saved-search and partner-need alerts, which are not built yet.
+- A host cron job calling `POST /api/cron/alerts` with `CRON_SECRET` (see `docs/ADMIN-GUIDE.md`). Until then staff can run alerts by hand.
 - Persistent storage and backups for `uploads/` on the host.
 - Hosting: `.next/` is tracked in git as the cPanel deploy artifact and was not rebuilt or committed. Deployment needs explicit authorisation.
 - No paid AI service is required by any of these features.
@@ -126,12 +125,7 @@ The pilot tooling (consent, cohort cap of 50, reviews, tagged concierge requests
 ## Exact next step (for whoever resumes)
 
 1. Start the local stack: MariaDB with `evoalliance_dev`, then `node --env-file=.env.local scripts/seed-fictional.mjs`, then `NEXT_DIST_DIR=.next-local PORT=3100 npx next dev -p 3100`. Restore `tsconfig.json` with `git checkout HEAD -- tsconfig.json` before committing, because the dev server rewrites it.
-2. **Next task:** implement alert delivery for saved searches and partner needs.
-   - Add `scripts/send-alerts.mjs`. For each `saved_searches` row with `alerts_opt_in = 1`, find approved, open listings created since `last_alerted_at`, matching the stored `query_json` filters.
-   - For each `partner_needs` row with alerts on, find businesses newly listing the needed capability.
-   - Insert an in-app notification and send email only through the existing sandbox-aware email helper.
-   - Add an E2E check that a new listing produces exactly one outbox row.
-   - `saved_searches` needs a `last_alerted_at` column. Add it in a new migration `005`; do not edit 004.
+2. **Next task:** add the member draft and preview step for opportunity listings (`components/opportunities/MemberOpportunityForm.tsx`, `app/actions/opportunities.ts`): save as draft, preview as it will appear, then submit for moderation. Add an E2E check in `tests/e2e/features.e2e.cjs`.
 3. Then add E2E coverage for the gaps listed in `docs/verification/TEST-RESULTS.md`:
    - external token invitation acceptance
    - lead accepting a join application

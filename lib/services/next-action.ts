@@ -10,6 +10,7 @@ export type ActionKind =
   | "invitation"
   | "application"
   | "mandatory_gap"
+  | "alert"
   | "opportunity"
   | "partner_match"
   | "growth_task"
@@ -21,6 +22,8 @@ const BASE: Record<ActionKind, number> = {
   invitation: 700,
   application: 650,
   mandatory_gap: 600,
+  // New matches for alerts the member explicitly turned on outrank generic suggestions.
+  alert: 450,
   opportunity: 400,
   partner_match: 300,
   growth_task: 200,

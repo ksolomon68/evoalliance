@@ -31,6 +31,24 @@ Sign in with a staff account. The administrator area is the left-hand navigation
   - Respect the consent flag. If a member did not allow sharing, do not pass their details to other businesses.
 - **Pilot (optional, up to 50 businesses).** Enrol a business only after it has agreed. The consent checkbox is required and the consent time is recorded. Record baseline goals, periodic reviews and feedback. Pilot members' concierge requests are tagged.
 
+## Alerts (`/growth-admin#alerts`)
+
+Members turn alerts on for a saved search (Opportunity Center) or a partner need (Growth Plan).
+
+- **Only new matches alert.** Listings or businesses that already matched when the alert was turned on are recorded silently.
+- **Each match alerts once.** Running alerts twice never duplicates an alert or an email.
+- **In-app first.** Alerts always appear in the member's Alerts panel and on their dashboard.
+- **Email follows the member's choice:** as they happen, weekly digest (the default) or in-app only. At most one digest per business per run. Every email links to the setting.
+- **Partner-need alerts follow discovery privacy.** Private businesses, businesses closed to introductions and businesses unwilling to join teams are never surfaced.
+
+**Running alerts.** Press **Run alerts now** for this chapter, or schedule the job for all chapters. On cPanel, add a cron job such as hourly:
+
+```bash
+curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" https://<your-site>/api/cron/alerts
+```
+
+The last five runs, with counts and any error, are listed on the page. Emails go to the sandbox outbox until live delivery (`EMAIL_DELIVERY_MODE`) is configured. Turn on live email only with explicit authorisation, and test with staff addresses first.
+
 ## Verifying evidence
 
 Members label their own evidence as *self-reported* or *documented*. Only staff can mark evidence **verified**, and only after checking it against a source such as a licensing board lookup. The source must be recorded.

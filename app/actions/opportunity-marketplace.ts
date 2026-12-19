@@ -6,13 +6,14 @@ import { canEditMembers } from "@/lib/auth/permissions";
 import { execute, query, queryOne } from "@/lib/db/mysql";
 import { logAuditEvent } from "@/lib/security/audit";
 import { isValidTimeZone, zonedLocalToUtc } from "@/lib/time";
+import { SEARCH_KEYS } from "@/lib/services/opportunity-search";
+import { baselineSource } from "@/lib/alerts/run";
 import { UserError, runAndReturn, str, optStr, optMoney, currencyOf, safeReturn } from "@/lib/teams/action-helpers";
 
 const ADMIN_BACK = "/opportunity-admin";
 
 // ----------------------------------------------------------------- members
 
-const SEARCH_KEYS = ["q", "category", "source", "capability", "location", "minValue", "dueWithin", "saved", "fit"] as const;
 
 export async function saveSearch(formData: FormData) {
   await runAndReturn("/portal/opportunities", async () => {
@@ -23,10 +24,13 @@ export async function saveSearch(formData: FormData) {
       if (v) queryObj[k] = v;
     }
     const label = str(formData, "label", 160) || Object.values(queryObj).join(" · ") || "All opportunities";
+    const searchId = crypto.randomUUID();
     await execute(
       "INSERT INTO saved_searches (id, org_id, member_id, label, query_json, alerts_opt_in) VALUES (?, ?, ?, ?, ?, ?)",
-      [crypto.randomUUID(), m.orgId, m.id, label, JSON.stringify(queryObj), formData.get("alerts") === "on" ? 1 : 0]
+      [searchId, m.orgId, m.id, label, JSON.stringify(queryObj), formData.get("alerts") === "on" ? 1 : 0]
     );
+    // Listings that already match are not "new"; only later ones will alert.
+    await baselineSource("saved_search", searchId);
     return { notice: "Search saved.", redirectTo: `/portal/opportunities?${new URLSearchParams(queryObj).toString()}` };
   });
 }

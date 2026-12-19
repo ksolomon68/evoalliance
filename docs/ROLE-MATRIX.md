@@ -47,6 +47,9 @@ Removed or departed businesses lose access immediately. They get a 404 on the wo
 | Private business profile | Never appears in discovery, ranking, recruiting or introductions. Enforced server-side. |
 | Impact report (portal) | The active business only. Other firms' shares and receipts are never included. |
 | Organisation impact export (`scope=org`) | Chapter staff only; members get 404 |
+| A business's alerts and alert email setting | That business only |
+| Run alerts (all chapters) | The scheduler holding `CRON_SECRET`. The endpoint is 404 when the secret is unset and 401 for a wrong token. |
+| Run alerts (one chapter) | Chapter staff ("Run alerts now") |
 
 ## Evidence status
 

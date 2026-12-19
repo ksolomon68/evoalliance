@@ -1,5 +1,7 @@
 "use server";
 
+import { baselineSource } from "@/lib/alerts/run";
+
 import crypto from "crypto";
 import { requireMember, type CurrentMember } from "@/lib/auth/session";
 import { execute, queryOne } from "@/lib/db/mysql";
@@ -153,16 +155,19 @@ export async function savePartnerNeed(formData: FormData) {
     const cap = optStr(formData, "capabilityId", 80);
     const description = str(formData, "description", 2000);
     if (!cap && description.length < 5) throw new UserError("Choose a capability or describe the partner you need.");
+    const needId = crypto.randomUUID();
     await execute(
       `INSERT INTO partner_needs (id, org_id, member_id, capability_id, description, partner_type, alerts_opt_in, visibility, status)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'open')`,
       [
-        crypto.randomUUID(), m.orgId, m.id, cap && taxonomy.some((t) => t.id === cap) ? cap : null, description || null,
+        needId, m.orgId, m.id, cap && taxonomy.some((t) => t.id === cap) ? cap : null, description,
         optStr(formData, "partnerType", 80), formData.get("alerts") === "on" ? 1 : 0,
         str(formData, "visibility") === "members" ? "members" : "private",
       ]
     );
-    return "Partner need saved. We will show it on your dashboard and alert you if you opted in.";
+    // Businesses that already match are recorded as baseline; only businesses that add the capability later alert.
+    await baselineSource("partner_need", needId);
+    return "Partner need saved. If you turned alerts on, we will tell you when a matching business joins or adds this capability.";
   });
 }
 

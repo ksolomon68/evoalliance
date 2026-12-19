@@ -5,6 +5,8 @@ import { canEditMembers } from "@/lib/auth/permissions";
 import { execute, queryOne } from "@/lib/db/mysql";
 import { logAuditEvent } from "@/lib/security/audit";
 import { UserError, runAndReturn, str, optStr } from "@/lib/teams/action-helpers";
+import { runAlerts } from "@/lib/alerts/run";
+import { headers } from "next/headers";
 
 const BACK = "/growth-admin";
 const PILOT_CAP = 50;
@@ -74,5 +76,19 @@ export async function updatePilot(formData: FormData) {
     );
     if (r.affectedRows === 0) throw new UserError("Enrollment not found.");
     return "Review recorded.";
+  });
+}
+
+/** Runs alert matching and email digests for this chapter now (same logic as the scheduled job). */
+export async function runAlertsNow() {
+  await runAndReturn(`${BACK}#alerts`, async () => {
+    const org = await requireStaff();
+    const h = await headers();
+    const host = h.get("x-forwarded-host") ?? h.get("host") ?? "";
+    const proto = h.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+    const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || (host ? `${proto}://${host}` : "")).replace(/\/$/, "");
+    const r = await runAlerts({ orgId: org.id, trigger: "manual", baseUrl });
+    await logAuditEvent({ orgId: org.id, action: "alerts.run", entityType: "alert_run", entityId: r.runId, metadata: { alerts: r.alertsCreated, emails: r.emailsSent } });
+    return `Alert run complete: ${r.alertsCreated} new alert(s), ${r.emailsSent} email digest(s)${r.sandboxed ? " (sandbox outbox, nothing sent)" : ""}.`;
   });
 }

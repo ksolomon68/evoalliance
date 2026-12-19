@@ -38,9 +38,23 @@ Then check the result:
 mysql -h "$MYSQL_HOST" -u "$MYSQL_USER" -p -e "SELECT COUNT(*) FROM capability_taxonomy; SHOW TABLES LIKE 'team_%';" "$MYSQL_DATABASE"
 ```
 
+## Migration 005: alerts
+
+`migrations/005_alerts.sql` adds three tables: `member_alerts`, `alert_baselines` and `alert_runs`. Like 004 it uses only `CREATE TABLE IF NOT EXISTS` and can be re-run. Apply it after 004, using the same verify-and-backup steps:
+
+```bash
+mysql -h "$MYSQL_HOST" -u "$MYSQL_USER" -p "$MYSQL_DATABASE" < migrations/005_alerts.sql
+```
+
+Rollback (deletes alert history only; saved searches and partner needs are untouched):
+
+```bash
+mysql -h "$MYSQL_HOST" -u "$MYSQL_USER" -p "$MYSQL_DATABASE" < migrations/005_alerts.rollback.sql
+```
+
 ## Fresh databases
 
-Apply `schema_mysql.sql`, then 003, then 004.
+Apply `schema_mysql.sql`, then 003, then 004, then 005.
 
 **Skip `002_evogovcon_opportunity_feed.sql` on a fresh database.** Its columns are already in `schema_mysql.sql`, so it fails with a duplicate-column error. That failure is expected. Migration 002 is only for databases created before the feed existed.
 
@@ -64,7 +78,7 @@ It can be re-run. Set `SEED_PASSWORD` to choose the shared test password. Never 
 
 ## Configuration
 
-No new required environment variables.
+Optional: `CRON_SECRET` (at least 32 random characters) turns on the scheduled alert endpoint `POST /api/cron/alerts`. Without it the endpoint returns 404 and alerts run only when staff press "Run alerts now". Set `NEXT_PUBLIC_SITE_URL` so links in alert emails point at the public site.
 
 Keep `EMAIL_DELIVERY_MODE=sandbox` in development; invitation emails then go to the `sandbox_outbox_emails` table and are not sent.
 

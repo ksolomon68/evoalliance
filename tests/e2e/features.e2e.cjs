@@ -380,7 +380,7 @@ async function addRequirement(page, pursuitId, label) {
   const ss = await one("SELECT id, query_json FROM saved_searches WHERE label = ?", [`Gym ${RUN}`]);
   check("Marketplace: search saved with its filters", !!ss && JSON.stringify(ss.query_json).includes("Gymnasium"));
   await gc.page.locator('summary:has-text("Save this search")').click();
-  await submit(gc.page, gc.page.locator(`form:has(input[name=searchId][value="${ss.id}"])`));
+  await submit(gc.page, gc.page.locator(`form:has(input[name=searchId][value="${ss.id}"]):not(:has(input[name=on]))`));
   check("Marketplace: saved search deleted", !(await one("SELECT id FROM saved_searches WHERE id = ?", [ss.id])));
   await shot(gc.page, "18-marketplace");
 
