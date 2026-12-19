@@ -52,7 +52,7 @@ export default async function PublicDirectoryPage({
             {org.name} Business Network
           </h1>
           <p className="mt-2 text-sm text-slate-300">
-            {listings.length} verified public organization{listings.length === 1 ? "" : "s"} in this Alliance chapter
+            {listings.length} public organization{listings.length === 1 ? "" : "s"} in this Alliance chapter (profiles are member-provided unless marked verified)
           </p>
         </div>
 

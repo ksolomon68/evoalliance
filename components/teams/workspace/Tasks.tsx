@@ -1,7 +1,7 @@
 import { query } from "@/lib/db/mysql";
 import { createTask, updateTaskStatus, reviewTask, addComment } from "@/app/actions/team-workspace";
 import { teamCan } from "@/lib/services/team-permissions";
-import { formatInZone } from "@/lib/time";
+import { formatInZone, nowMs } from "@/lib/time";
 import { Card } from "@/components/ui/Card";
 import { Field, SubmitButton, inputClass, EmptyState, StatePill } from "@/components/teams/ui";
 import { activeMembers, nameOf, type WorkspaceCtx } from "./types";
@@ -34,7 +34,7 @@ export async function TasksTab({ ctx }: { ctx: WorkspaceCtx }) {
     query<CommentRow>("SELECT id, task_id, author_name, body, created_at FROM team_comments WHERE pursuit_id = ? AND task_id IS NOT NULL ORDER BY created_at", [p.id]),
   ]);
   const members = activeMembers(ctx);
-  const now = Date.now();
+  const now = nowMs();
   const titleOf = (id: string | null) => tasks.find((t) => t.id === id)?.title ?? "";
 
   return (

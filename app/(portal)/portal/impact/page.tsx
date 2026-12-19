@@ -32,7 +32,7 @@ export default async function PortalImpactPage({ searchParams }: { searchParams:
       <div>
         <h1 className="font-display text-2xl font-bold text-white">Impact report</h1>
         <p className="mt-1 text-sm text-slate-300">
-          What {member.businessName} has done through the Alliance. Pipeline, proposals, awards, your share and payments
+          {`What ${member.businessName} has done`} through the Alliance. Pipeline, proposals, awards, your share and payments
           are reported separately and are never added together. Other firms&apos; shares and payments are not shown.
         </p>
       </div>

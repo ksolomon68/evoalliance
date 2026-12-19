@@ -195,9 +195,11 @@ export default async function GrowthPage({
                 </li>
               ))}
             </ul>
-            {result.trainingLink && (
-              <p className="mt-3 text-xs text-slate-300">Training: <a className="text-[#22C8E5] underline" href={result.trainingLink} target="_blank" rel="noopener noreferrer">EVOBRAND AI courses ↗</a></p>
-            )}
+            <p className="mt-3 text-xs text-slate-300">
+              {result.trainingLink ? "Recommended for you based on your answers: " : "Optional training: "}
+              <a className="text-[#22C8E5] underline" href="https://evobrandai.com/" target="_blank" rel="noopener noreferrer">EVOBRAND AI courses ↗</a>
+              {result.trainingLink ? "" : " (not required for anything in your plan)."}
+            </p>
           </Card>
           <form action={restartAssessment}><SubmitButton variant="outline" size="sm">Retake the assessment</SubmitButton></form>
         </>

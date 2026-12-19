@@ -56,7 +56,7 @@ const DIVISIONS: Division[] = [
     pillar: "CONNECT",
     name: "EVOALLIANCE",
     subtitle: "Relationships",
-    signal: "Verified capability profiles & tracked Strategic Referrals",
+    signal: "Capability profiles with evidence labels & tracked Strategic Referrals",
     description:
       "Match with complementary DFW and nationwide partners using transparent NAICS, industry, and certification alignment.",
     href: "/network",
@@ -73,7 +73,7 @@ const DIVISIONS: Division[] = [
     subtitle: "Opportunities",
     signal: "Procurement intelligence & prime-sub teaming pathways",
     description:
-      "Surface municipal, state, and federal RFPs and assemble contract-ready teaming alliances with verified partners.",
+      "Surface municipal, state, and federal RFPs and assemble teaming alliances with partners whose evidence you can review.",
     href: "/ecosystem",
     positionClass: "stage-node-east",
     anchor: { x: 432, y: 210 },
@@ -144,7 +144,7 @@ const TRACE_SCENARIOS: TraceScenario[] = [
     route: "EVOALLIANCE · CONNECT",
     divisionId: "connect",
     factors: [
-      { label: "Verified Capability", detail: "SOC 2 & zero-trust advisory profile", weight: 92 },
+      { label: "Documented Capability", detail: "SOC 2 & zero-trust advisory profile (illustrative)", weight: 92 },
       { label: "Decision-Maker Access", detail: "Direct executive sponsor in network", weight: 95 },
       { label: "Referral Trackability", detail: "Closed-loop outcome attribution", weight: 88 },
     ],
@@ -609,7 +609,7 @@ export function AllianceHero() {
                   <div key={f.label} className="trace-factor-row">
                     <div className="trace-factor-head">
                       <strong>{f.label}</strong>
-                      <span>{f.weight}%</span>
+                      <span title="Illustrative example, not a real score">{f.weight}% (example)</span>
                     </div>
                     <div className="trace-bar-track" aria-hidden="true">
                       <div

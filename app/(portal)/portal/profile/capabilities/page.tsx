@@ -4,7 +4,7 @@ import { query, queryOne } from "@/lib/db/mysql";
 import { loadTaxonomy } from "@/lib/teams/data";
 import { parseStringArrayJson } from "@/lib/services/matchmaking";
 import { saveCapabilities, addCredential, updateCredential, saveBusinessExtras, saveDisclosure, verifyCredential } from "@/app/actions/business-info";
-import { formatDate } from "@/lib/time";
+import { formatDate, nowMs } from "@/lib/time";
 import { Card } from "@/components/ui/Card";
 import { Field, Notice, SubmitButton, inputClass, StatePill, EmptyState } from "@/components/teams/ui";
 
@@ -57,7 +57,7 @@ export default async function CapabilitiesPage({ searchParams }: { searchParams:
   const myCustom = taxonomy.filter((t) => t.isCustom && mine.has(t.id));
   const sectors = [...new Set(standard.map((t) => t.sector))];
   const labelOf = (id: string | null) => taxonomy.find((t) => t.id === id)?.label ?? id ?? "";
-  const now = Date.now();
+  const now = nowMs();
   const tri = (v: unknown) => (v === null || v === undefined ? "" : Number(v) === 1 ? "yes" : "no");
   const list = (v: unknown) => parseStringArrayJson(v).join("\n");
 

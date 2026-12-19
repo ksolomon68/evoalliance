@@ -81,9 +81,11 @@ export function StatePill({ state, children }: { state: string; children?: React
 export function Money({ amount, currency }: { amount: number | string | null | undefined; currency?: string | null }) {
   if (amount === null || amount === undefined || amount === "") return <span className="text-slate-400">Not disclosed</span>;
   const n = Number(amount);
+  let text: string;
   try {
-    return <>{new Intl.NumberFormat("en-US", { style: "currency", currency: currency || "USD", maximumFractionDigits: 0 }).format(n)}</>;
+    text = new Intl.NumberFormat("en-US", { style: "currency", currency: currency || "USD", maximumFractionDigits: 0 }).format(n);
   } catch {
-    return <>{`${currency ?? ""} ${n.toLocaleString("en-US")}`}</>;
+    text = `${currency ?? ""} ${n.toLocaleString("en-US")}`;
   }
+  return <>{text}</>;
 }

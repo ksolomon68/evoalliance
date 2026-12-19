@@ -85,3 +85,8 @@ export function daysUntil(d: Date | string | null | undefined, now: Date = new D
   const date = d instanceof Date ? d : new Date(d);
   return Math.ceil((date.getTime() - now.getTime()) / 86_400_000);
 }
+
+/** Current time in ms; a named helper so render code does not call Date.now() directly. */
+export function nowMs(): number {
+  return Date.now();
+}

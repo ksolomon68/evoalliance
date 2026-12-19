@@ -1,0 +1,303 @@
+{
+  "ranAt": "2026-12-19T20:16:43.753Z",
+  "base": "http://localhost:3100",
+  "passed": 59,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Technology: lead creates a pursuit from the cloud opportunity",
+      "ok": true,
+      "detail": "http://localhost:3100/portal/teams/71c77908-f353-4c6f-b30a-121160189edb?tab=requirements&notice=Draft+saved.+Next%2C+confirm+the+requirements."
+    },
+    {
+      "name": "Technology: cloud and cybersecurity requirements mapped",
+      "ok": true,
+      "detail": "Cloud infrastructure, Cybersecurity"
+    },
+    {
+      "name": "Technology: Bastion Cyber is suggested for the cybersecurity gap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Technology: missing credentials are shown, not hidden",
+      "ok": true,
+      "detail": "Not listed: ISO 27001 audit mxuuwxrs."
+    },
+    {
+      "name": "Technology: Bastion accepts and joins",
+      "ok": true,
+      "detail": "http://localhost:3100/portal/teams/71c77908-f353-4c6f-b30a-121160189edb?tab=overview&notice=You+joined+the+team+for+%22Cloud+%2B+cyber+team+mxuuwxrs%22."
+    },
+    {
+      "name": "Files: both uploads stored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Files: partner sees the shared file but not confidential pricing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Files: partner download of confidential pricing is refused",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "Files: partner can download the shared file",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Files: uploader can download confidential pricing",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Files: outsider cannot download team files",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "Impact: pursuit submitted with a proposed amount",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Impact: exactly one $500,000 award recorded",
+      "ok": true,
+      "detail": "[{\"id\":\"ef1371ec-b2f8-4717-9b8c-b9c819e32bc3\",\"awarded_amount\":\"500000.00\"}]"
+    },
+    {
+      "name": "Impact: shares $300k + $200k and one $40k receipt stored",
+      "ok": true,
+      "detail": "{\"shares\":\"500000.00\",\"receipts\":\"40000.00\"}"
+    },
+    {
+      "name": "Impact (lead): award $500,000, own share $300,000, no receipts",
+      "ok": true,
+      "detail": "Cloud + cyber team mxuuwxrs2026-12-19$500,000$300,000None recordedSelf-reported"
+    },
+    {
+      "name": "Impact (partner): award $500,000, own share $200,000, received $40,000",
+      "ok": true,
+      "detail": "Cloud + cyber team mxuuwxrs2026-12-19$500,000$200,000$40,000Self-reported"
+    },
+    {
+      "name": "Impact (partner): never sees the lead's $300,000 share",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Outcome (lead): the partner's $40,000 receipt is not visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Outcome (partner): only its own share is listed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Export (partner CSV): includes own share and receipt, not the lead's share",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Export (PDF): valid PDF returned",
+      "ok": true,
+      "detail": "status 200"
+    },
+    {
+      "name": "Export: organisation report refused for a member",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "Admin export: the shared award appears once with both shares",
+      "ok": true,
+      "detail": "1 award line(s), 2 share line(s)"
+    },
+    {
+      "name": "Admin metrics page renders adoption and outcomes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Creative: alliance created without an opportunity",
+      "ok": true,
+      "detail": "http://localhost:3100/portal/teams/3c763685-2565-4c3e-9e51-a257e40a9eec?tab=requirements&notice=Draft+saved.+Next%2C+confirm+the+requirements."
+    },
+    {
+      "name": "Creative: requirements resolved to taxonomy capabilities",
+      "ok": true,
+      "detail": "[\"video_production\",\"web_design\"]"
+    },
+    {
+      "name": "Creative: production and web partners suggested",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Creative: no government-contracting step forced",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Creative: alliance has no bid states offered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Empty network: no invented matches",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Empty network: offers partner need, assisted search and external invite",
+      "ok": true,
+      "detail": "/portal/teams /portal/teams/a39fd002-396a-4e79-8baf-00d405cd066c?tab=overview /portal/teams/a39fd002-396a-4e79-8baf-00d405cd066c?tab=requirements /portal/teams/a39fd002-396a-4e79-8baf-00d405cd066c?tab=partners /portal/teams/a39fd002-396a-4e79-8baf-00d405cd066c?tab=invitations /portal/teams/a39fd002-396a-4e79-8baf-00d405cd066c?tab=members /portal/teams/a39fd002-396a-4e79-8baf-00d405cd066c?tab=tasks /portal/teams/a39fd002-396a-4e79-8baf-00d405cd066c?tab=discussion"
+    },
+    {
+      "name": "Empty network: concierge request recorded and linked to the team",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Org isolation: a business in another chapter cannot open the team",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "Switching: representative acts as Brightline Facilities",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Switching: back to Brightline Electric",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Switching: a tampered business id is refused server-side",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Evidence: members cannot self-mark evidence verified",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Evidence: certification added as self-reported or documented",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Assessment: a refresh keeps the saved answer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Assessment: produces a 30-day plan with tasks",
+      "ok": true,
+      "detail": "tasks 4"
+    },
+    {
+      "name": "Assessment: links to EVOBRAND AI training",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Dashboard: dismissing replaces the recommended action",
+      "ok": true,
+      "detail": "Review and complete your capabilities → Request two introductions"
+    },
+    {
+      "name": "Dashboard: snoozing hides the action for now",
+      "ok": true,
+      "detail": "Request two introductions → Evaluate one project"
+    },
+    {
+      "name": "Dashboard (mobile): Build a Team visible without horizontal scroll",
+      "ok": true,
+      "detail": "y=17.5 scrollWidth=390"
+    },
+    {
+      "name": "Marketplace: fit shown against my capabilities",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Marketplace: closed listing hidden",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Marketplace: Build a Team link on the listing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Marketplace: EVOGOVCON link present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Marketplace: search saved with its filters",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Marketplace: saved search deleted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Moderation: member report recorded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Moderation: report visible in the admin queue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Moderation: admin resolves the report",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Closed-opportunity check (before): outsider can apply while open",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Admin close: linked pursuits are flagged",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Admin close: change recorded in the team activity log",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Resilience: closed opportunity stops applications",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Marketplace: closed listing no longer shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Admin: listing reopened",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
