@@ -1,0 +1,183 @@
+{
+  "ranAt": "2026-12-19T21:17:00.619Z",
+  "base": "http://localhost:3100",
+  "passed": 35,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Setup: lead created a team",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Consent: email invitation without the confirmation box is refused",
+      "ok": true,
+      "detail": "Tick the confirmation box to send an invitation outside EVOALLIANCE, or save it as a draft."
+    },
+    {
+      "name": "Consent: nothing was emailed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Send: invitation recorded as pending, external, not yet tied to a business",
+      "ok": true,
+      "detail": "{\"s\":\"pending\"}"
+    },
+    {
+      "name": "Send: lead is told delivery is sandboxed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Email: exactly one invitation email, carrying a single-use link",
+      "ok": true,
+      "detail": "emails=1"
+    },
+    {
+      "name": "Email: only a hash of the token is stored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Wrong recipient: someone else's link shows 'Invitation unavailable' and reveals nothing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Wrong recipient: no accept button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Tampered link: unavailable for the right recipient too",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Recipient: sees the team, role and who they will join as",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Accept: lands in the team workspace",
+      "ok": true,
+      "detail": "http://localhost:3100/portal/teams/ac5615d6-f6c2-42dc-99f5-6c0a38d7a7d2?tab=overview&notice=You+joined+the+team+for+%22Email+invite+team+mxux2tv9%22."
+    },
+    {
+      "name": "Accept: invitation accepted, tied to the business, link marked used",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Accept: one active membership with the invited role",
+      "ok": true,
+      "detail": "[{\"role\":\"contributor\",\"team_role_label\":\"Plumbing subcontractor mxux2tv9\",\"status\":\"active\"}]"
+    },
+    {
+      "name": "Accept: recorded in the team activity log",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Single use: replaying the form from a second tab is refused",
+      "ok": true,
+      "detail": "http://localhost:3100/portal/teams?error=This+invitation+link+has+already+been+used."
+    },
+    {
+      "name": "Single use: still one membership",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Single use: reopening the link shows it accepted, with no buttons",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Lead: invitation list shows the joined business as accepted",
+      "ok": true,
+      "detail": "Cedar Plumbing Co (Fictional)Plumbing subcontractor mxux2tv9acceptedJan 2, 2027, 3:16 PM CST"
+    },
+    {
+      "name": "Two businesses: the page names the active business",
+      "ok": true,
+      "detail": "Brightline Electric (Fictional)"
+    },
+    {
+      "name": "Two businesses: exactly the named business joined",
+      "ok": true,
+      "detail": "[{\"business_name\":\"Brightline Electric (Fictional)\"}]"
+    },
+    {
+      "name": "Decline: recorded as declined",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Decline: a later accept from a stale tab does not add the business",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Decline: reopening the link offers no buttons",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Expired: shown as expired with no accept button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Expired: no membership",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Other chapter: addressed correctly but in another chapter, the link is unavailable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Withdrawn: lead withdrew the invitation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Withdrawn: the recipient's open page can no longer accept",
+      "ok": true,
+      "detail": "Build What's NextBuild a TeamPursue work you could not take on alone. Define the pursuit, see what is missing, recruit complementary businesses and run the purs"
+    },
+    {
+      "name": "Withdrawn: no membership",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Draft: saved without consent and without emailing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Draft: sending it emails one link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Draft: recipient accepted and joined",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Access: joined business can open the workspace",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Access: declined business still cannot open the workspace",
+      "ok": true,
+      "detail": "404"
+    }
+  ]
+}

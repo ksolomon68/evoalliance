@@ -550,7 +550,8 @@ export async function sendInvitation(formData: FormData) {
     const respondByLocal = optStr(formData, "respondBy", 20);
     const respondBy = respondByLocal ? zonedLocalToUtc(respondByLocal, pursuit.deadline_tz || "America/Chicago") : null;
     const expires = respondBy ?? new Date(Date.now() + INVITE_DAYS * 86_400_000);
-    const token = !targetMember ? crypto.randomBytes(32).toString("base64url") : null;
+    // Drafts get their link when sent (sendDraftInvitation), so none is stored now.
+    const token = !targetMember && !asDraft ? crypto.randomBytes(32).toString("base64url") : null;
     const reqIds = formData.getAll("requirementIds").map(String).filter((x) => /^[0-9a-f-]{36}$/i.test(x));
     if (reqIds.length > 0) {
       const valid = await query<{ id: string }>(

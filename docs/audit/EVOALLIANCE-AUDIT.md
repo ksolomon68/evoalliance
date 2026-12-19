@@ -95,7 +95,7 @@ Areas not verified: live Stripe, live SMTP, live EVOGOVCON feed, production data
 | Connection request ignores privacy: partial | **Fixed** server-side: the recipient must be non-private and open to introductions. |
 | Team files reusing the open document vault | **Avoided.** Team files have their own permissions; confidential pricing is limited to the uploader (E2E). |
 | Public "verified" claims: misleading | **Fixed.** Copy now refers to evidence labels; illustrative hero figures are marked "example". Only staff can set evidence to verified. |
-| Build a Team (entry, requirements, coverage, discovery, invitations, workspace, states, outcome, alliance): missing | **Built and verified.** Join-team acceptance and external-token acceptance are not yet driven end to end. |
+| Build a Team (entry, requirements, coverage, discovery, invitations, workspace, states, outcome, alliance): missing | **Built and verified.** External email-invitation acceptance is verified end to end (35 checks); join-application acceptance is not yet. |
 | Capability taxonomy, evidence with expiry, goals: missing or partial | **Built and verified** |
 | Matchmaking for gaps, feedback, dismissals, empty network | **Built and verified** for team gaps. `/portal/connections` still uses the older engine. |
 | Marketplace close/amend, saved searches | **Built and verified**, including alert delivery. |

@@ -107,7 +107,7 @@ The misleading "(Verified)" counts and the value estimator were removed from the
 
 1. Apply migrations 004, 005 and 006 to staging after verifying the target (`docs/MIGRATIONS.md`).
 2. Configure real email delivery and test it with staff addresses only.
-3. Run both E2E suites against staging.
+3. Run the E2E suites (`tests/e2e/*.e2e.cjs`) against staging.
 4. Do an accessibility pass.
 5. Get explicit authorisation before enrolling or contacting any member.
 
@@ -126,6 +126,5 @@ The pilot tooling (consent, cohort cap of 50, reviews, tagged concierge requests
 
 1. Start the local stack: MariaDB with `evoalliance_dev`, then `node --env-file=.env.local scripts/seed-fictional.mjs`, then `NEXT_DIST_DIR=.next-local PORT=3100 npx next dev -p 3100`. Restore `tsconfig.json` with `git checkout HEAD -- tsconfig.json` before committing, because the dev server rewrites it.
 2. **Next task:** add E2E coverage for the gaps listed in `docs/verification/TEST-RESULTS.md`:
-   - external token invitation acceptance
    - lead accepting a join application
    - staff evidence verification (give the fictional admin a linked business in the seed)
