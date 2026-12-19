@@ -52,9 +52,23 @@ Rollback (deletes alert history only; saved searches and partner needs are untou
 mysql -h "$MYSQL_HOST" -u "$MYSQL_USER" -p "$MYSQL_DATABASE" < migrations/005_alerts.rollback.sql
 ```
 
+## Migration 006: listing drafts
+
+`migrations/006_opportunity_drafts.sql` adds one table, `opportunity_drafts`. It uses only `CREATE TABLE IF NOT EXISTS`, can be re-run, and leaves `opportunities` (including its status values) unchanged. Apply it after 005, using the same verify-and-backup steps:
+
+```bash
+mysql -h "$MYSQL_HOST" -u "$MYSQL_USER" -p "$MYSQL_DATABASE" < migrations/006_opportunity_drafts.sql
+```
+
+Rollback (deletes unsubmitted drafts; listings already submitted stay in `opportunities`). Roll the code back first, or "Submit an opportunity" will error:
+
+```bash
+mysql -h "$MYSQL_HOST" -u "$MYSQL_USER" -p "$MYSQL_DATABASE" < migrations/006_opportunity_drafts.rollback.sql
+```
+
 ## Fresh databases
 
-Apply `schema_mysql.sql`, then 003, then 004, then 005.
+Apply `schema_mysql.sql`, then 003, then 004, then 005, then 006.
 
 **Skip `002_evogovcon_opportunity_feed.sql` on a fresh database.** Its columns are already in `schema_mysql.sql`, so it fails with a duplicate-column error. That failure is expected. Migration 002 is only for databases created before the feed existed.
 

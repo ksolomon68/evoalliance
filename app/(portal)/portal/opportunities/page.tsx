@@ -5,15 +5,16 @@ import { toggleSaveOpportunity } from "@/app/actions/opportunities";
 import { saveSearch, deleteSavedSearch, reportOpportunity } from "@/app/actions/opportunity-marketplace";
 import { toggleSearchAlerts } from "@/app/actions/alerts";
 import { AlertsPanel } from "@/components/alerts/AlertsPanel";
-import { MemberOpportunityForm } from "@/components/opportunities/MemberOpportunityForm";
+import { ListingCardBody } from "@/components/opportunities/ListingCardBody";
+import { startDraft } from "@/app/actions/listing-drafts";
+import { newIdempotencyKey } from "@/lib/teams/action-helpers";
 import { OpportunityFilters } from "@/components/opportunities/OpportunityFilters";
 import { OpportunityHandoffLinks } from "@/components/opportunities/OpportunityHandoffLinks";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Field, Notice, SubmitButton, inputClass, Money } from "@/components/teams/ui";
+import { Field, Notice, SubmitButton, inputClass } from "@/components/teams/ui";
 import {
-  categoryLabel,
   evogovconSearchUrl,
   evogovconUrl,
   normalizeCategory,
@@ -22,7 +23,7 @@ import {
 import { parseStringArrayJson } from "@/lib/services/matchmaking";
 import { resolveCapabilities } from "@/lib/services/capabilities";
 import { loadTaxonomy } from "@/lib/teams/data";
-import { formatInZone, daysUntil, nowMs } from "@/lib/time";
+import { nowMs } from "@/lib/time";
 import { matchesSearch, parseSearchQuery, SEARCH_KEYS } from "@/lib/services/opportunity-search";
 
 type OpportunityRow = {
@@ -218,23 +219,15 @@ export default async function PortalOpportunitiesPage({ searchParams }: { search
       <div className="grid gap-5 md:grid-cols-2">
         {filtered.map(({ o: opp, needed, have, missing }) => {
           const isSaved = savedSet.has(opp.id);
-          const d = daysUntil(opp.deadline_at ?? opp.expires_at);
           return (
             <Card key={opp.id} className="flex flex-col justify-between">
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge tone="cyan">{categoryLabel(opp.category).toUpperCase()}</Badge>
-                  {opp.source_type === "evogovcon" ? <Badge tone="teal">via EVOGOVCON</Badge> : <Badge tone="muted">{opp.source_type === "member" ? "Member Submitted" : `Source: ${opp.source_type.toUpperCase()}`}</Badge>}
-                </div>
-                <h2 className="mt-3 font-display text-lg font-bold text-white">{opp.title}</h2>
-                {opp.amended_at && <p className="mt-1 text-[11px] font-semibold text-amber-300">Amended {formatInZone(opp.amended_at, opp.deadline_tz)}{opp.amendment_note ? `: ${opp.amendment_note}` : ""}</p>}
-                <p className="mt-2 text-xs leading-relaxed text-slate-300">{opp.summary}</p>
-                <dl className="mt-3 grid grid-cols-2 gap-2 text-[11px]">
-                  <div><dt className="text-slate-500">Estimated value</dt><dd className="text-slate-200"><Money amount={opp.estimated_value} currency={opp.currency} /></dd></div>
-                  <div><dt className="text-slate-500">Deadline</dt><dd className={d !== null && d <= 7 ? "text-amber-300" : "text-slate-200"}>{opp.deadline_at ? formatInZone(opp.deadline_at, opp.deadline_tz) : opp.expires_at ? formatInZone(opp.expires_at, "America/Chicago") : "Not stated"}{d !== null ? ` (${d} day${d === 1 ? "" : "s"})` : ""}</dd></div>
-                  {opp.location && <div><dt className="text-slate-500">Location</dt><dd className="text-slate-200">{opp.location}</dd></div>}
-                  <div><dt className="text-slate-500">Teaming</dt><dd className="text-slate-200">{opp.teaming_policy === "no_teaming" ? "Not allowed" : opp.teaming_policy === "invite_only" ? "Invitation only" : "Open"}</dd></div>
-                </dl>
+                <ListingCardBody l={{
+                  category: opp.category, sourceType: opp.source_type, title: opp.title, summary: opp.summary,
+                  amendedAt: opp.amended_at, amendmentNote: opp.amendment_note, estimatedValue: opp.estimated_value,
+                  currency: opp.currency, deadlineAt: opp.deadline_at, deadlineTz: opp.deadline_tz,
+                  expiresAt: opp.expires_at, location: opp.location, teamingPolicy: opp.teaming_policy,
+                }} />
                 <FitLine needed={needed} have={have} missing={missing} labelOf={labelOf} />
               </div>
               <div className="mt-4 flex flex-col gap-3 border-t border-white/10 pt-3">
@@ -269,7 +262,19 @@ export default async function PortalOpportunitiesPage({ searchParams }: { search
         )}
       </div>
 
-      <MemberOpportunityForm />
+      <Card id="submit-listing">
+        <h2 className="font-display text-lg font-bold text-white">Submit a business opportunity</h2>
+        <p className="mt-1 text-xs text-slate-400">
+          Start a draft, preview it exactly as members will see it, then submit it for review. Drafts are private to your business until you submit.
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <form action={startDraft}>
+            <input type="hidden" name="draftId" value={newIdempotencyKey()} />
+            <SubmitButton size="sm">Start a draft</SubmitButton>
+          </form>
+          <Link href="/portal/opportunities/drafts" className="text-xs font-semibold text-[#22C8E5] hover:underline">My listings and drafts →</Link>
+        </div>
+      </Card>
     </div>
   );
 }

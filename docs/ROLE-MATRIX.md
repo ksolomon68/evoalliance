@@ -48,6 +48,8 @@ Removed or departed businesses lose access immediately. They get a 404 on the wo
 | Impact report (portal) | The active business only. Other firms' shares and receipts are never included. |
 | Organisation impact export (`scope=org`) | Chapter staff only; members get 404 |
 | A business's alerts and alert email setting | That business only |
+| Listing draft (and its preview) | The business that started it. Any other business gets a 404. Billing-only representatives can view the list but cannot create, edit or submit. Staff see a listing only once it is submitted. |
+| Submitted listing before approval | The submitting business (My listings) and chapter staff (Opportunity Center). Not in the marketplace, search or alerts. |
 | Run alerts (all chapters) | The scheduler holding `CRON_SECRET`. The endpoint is 404 when the secret is unset and 401 for a wrong token. |
 | Run alerts (one chapter) | Chapter staff ("Run alerts now") |
 

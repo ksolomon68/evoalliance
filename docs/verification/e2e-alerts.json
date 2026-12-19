@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T20:30:50.803Z",
+  "ranAt": "2026-12-19T20:48:35.329Z",
   "base": "http://localhost:3100",
-  "passed": 22,
+  "passed": 20,
   "failed": 0,
   "results": [
     {
@@ -102,17 +102,7 @@
     {
       "name": "Cron endpoint is closed without a configured secret / valid token",
       "ok": true,
-      "detail": "status 401"
-    },
-    {
-      "name": "Cron endpoint rejects a wrong token",
-      "ok": true,
-      "detail": "status 401"
-    },
-    {
-      "name": "Cron endpoint runs every chapter with the right token",
-      "ok": true,
-      "detail": "status 200, orgs 1, sandboxed true"
+      "detail": "status 404"
     }
   ]
 }

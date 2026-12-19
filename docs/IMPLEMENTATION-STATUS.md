@@ -57,7 +57,7 @@ The older general matchmaking page (`/portal/connections`) still uses the earlie
 
 **Alerts (done):** saved searches and partner needs alert only on new matches, in-app (Alerts panel, dashboard) and by email digest per the business's choice (instant, weekly, in-app only), through the sandbox-aware sender. Runs from `POST /api/cron/alerts` (needs `CRON_SECRET`) or staff "Run alerts now". Migration `005_alerts.sql`.
 
-**Partial:** members still submit listings straight to moderation. There is no member draft or preview step.
+**Listing drafts (done):** members start a draft (private to their business), save it in any state, preview it as the real marketplace card (the same `ListingCardBody` component), then submit it for review. Submit-time checks: category, title of at least 3 characters, summary of at least 15, a future deadline in the chosen time zone, a non-negative value, an http(s) link. Submitting twice, or from two tabs, creates one listing. A listing in review can be withdrawn back to draft; its unpublished copy is removed so staff cannot approve it by mistake. A listing staff did not approve can be revised and resubmitted. Live listings are amended or closed by staff. "My listings and drafts" is at `/portal/opportunities/drafts`. Migration `006_opportunity_drafts.sql`. The old one-step form (`MemberOpportunityForm`, `submitMemberOpportunity`) was removed.
 
 ## 5. Personalized assessment
 
@@ -105,7 +105,7 @@ The misleading "(Verified)" counts and the value estimator were removed from the
 
 **Pilot readiness:** ready for a **staging** pilot with fictional data now. Before real members:
 
-1. Apply migrations 004 and 005 to staging after verifying the target (`docs/MIGRATIONS.md`).
+1. Apply migrations 004, 005 and 006 to staging after verifying the target (`docs/MIGRATIONS.md`).
 2. Configure real email delivery and test it with staff addresses only.
 3. Run both E2E suites against staging.
 4. Do an accessibility pass.
@@ -125,8 +125,7 @@ The pilot tooling (consent, cohort cap of 50, reviews, tagged concierge requests
 ## Exact next step (for whoever resumes)
 
 1. Start the local stack: MariaDB with `evoalliance_dev`, then `node --env-file=.env.local scripts/seed-fictional.mjs`, then `NEXT_DIST_DIR=.next-local PORT=3100 npx next dev -p 3100`. Restore `tsconfig.json` with `git checkout HEAD -- tsconfig.json` before committing, because the dev server rewrites it.
-2. **Next task:** add the member draft and preview step for opportunity listings (`components/opportunities/MemberOpportunityForm.tsx`, `app/actions/opportunities.ts`): save as draft, preview as it will appear, then submit for moderation. Add an E2E check in `tests/e2e/features.e2e.cjs`.
-3. Then add E2E coverage for the gaps listed in `docs/verification/TEST-RESULTS.md`:
+2. **Next task:** add E2E coverage for the gaps listed in `docs/verification/TEST-RESULTS.md`:
    - external token invitation acceptance
    - lead accepting a join application
    - staff evidence verification (give the fictional admin a linked business in the seed)

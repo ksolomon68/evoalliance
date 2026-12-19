@@ -426,6 +426,78 @@ async function addRequirement(page, pursuitId, label) {
   await submit(admin.page, admin.page.locator(`form:has(input[name=opportunityId][value="${cloudOpp}"]):has(button:has-text("Reopen"))`));
   check("Admin: listing reopened", !(await one("SELECT closed_at FROM opportunity_details WHERE opportunity_id = ?", [cloudOpp])).closed_at);
 
+  // Listing drafts: GC lead drafts, previews and submits; another business cannot see it; staff approve.
+  const dTitle = `Drafted HVAC sub ${RUN}`;
+  await go(gc.page, "/portal/opportunities");
+  await submit(gc.page, gc.page.locator("#submit-listing form:has(input[name=draftId])"));
+  const draftId = (gc.page.url().match(/drafts\/([0-9a-f-]{36})/) || [])[1];
+  check("Drafts: starting a draft opens its edit page", !!draftId, gc.page.url());
+  const df = gc.page.locator("form:has(#dr-title)");
+  await df.locator("#dr-title").fill(dTitle);
+  await df.locator("#dr-summary").fill("Too short");
+  await df.locator("#dr-caps").fill("HVAC, Underwater basket weaving");
+  await df.locator("#dr-value").fill("125000");
+  await df.locator("#dr-deadline").fill("2027-03-01T17:00");
+  await submit(gc.page, df, 'button:has-text("Save draft")');
+  await gc.page.reload();
+  await gc.page.waitForLoadState("networkidle");
+  check("Drafts: a refresh keeps the saved draft", (await gc.page.locator("#dr-title").inputValue()) === dTitle);
+  check("Drafts: nothing reaches opportunities while drafting", Number((await one("SELECT COUNT(*) AS n FROM opportunities WHERE title = ?", [dTitle])).n) === 0);
+  await go(gc.page, `/portal/opportunities/drafts/${draftId}?preview=1`);
+  check("Drafts: preview blocks submission and says why", (await gc.page.locator("[data-testid=submit-blockers]").textContent()).includes("summary of at least 15") && (await gc.page.locator('button:has-text("Submit for review")').count()) === 0);
+  await go(gc.page, `/portal/opportunities/drafts/${draftId}`);
+  await gc.page.locator("#dr-summary").fill(`Licensed HVAC firm needed for a fictional three-site clinic retrofit ${RUN}.`);
+  await submit(gc.page, gc.page.locator("form:has(#dr-title)"), "button[name=next]");
+  const pv = (await gc.page.locator("[data-testid=listing-preview]").textContent()).replace(/\s+/g, " ");
+  check("Drafts: preview renders the marketplace card", gc.page.url().includes("preview=1") && pv.includes(dTitle) && pv.includes("Member Submitted") && pv.includes("$125,000") && pv.includes("Mar 1, 2027"), pv.slice(0, 200));
+  check("Drafts: preview flags capabilities that will not match", pv.includes("not used for matching: Underwater basket weaving"));
+  await shot(gc.page, "20-listing-draft-preview");
+  const vr = await go(video.page, `/portal/opportunities/drafts/${draftId}`);
+  check("Drafts: another business gets 404 on the draft", vr.status() === 404 && !(await video.page.content()).includes(dTitle), String(vr.status()));
+  await go(admin.page, "/opportunity-admin");
+  check("Drafts: an unsubmitted draft is not in the staff queue", !(await mainText(admin.page)).includes(dTitle));
+
+  // Double submit from two tabs: one listing only.
+  const tab2 = await gc.ctx.newPage();
+  await tab2.goto(`${BASE}/portal/opportunities/drafts/${draftId}?preview=1`);
+  await tab2.waitForLoadState("networkidle");
+  await submit(gc.page, gc.page.locator("form:has(input[name=draftId])").filter({ has: gc.page.locator('button:has-text("Submit for review")') }));
+  await submit(tab2, tab2.locator("form").filter({ has: tab2.locator('button:has-text("Submit for review")') }));
+  const subs = await all("SELECT o.id, o.status, o.source_type, od.estimated_value, od.deadline_at, od.deadline_tz FROM opportunities o JOIN opportunity_details od ON od.opportunity_id = o.id WHERE o.title = ?", [dTitle]);
+  check("Drafts: submitting twice creates one listing", subs.length === 1, `rows=${subs.length}`);
+  const told = await tab2.getByText("Already submitted").first().waitFor({ timeout: 15000 }).then(() => true, () => false);
+  check("Drafts: second tab is told it was already submitted", told, tab2.url());
+  await tab2.close();
+  check("Drafts: submission is pending, member-sourced, with value and zoned deadline", subs[0]?.status === "pending" && subs[0]?.source_type === "member" && Number(subs[0]?.estimated_value) === 125000 && subs[0]?.deadline_tz === "America/Chicago" && new Date(subs[0]?.deadline_at).toISOString().startsWith("2027-03-01T23:00"), JSON.stringify(subs[0]));
+  await go(admin.page, "/opportunity-admin");
+  check("Drafts: submitted listing is in the staff queue", (await mainText(admin.page)).includes(dTitle));
+  await go(video.page, `/portal/opportunities?q=${encodeURIComponent(dTitle)}`);
+  check("Drafts: pending listing is not in the marketplace", !(await mainText(video.page)).includes(dTitle));
+
+  // Withdraw back to draft, then resubmit.
+  await go(gc.page, "/portal/opportunities/drafts");
+  check("Drafts: My listings shows it in review", (await gc.page.locator(`[data-draft-id="${draftId}"]`).getAttribute("data-state")) === "in_review");
+  await submit(gc.page, gc.page.locator(`form:has(input[name=draftId][value="${draftId}"])`));
+  const wd = await one("SELECT status, submitted_opportunity_id, (SELECT COUNT(*) FROM opportunities WHERE id = ?) AS opp FROM opportunity_drafts WHERE id = ?", [subs[0]?.id, draftId]);
+  check("Drafts: withdraw returns it to draft and removes the unpublished copy", wd?.status === "draft" && !wd?.submitted_opportunity_id && Number(wd?.opp) === 0, JSON.stringify(wd));
+  await go(admin.page, "/opportunity-admin");
+  check("Drafts: withdrawn listing has left the staff queue (nothing to approve by mistake)", !(await mainText(admin.page)).includes(dTitle));
+  await go(gc.page, `/portal/opportunities/drafts/${draftId}`);
+  check("Drafts: withdrawn draft is editable again", (await gc.page.locator("#dr-title").count()) === 1);
+  await go(gc.page, `/portal/opportunities/drafts/${draftId}?preview=1`);
+  await submit(gc.page, gc.page.locator("form").filter({ has: gc.page.locator('button:has-text("Submit for review")') }));
+  const resub = await one("SELECT id FROM opportunities WHERE title = ? AND status = 'pending'", [dTitle]);
+  check("Drafts: resubmitted listing is pending again", !!resub);
+  await go(admin.page, "/opportunity-admin");
+  await submit(admin.page, admin.page.locator("div").filter({ hasText: dTitle, has: admin.page.locator('button:has-text("Approve")') }).last(), 'button:has-text("Approve")');
+  await go(video.page, `/portal/opportunities?q=${encodeURIComponent(dTitle)}`);
+  check("Drafts: approved listing appears in the marketplace for other members", (await mainText(video.page)).includes(dTitle));
+  await go(gc.page, "/portal/opportunities/drafts");
+  check("Drafts: My listings shows it live, with no withdraw button", (await gc.page.locator(`[data-draft-id="${draftId}"]`).getAttribute("data-state")) === "live" && (await gc.page.locator(`form:has(input[name=draftId][value="${draftId}"])`).count()) === 0);
+  // Tidy: staff archive the test listing so it does not pile up across runs.
+  await go(admin.page, "/opportunity-admin");
+  await submit(admin.page, admin.page.locator("div").filter({ hasText: dTitle, has: admin.page.locator('button:has-text("Archive")') }).last(), 'button:has-text("Archive")');
+
   await browser.close();
   await db.end();
   const failed = results.filter((r) => !r.ok);

@@ -1,13 +1,13 @@
 {
-  "ranAt": "2026-12-19T20:32:06.058Z",
+  "ranAt": "2026-12-19T20:47:15.319Z",
   "base": "http://localhost:3100",
-  "passed": 59,
+  "passed": 79,
   "failed": 0,
   "results": [
     {
       "name": "Technology: lead creates a pursuit from the cloud opportunity",
       "ok": true,
-      "detail": "http://localhost:3100/portal/teams/05516d61-6cf5-4e0d-8bbc-407281cdc5c3?tab=requirements&notice=Draft+saved.+Next%2C+confirm+the+requirements."
+      "detail": "http://localhost:3100/portal/teams/093708bb-de7d-4e1b-bf76-31ac195fb0e8?tab=requirements&notice=Draft+saved.+Next%2C+confirm+the+requirements."
     },
     {
       "name": "Technology: cloud and cybersecurity requirements mapped",
@@ -22,12 +22,12 @@
     {
       "name": "Technology: missing credentials are shown, not hidden",
       "ok": true,
-      "detail": "Not listed: ISO 27001 audit mxuvgm74."
+      "detail": "Not listed: ISO 27001 audit mxuvzoxp."
     },
     {
       "name": "Technology: Bastion accepts and joins",
       "ok": true,
-      "detail": "http://localhost:3100/portal/teams/05516d61-6cf5-4e0d-8bbc-407281cdc5c3?tab=overview&notice=You+joined+the+team+for+%22Cloud+%2B+cyber+team+mxuvgm74%22."
+      "detail": "http://localhost:3100/portal/teams/093708bb-de7d-4e1b-bf76-31ac195fb0e8?tab=overview&notice=You+joined+the+team+for+%22Cloud+%2B+cyber+team+mxuvzoxp%22."
     },
     {
       "name": "Files: both uploads stored",
@@ -67,7 +67,7 @@
     {
       "name": "Impact: exactly one $500,000 award recorded",
       "ok": true,
-      "detail": "[{\"id\":\"0ac97f6f-d350-48aa-beb4-17635d125ff2\",\"awarded_amount\":\"500000.00\"}]"
+      "detail": "[{\"id\":\"488bc8c2-436f-4942-b4c3-7faf1c1599e7\",\"awarded_amount\":\"500000.00\"}]"
     },
     {
       "name": "Impact: shares $300k + $200k and one $40k receipt stored",
@@ -77,12 +77,12 @@
     {
       "name": "Impact (lead): award $500,000, own share $300,000, no receipts",
       "ok": true,
-      "detail": "Cloud + cyber team mxuvgm742026-12-19$500,000$300,000None recordedSelf-reported"
+      "detail": "Cloud + cyber team mxuvzoxp2026-12-19$500,000$300,000None recordedSelf-reported"
     },
     {
       "name": "Impact (partner): award $500,000, own share $200,000, received $40,000",
       "ok": true,
-      "detail": "Cloud + cyber team mxuvgm742026-12-19$500,000$200,000$40,000Self-reported"
+      "detail": "Cloud + cyber team mxuvzoxp2026-12-19$500,000$200,000$40,000Self-reported"
     },
     {
       "name": "Impact (partner): never sees the lead's $300,000 share",
@@ -127,7 +127,7 @@
     {
       "name": "Creative: alliance created without an opportunity",
       "ok": true,
-      "detail": "http://localhost:3100/portal/teams/3e3d7995-ae28-44c2-9fd5-459be537b7b9?tab=requirements&notice=Draft+saved.+Next%2C+confirm+the+requirements."
+      "detail": "http://localhost:3100/portal/teams/0ca32516-2815-4419-88c3-073b51656c79?tab=requirements&notice=Draft+saved.+Next%2C+confirm+the+requirements."
     },
     {
       "name": "Creative: requirements resolved to taxonomy capabilities",
@@ -157,7 +157,7 @@
     {
       "name": "Empty network: offers partner need, assisted search and external invite",
       "ok": true,
-      "detail": "/portal/teams /portal/teams/92d4b460-6269-4b04-8bdb-372992809aca?tab=overview /portal/teams/92d4b460-6269-4b04-8bdb-372992809aca?tab=requirements /portal/teams/92d4b460-6269-4b04-8bdb-372992809aca?tab=partners /portal/teams/92d4b460-6269-4b04-8bdb-372992809aca?tab=invitations /portal/teams/92d4b460-6269-4b04-8bdb-372992809aca?tab=members /portal/teams/92d4b460-6269-4b04-8bdb-372992809aca?tab=tasks /portal/teams/92d4b460-6269-4b04-8bdb-372992809aca?tab=discussion"
+      "detail": "/portal/teams /portal/teams/a3a7d01c-b9d3-4f40-8a47-adc75edc8678?tab=overview /portal/teams/a3a7d01c-b9d3-4f40-8a47-adc75edc8678?tab=requirements /portal/teams/a3a7d01c-b9d3-4f40-8a47-adc75edc8678?tab=partners /portal/teams/a3a7d01c-b9d3-4f40-8a47-adc75edc8678?tab=invitations /portal/teams/a3a7d01c-b9d3-4f40-8a47-adc75edc8678?tab=members /portal/teams/a3a7d01c-b9d3-4f40-8a47-adc75edc8678?tab=tasks /portal/teams/a3a7d01c-b9d3-4f40-8a47-adc75edc8678?tab=discussion"
     },
     {
       "name": "Empty network: concierge request recorded and linked to the team",
@@ -296,6 +296,106 @@
     },
     {
       "name": "Admin: listing reopened",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: starting a draft opens its edit page",
+      "ok": true,
+      "detail": "http://localhost:3100/portal/opportunities/drafts/ccaa1e98-9223-430d-93b3-bc94c7742a2b?notice=Draft+started.+Nothing+is+shared+until+you+submit+it."
+    },
+    {
+      "name": "Drafts: a refresh keeps the saved draft",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: nothing reaches opportunities while drafting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: preview blocks submission and says why",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: preview renders the marketplace card",
+      "ok": true,
+      "detail": "SUBCONTRACTINGMember SubmittedDrafted HVAC sub mxuvzoxpLicensed HVAC firm needed for a fictional three-site clinic retrofit mxuvzoxp.Estimated value$125,000DeadlineMar 1, 2027, 5:00 PM CST (73 days)Lo"
+    },
+    {
+      "name": "Drafts: preview flags capabilities that will not match",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: another business gets 404 on the draft",
+      "ok": true,
+      "detail": "404"
+    },
+    {
+      "name": "Drafts: an unsubmitted draft is not in the staff queue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: submitting twice creates one listing",
+      "ok": true,
+      "detail": "rows=1"
+    },
+    {
+      "name": "Drafts: second tab is told it was already submitted",
+      "ok": true,
+      "detail": "http://localhost:3100/portal/opportunities/drafts?notice=Already+submitted.+It+is+waiting+for+review."
+    },
+    {
+      "name": "Drafts: submission is pending, member-sourced, with value and zoned deadline",
+      "ok": true,
+      "detail": "{\"id\":\"38c86230-3c21-4c31-ae3f-adc1051cf56a\",\"status\":\"pending\",\"source_type\":\"member\",\"estimated_value\":\"125000.00\",\"deadline_at\":\"2027-03-01T23:00:00.000Z\",\"deadline_tz\":\"America/Chicago\"}"
+    },
+    {
+      "name": "Drafts: submitted listing is in the staff queue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: pending listing is not in the marketplace",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: My listings shows it in review",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: withdraw returns it to draft and removes the unpublished copy",
+      "ok": true,
+      "detail": "{\"status\":\"draft\",\"submitted_opportunity_id\":null,\"opp\":0}"
+    },
+    {
+      "name": "Drafts: withdrawn listing has left the staff queue (nothing to approve by mistake)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: withdrawn draft is editable again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: resubmitted listing is pending again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: approved listing appears in the marketplace for other members",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Drafts: My listings shows it live, with no withdraw button",
       "ok": true,
       "detail": ""
     }

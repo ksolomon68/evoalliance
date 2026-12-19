@@ -98,7 +98,8 @@ Areas not verified: live Stripe, live SMTP, live EVOGOVCON feed, production data
 | Build a Team (entry, requirements, coverage, discovery, invitations, workspace, states, outcome, alliance): missing | **Built and verified.** Join-team acceptance and external-token acceptance are not yet driven end to end. |
 | Capability taxonomy, evidence with expiry, goals: missing or partial | **Built and verified** |
 | Matchmaking for gaps, feedback, dismissals, empty network | **Built and verified** for team gaps. `/portal/connections` still uses the older engine. |
-| Marketplace close/amend, saved searches | **Built and verified.** Alert delivery is not built yet. |
+| Marketplace close/amend, saved searches | **Built and verified**, including alert delivery. |
+| Marketplace listing: no draft or preview | **Built and verified.** Members draft, preview the real card and submit for review; withdraw and resubmit are supported. |
 | Assessment depth and plan: simulated | **Replaced** by the resumable growth assessment with a 30-day plan (verified) |
 | Dashboard recommended action | **Built and verified** |
 | Impact reporting: simulated / misleading | **Replaced.** Separate money categories, evidence labels, CSV/PDF export; the $500k regression is verified. |

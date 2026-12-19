@@ -5,7 +5,7 @@ Sign in with a staff account. The administrator area is the left-hand navigation
 ## Opportunity Center (`/opportunity-admin`)
 
 - **Member reports** appear at the top. Members can report a listing as expired, duplicate, inaccurate or inappropriate. Mark each report *Resolved* (after fixing the listing) or *Dismiss* it.
-- **Approve or archive** member-submitted and EVOGOVCON-fed listings as before.
+- **Approve or archive** member-submitted and EVOGOVCON-fed listings as before. Members now write listings as drafts, preview them and submit them, so only submitted listings reach this queue. A member can withdraw a listing while it is pending; it then disappears from the queue. Archiving a pending listing tells the member it was not approved, and they can revise and resubmit it as a new submission.
 - **Edit details, amend or close.** Each listing has an expandable panel:
   - **Fields:** issuer, estimated value and currency, deadline in a chosen time zone, teaming policy (open, invitation only, no teaming), listing kind (open, forecast, historical award) and application instructions.
   - **Amendment note.** Filling it in records an amendment. Every team built on the listing is flagged in its workspace and the change is added to the team's activity log.

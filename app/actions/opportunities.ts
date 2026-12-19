@@ -48,68 +48,7 @@ function splitCsv(raw?: string): string[] {
     .filter(Boolean);
 }
 
-export async function submitMemberOpportunity(
-  _prevState: FormState,
-  formData: FormData
-): Promise<FormState> {
-  const member = await requireMember();
-
-  const parsed = OpportunitySchema.safeParse({
-    category: formData.get("category"),
-    sourceType: "member",
-    title: formData.get("title"),
-    summary: formData.get("summary"),
-    requirements: formData.get("requirements") || undefined,
-    naicsCodes: formData.get("naicsCodes") || undefined,
-    capabilitiesNeeded: formData.get("capabilitiesNeeded") || undefined,
-    location: formData.get("location") || member.marketRegion,
-    estimatedValueBand: formData.get("estimatedValueBand") || undefined,
-    externalUrl: formData.get("externalUrl") || undefined,
-    expiresAt: formData.get("expiresAt") || undefined,
-  });
-
-  if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid opportunity." };
-  }
-
-  const d = parsed.data;
-  const oppId = crypto.randomUUID();
-
-  await execute(
-    `INSERT INTO opportunities (
-      id, org_id, member_id, source_type, category, title, summary, requirements,
-      naics_codes_json, capabilities_needed_json, location, estimated_value_band,
-      external_url, expires_at, status
-    ) VALUES (?, ?, ?, 'member', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
-    [
-      oppId,
-      member.orgId,
-      member.id,
-      d.category,
-      d.title,
-      d.summary,
-      d.requirements ?? null,
-      JSON.stringify(splitCsv(d.naicsCodes)),
-      JSON.stringify(splitCsv(d.capabilitiesNeeded)),
-      d.location ?? null,
-      d.estimatedValueBand ?? null,
-      d.externalUrl ?? null,
-      d.expiresAt ? new Date(d.expiresAt) : null,
-    ]
-  );
-
-  await logAuditEvent({
-    orgId: member.orgId,
-    actorMemberId: member.id,
-    action: "opportunity.member_submitted",
-    entityType: "opportunity",
-    entityId: oppId,
-    metadata: { category: d.category },
-  });
-
-  revalidatePath("/portal/opportunities");
-  return { success: true };
-}
+// Member submissions go through drafts: app/actions/listing-drafts.ts (draft, preview, submit).
 
 export async function createAdminOpportunity(
   _prevState: FormState,
