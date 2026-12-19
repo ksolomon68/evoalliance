@@ -339,3 +339,15 @@ test("expired license for the gap capability is flagged even without named quali
   assert.match(lapsed.disqualifiers.join(" "), /Expired credential: Master Electrician/);
   assert.ok(lapsed.fit < valid.fit, `${lapsed.fit} < ${valid.fit}`);
 });
+
+test("simple PDF writer produces a valid PDF skeleton with escaped text", async () => {
+  const { textPdf } = await import("../lib/services/simple-pdf.ts");
+  const bytes = textPdf([{ text: "Report (draft)", bold: true }, "Line with \\ backslash", ...Array.from({ length: 80 }, (_, i) => `row ${i}`)]);
+  const s = Buffer.from(bytes).toString("latin1");
+  assert.ok(s.startsWith("%PDF-1.4"));
+  assert.ok(s.trimEnd().endsWith("%%EOF"));
+  assert.ok(s.includes("Report \\(draft\\)"));
+  assert.match(s, /\/Count 2 /);
+  const xref = Number(s.match(/startxref\n(\d+)/)[1]);
+  assert.equal(s.slice(xref, xref + 4), "xref");
+});

@@ -21,7 +21,7 @@ const FEATURE_GROUPS = [
       { title: "Business Opportunity Center", href: "/portal/opportunities", desc: "12 categories of RFPs, RFQs, contracts, joint ventures, and EVOGOVCON feeds." },
       { title: "Member-to-Member Deals & Jobs", href: "/portal/marketplace", desc: "Exclusive member discounts, promo offers, and workforce openings." },
       { title: "Personal Profile Analytics", href: "/portal/analytics", desc: "7/30/90-day anonymized profile views, clicks, and CSV export." },
-      { title: "Membership Impact & ROI Estimator", href: "/portal/impact", desc: "Verified participation counts plus an interactive self-reported value calculator." },
+      { title: "Impact Report", href: "/portal/impact", desc: "Teams, proposals, awards, your share and payments received, reported separately with evidence labels. CSV and PDF export." },
     ],
   },
   {

@@ -8,6 +8,8 @@ export type TaxonomyEntry = {
   label: string;
   sector: string;
   synonyms: string[];
+  /** Free-text entry created by a member (not part of the standard list). */
+  isCustom?: boolean;
 };
 
 export function normalizeTerm(s: string): string {

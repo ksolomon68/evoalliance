@@ -20,8 +20,14 @@ export async function requestBusinessConnection(formData: FormData) {
 
   if (!recipientId || recipientId === member.id) return;
 
+  // Disclosure is enforced server-side: private businesses and businesses
+  // closed to introductions cannot receive requests, whatever the UI shows.
   const recipient = await queryOne<{ id: string; email: string | null; business_name: string }>(
-    "SELECT id, email, business_name FROM members WHERE id = ? AND org_id = ? AND status = 'active'",
+    `SELECT mb.id, mb.email, mb.business_name FROM members mb
+     LEFT JOIN business_profiles bp ON bp.member_id = mb.id
+     WHERE mb.id = ? AND mb.org_id = ? AND mb.status = 'active'
+       AND COALESCE(bp.visibility_level, 'members_only') <> 'private'
+       AND COALESCE(bp.open_to_introductions, 1) = 1`,
     [recipientId, member.orgId]
   );
   if (!recipient) return;

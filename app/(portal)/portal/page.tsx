@@ -14,6 +14,7 @@ import { ProgressBar } from "@/components/ui/ProgressBar";
 import { StatusBadge } from "@/components/members/StatusBadge";
 import type { BusinessProfileRow } from "@/lib/types/database.types";
 import { evogovconUrl } from "@/lib/ecosystem/evogovcon";
+import { RecommendedAction } from "@/components/dashboard/RecommendedAction";
 
 function rowToCandidate(
   m: {
@@ -178,6 +179,8 @@ export default async function BusinessIntelligenceHubPage() {
           </ButtonLink>
         </div>
       </div>
+
+      <RecommendedAction member={member} />
 
       {/* Actionable Profile Completeness & Next Actions */}
       <div className="grid gap-6 lg:grid-cols-12">

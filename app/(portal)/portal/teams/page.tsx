@@ -8,7 +8,7 @@ import { PURSUIT_STATUS_LABELS, effectiveInvitationStatus, type PursuitStatus, t
 import { loadTaxonomy, loadPartnerCandidates } from "@/lib/teams/data";
 import { formatInZone, daysUntil } from "@/lib/time";
 
-type Sp = { view?: string; notice?: string; error?: string; capability?: string; location?: string; q?: string };
+type Sp = { view?: string; notice?: string; error?: string; capability?: string; location?: string; q?: string; opportunity?: string };
 
 export default async function TeamsHubPage({ searchParams }: { searchParams: Promise<Sp> }) {
   const member = await requireMember();
@@ -172,9 +172,9 @@ async function JoinDiscovery({ memberId, orgId, sp }: { memberId: string; orgId:
 
   const rows = await query<{
     id: string; title: string; scope: string | null; location: string | null; deadline_at: Date | null; deadline_tz: string | null;
-    status: PursuitStatus; owner_name: string; opp_closed: number;
+    status: PursuitStatus; owner_name: string; opp_closed: number; opportunity_id: string | null;
   }>(
-    `SELECT p.id, p.title, p.scope, p.location, p.deadline_at, p.deadline_tz, p.status, o.business_name AS owner_name,
+    `SELECT p.id, p.opportunity_id, p.title, p.scope, p.location, p.deadline_at, p.deadline_tz, p.status, o.business_name AS owner_name,
             (d.closed_at IS NOT NULL OR (op.expires_at IS NOT NULL AND op.expires_at < NOW())) AS opp_closed
      FROM team_pursuits p INNER JOIN members o ON o.id = p.owner_member_id
      LEFT JOIN opportunities op ON op.id = p.opportunity_id
@@ -206,6 +206,7 @@ async function JoinDiscovery({ memberId, orgId, sp }: { memberId: string; orgId:
     })
     .filter((r) => (capFilter ? r.open.some((x) => x.capability_id === capFilter) : true))
     .filter((r) => (loc ? (r.location ?? "").toLowerCase().includes(loc) : true))
+    .filter((r) => (sp.opportunity ? r.opportunity_id === sp.opportunity : true))
     .filter((r) => (q ? `${r.title} ${r.scope ?? ""}`.toLowerCase().includes(q) : true))
     .sort((a, b) => b.fits.length - a.fits.length);
 
@@ -213,6 +214,7 @@ async function JoinDiscovery({ memberId, orgId, sp }: { memberId: string; orgId:
     <div className="flex flex-col gap-5">
       <form className="grid gap-3 rounded-xl border border-white/10 p-4 sm:grid-cols-4" method="get">
         <input type="hidden" name="view" value="join" />
+        {sp.opportunity && <input type="hidden" name="opportunity" value={sp.opportunity} />}
         <Field label="Capability needed" htmlFor="f-cap">
           <select id="f-cap" name="capability" defaultValue={capFilter} className={inputClass}>
             <option value="">Any capability</option>

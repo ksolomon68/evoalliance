@@ -15,6 +15,7 @@ const PROTECTED_PREFIXES = [
   "/events",
   "/marketplace",
   "/opportunity-admin",
+  "/growth-admin",
   "/connections",
   "/referrals",
   "/communications",

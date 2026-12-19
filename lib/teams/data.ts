@@ -6,10 +6,16 @@ import { computeCoverage, type CoverageSummary } from "@/lib/services/coverage";
 import type { PartnerCandidate, GapRequirement } from "@/lib/services/team-matching";
 
 export async function loadTaxonomy(): Promise<TaxonomyEntry[]> {
-  const { rows } = await safeQuery<{ id: string; label: string; sector: string; synonyms_json: unknown }>(
-    "SELECT id, label, sector, synonyms_json FROM capability_taxonomy ORDER BY sector, label"
+  const { rows } = await safeQuery<{ id: string; label: string; sector: string; synonyms_json: unknown; is_custom: number }>(
+    "SELECT id, label, sector, synonyms_json, is_custom FROM capability_taxonomy ORDER BY sector, label"
   );
-  return rows.map((r) => ({ id: r.id, label: r.label, sector: r.sector, synonyms: parseStringArrayJson(r.synonyms_json) }));
+  return rows.map((r) => ({
+    id: r.id,
+    label: r.label,
+    sector: r.sector,
+    synonyms: parseStringArrayJson(r.synonyms_json),
+    isCustom: Number(r.is_custom) === 1,
+  }));
 }
 
 type MemberRow = { id: string; business_name: string; market_region: string | null };

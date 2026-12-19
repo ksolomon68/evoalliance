@@ -43,7 +43,7 @@ const HUB_SECTIONS: HubNavSection[] = [
     items: [
       { href: "/portal/opportunities", label: "Opportunity Center", icon: "🎯" },
       { href: "/portal/marketplace", label: "Deals & Jobs", icon: "💼" },
-      { href: "/portal/impact", label: "Membership Impact", icon: "📊" },
+      { href: "/portal/impact", label: "Impact Report", icon: "📊" },
       { href: "/portal/analytics", label: "Profile Analytics", icon: "📈" },
     ],
   },

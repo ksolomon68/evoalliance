@@ -31,6 +31,7 @@ export const NAV_SECTIONS: NavSection[] = [
     label: "Opportunities & Engagement",
     items: [
       { label: "Opportunity Center", href: "/opportunity-admin", icon: "🎯" },
+      { label: "Growth, Teams & Impact", href: "/growth-admin", icon: "📊" },
       { label: "Member Offers & Jobs", href: "/marketplace", icon: "💼" },
       { label: "Alliance Events", href: "/events", icon: "🗓️" },
       { label: "QR Event Check-In", href: "/checkin", icon: "📱" },
