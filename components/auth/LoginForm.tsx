@@ -4,7 +4,7 @@ import { useActionState } from "react";
 import { login, type FormState } from "@/app/actions/auth";
 import { Button } from "@/components/ui/Button";
 
-export function LoginForm() {
+export function LoginForm({ next }: { next?: string } = {}) {
   const [state, action, pending] = useActionState<FormState, FormData>(
     login,
     undefined,
@@ -12,6 +12,7 @@ export function LoginForm() {
 
   return (
     <form action={action} className="flex flex-col gap-4">
+      {next && <input type="hidden" name="next" value={next} />}
       <div>
         <label className="mb-1 block text-xs font-semibold text-text-muted">
           Email

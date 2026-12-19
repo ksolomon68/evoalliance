@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { logout } from "@/app/actions/auth";
+import { switchActiveBusiness } from "@/app/actions/active-business";
 import { Button } from "@/components/ui/Button";
 import { EvoBrandLogo } from "@/components/ui/EvoBrandLogo";
 
@@ -24,9 +25,17 @@ const HUB_SECTIONS: HubNavSection[] = [
     label: "Business Network",
     items: [
       { href: "/portal/profile", label: "Business Profile", icon: "🏢" },
+      { href: "/portal/profile/capabilities", label: "Capabilities & Evidence", icon: "✓" },
       { href: "/portal/connections", label: "Matchmaking", icon: "🤝" },
       { href: "/portal/referrals", label: "Strategic Referrals", icon: "↗" },
       { href: "/portal/messages", label: "Messages", icon: "✉️" },
+    ],
+  },
+  {
+    label: "Build & Grow",
+    items: [
+      { href: "/portal/teams", label: "Build a Team", icon: "⬡" },
+      { href: "/portal/growth", label: "Growth Plan", icon: "↗" },
     ],
   },
   {
@@ -163,12 +172,16 @@ export function PortalShell({
   businessName,
   memberStatus = "active",
   isOrgAdmin = false,
+  activeMemberId,
+  linkedBusinesses = [],
   children,
 }: {
   orgName: string;
   businessName: string;
   memberStatus?: string;
   isOrgAdmin?: boolean;
+  activeMemberId?: string;
+  linkedBusinesses?: { memberId: string; businessName: string }[];
   children: React.ReactNode;
 }) {
   void orgName;
@@ -227,13 +240,47 @@ export function PortalShell({
               <div className="truncate text-xs font-bold uppercase tracking-wider text-[#22C8E5]">
                 Business Intelligence Hub
               </div>
-              <div className="truncate text-sm font-semibold text-white">
-                {businessName}
-              </div>
+              {linkedBusinesses.length > 1 ? (
+                <form action={switchActiveBusiness} className="flex items-center gap-1.5">
+                  <label htmlFor="active-business" className="sr-only">
+                    Acting for business
+                  </label>
+                  <select
+                    id="active-business"
+                    name="memberId"
+                    defaultValue={activeMemberId}
+                    className="max-w-[12rem] truncate rounded-md border border-white/20 bg-[#031120] px-2 py-1 text-sm font-semibold text-white focus:border-[#22C8E5] focus:outline-none focus:ring-2 focus:ring-[#22C8E5]/50"
+                  >
+                    {linkedBusinesses.map((b) => (
+                      <option key={b.memberId} value={b.memberId}>
+                        {b.businessName}
+                      </option>
+                    ))}
+                  </select>
+                  <button
+                    type="submit"
+                    className="rounded-md border border-white/20 px-2 py-1 text-[11px] font-semibold text-white hover:border-[#22C8E5] focus:outline-none focus:ring-2 focus:ring-[#22C8E5]/50"
+                  >
+                    Switch
+                  </button>
+                </form>
+              ) : (
+                <div className="truncate text-sm font-semibold text-white">
+                  {businessName}
+                </div>
+              )}
             </div>
           </div>
 
           <div className="flex items-center gap-3">
+            {!isLocked && (
+              <Link
+                href="/portal/teams/new"
+                className="rounded-lg bg-[#22C8E5] px-3 py-1.5 text-xs font-bold text-[#031120] hover:bg-[#56DAF0] focus:outline-none focus:ring-2 focus:ring-white"
+              >
+                + Build a Team
+              </Link>
+            )}
             {isOrgAdmin && (
               <Link
                 href="/dashboard"

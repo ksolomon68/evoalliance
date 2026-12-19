@@ -525,6 +525,12 @@ export async function login(
     (user.role || "").toLowerCase()
   );
 
+  // Optional return path (e.g. a team invitation link). Only same-site
+  // portal paths are honoured, never absolute or protocol-relative URLs.
+  const rawNext = String(formData.get("next") || "");
+  const portalHome =
+    /^\/portal(\/[A-Za-z0-9/_\-]*)?$/.test(rawNext) && !rawNext.startsWith("//") ? rawNext : "/portal";
+
   if (memberRecord) {
     await logAuditEvent({
       orgId: memberRecord.org_id,
@@ -536,7 +542,7 @@ export async function login(
     });
     redirect(
       isGlobalAdmin || memberRecord.status === "active"
-        ? "/portal"
+        ? portalHome
         : "/portal/dues?required=1"
     );
   }
@@ -556,7 +562,7 @@ export async function login(
     if (repRecord) {
       redirect(
         isGlobalAdmin || repRecord.status === "active"
-          ? "/portal"
+          ? portalHome
           : "/portal/dues?required=1"
       );
     }

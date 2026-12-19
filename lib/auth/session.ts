@@ -13,9 +13,10 @@ import {
   CURRENT_ORG_COOKIE,
   AUTH_COOKIE_NAME,
   DEFAULT_ORG_SLUG,
+  ACTIVE_MEMBER_COOKIE,
 } from "@/lib/auth/constants";
 
-export { CURRENT_ORG_COOKIE, AUTH_COOKIE_NAME, DEFAULT_ORG_SLUG };
+export { CURRENT_ORG_COOKIE, AUTH_COOKIE_NAME, DEFAULT_ORG_SLUG, ACTIVE_MEMBER_COOKIE };
 
 export type AuthUser = {
   id: string;
@@ -160,11 +161,69 @@ export type CurrentMember = {
   primaryColor: string;
   repRole: "primary" | "representative" | "billing";
   isOrgAdmin: boolean;
+  userId: string;
+  userName: string;
+  /** Billing-only representatives cannot act for the business in teams. */
+  canActForBusiness: boolean;
+  linkedBusinesses: LinkedBusiness[];
 };
+
+export type LinkedBusiness = {
+  memberId: string;
+  businessName: string;
+  repRole: "primary" | "representative" | "billing";
+};
+
+/**
+ * Every business this person may act for: the business whose account they
+ * own (members.user_id) plus businesses where they are a linked
+ * representative (business_representatives.user_id).
+ */
+export async function listLinkedBusinesses(userId: string): Promise<LinkedBusiness[]> {
+  const out: LinkedBusiness[] = [];
+  try {
+    const owned = await query<{ id: string; business_name: string }>(
+      "SELECT id, business_name FROM members WHERE user_id = ? ORDER BY created_at ASC",
+      [userId]
+    );
+    for (const m of owned) out.push({ memberId: m.id, businessName: m.business_name, repRole: "primary" });
+  } catch {
+    // members table unavailable
+  }
+  try {
+    const reps = await query<{ member_id: string; rep_role: LinkedBusiness["repRole"]; business_name: string }>(
+      `SELECT br.member_id, br.rep_role, m.business_name
+       FROM business_representatives br
+       INNER JOIN members m ON m.id = br.member_id
+       WHERE br.user_id = ?
+       ORDER BY br.created_at ASC`,
+      [userId]
+    );
+    for (const r of reps) {
+      if (!out.some((o) => o.memberId === r.member_id)) {
+        out.push({ memberId: r.member_id, businessName: r.business_name, repRole: r.rep_role });
+      }
+    }
+  } catch {
+    // business_representatives optional
+  }
+  return out;
+}
 
 export async function getCurrentMember(): Promise<CurrentMember | null> {
   const user = await getCurrentUser();
   if (!user) return null;
+
+  const linked = await listLinkedBusinesses(user.id);
+  if (linked.length === 0) return null;
+
+  // The active-business cookie is only a preference: it is honoured solely
+  // when it names a business this user is linked to, so a forged value
+  // cannot grant access to another business.
+  const cookieStore = await cookies();
+  const preferred = cookieStore.get(ACTIVE_MEMBER_COOKIE)?.value;
+  const active = linked.find((b) => b.memberId === preferred) ?? linked[0];
+  const repRole = active.repRole;
 
   let member: {
     id: string;
@@ -182,44 +241,18 @@ export async function getCurrentMember(): Promise<CurrentMember | null> {
     member_since: string | Date;
   } | null = null;
 
-  let repRole: "primary" | "representative" | "billing" = "primary";
-
   try {
     member = await queryOne(
       `SELECT id, org_id, plan_id, business_name, contact_name, email, phone, category,
               market_region, is_founding, tier, status, member_since
-       FROM members WHERE user_id = ?`,
-      [user.id]
+       FROM members WHERE id = ?`,
+      [active.memberId]
     );
   } catch {
     member = await queryOne(
-      "SELECT id, org_id, business_name, contact_name, email, phone, category, tier, status, member_since FROM members WHERE user_id = ?",
-      [user.id]
+      "SELECT id, org_id, business_name, contact_name, email, phone, category, tier, status, member_since FROM members WHERE id = ?",
+      [active.memberId]
     );
-  }
-
-  // Multi-representative fallback: check authorized business_representatives linked to user
-  if (!member) {
-    try {
-      const rep = await queryOne<{
-        member_id: string;
-        rep_role: "primary" | "representative" | "billing";
-      }>(
-        "SELECT member_id, rep_role FROM business_representatives WHERE user_id = ? LIMIT 1",
-        [user.id]
-      );
-      if (rep) {
-        repRole = rep.rep_role;
-        member = await queryOne(
-          `SELECT id, org_id, plan_id, business_name, contact_name, email, phone, category,
-                  market_region, is_founding, tier, status, member_since
-           FROM members WHERE id = ?`,
-          [rep.member_id]
-        );
-      }
-    } catch {
-      // business_representatives optional fallback
-    }
   }
 
   if (!member) return null;
@@ -278,6 +311,10 @@ export async function getCurrentMember(): Promise<CurrentMember | null> {
     primaryColor: org.primary_color,
     repRole,
     isOrgAdmin,
+    userId: user.id,
+    userName: user.fullName ?? user.email,
+    canActForBusiness: repRole !== "billing",
+    linkedBusinesses: linked,
   };
 }
 

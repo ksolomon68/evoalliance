@@ -43,3 +43,9 @@ supabase/.temp/
 *.tsbuildinfo
 next-env.d.ts
 
+
+# local verification builds (NEXT_DIST_DIR)
+.next-local/
+
+# user uploads (never commit member files)
+uploads/

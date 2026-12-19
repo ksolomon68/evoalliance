@@ -4,7 +4,7 @@ import { LoginForm } from "@/components/auth/LoginForm";
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ reset?: string }>;
+  searchParams: Promise<{ reset?: string; next?: string }>;
 }) {
   const sp = await searchParams;
 
@@ -24,7 +24,7 @@ export default async function LoginPage({
       )}
 
       <div className="mt-6">
-        <LoginForm />
+        <LoginForm next={sp.next} />
       </div>
 
       <div className="mt-6 flex items-center justify-between text-xs text-slate-400">

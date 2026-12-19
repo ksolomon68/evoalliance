@@ -29,6 +29,11 @@ export default async function PortalLayout({
       businessName={member.businessName}
       memberStatus={member.isOrgAdmin ? "active" : member.status}
       isOrgAdmin={member.isOrgAdmin}
+      activeMemberId={member.id}
+      linkedBusinesses={member.linkedBusinesses.map((b) => ({
+        memberId: b.memberId,
+        businessName: b.businessName,
+      }))}
     >
       {children}
     </PortalShell>
