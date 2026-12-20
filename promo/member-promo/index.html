@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #06213b;
+        --deep: #031527;
+        --ink: #ffffff;
+        --muted: #aebdcc;
+        --cyan: #22c8e5;
+        --cyan-soft: #56daf0;
+        --font-display: "Helvetica Neue", Arial, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root {
+        position: relative; width: 100%; height: 100%; overflow: hidden;
+        font-family: var(--font-display); color: var(--ink);
+        background: radial-gradient(1200px 800px at 75% 20%, #0c4263 0%, var(--ground) 55%, var(--deep) 100%);
+      }
+      .scene { position: absolute; inset: 0; padding: 140px 160px; display: flex; flex-direction: column; justify-content: center; }
+      .eyebrow { font-size: 30px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cyan-soft); font-weight: 700; margin-bottom: 28px; }
+      h1, h2 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.04; }
+      h1 { font-size: 132px; }
+      h2 { font-size: 108px; }
+      .accent { color: var(--cyan); }
+      .sub { font-size: 40px; color: var(--muted); margin-top: 36px; max-width: 1100px; line-height: 1.35; }
+      .cards { display: flex; gap: 36px; margin-top: 70px; }
+      .card {
+        flex: 1; padding: 44px 40px; border-radius: 28px; font-size: 40px; font-weight: 600; line-height: 1.2;
+        background: rgba(255,255,255,0.06); border: 2px solid rgba(34,200,229,0.35);
+      }
+      .card small { display: block; font-size: 28px; font-weight: 400; color: var(--muted); margin-top: 14px; }
+      .card .ic { font-size: 56px; color: var(--cyan); margin-bottom: 18px; display: block; }
+      .logo { width: 620px; }
+      .bar { position: absolute; left: 0; bottom: 0; height: 10px; width: 1920px; background: var(--cyan); transform-origin: left; }
+      .price { font-size: 190px; font-weight: 700; color: var(--cyan); letter-spacing: -0.04em; }
+      .pill { display: inline-block; padding: 26px 56px; border-radius: 999px; background: var(--cyan); color: var(--deep); font-size: 44px; font-weight: 700; margin-top: 50px; }
+      .glow { position: absolute; width: 700px; height: 700px; border-radius: 50%; right: -150px; top: -150px; background: radial-gradient(circle, rgba(34,200,229,0.28), transparent 65%); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26" data-width="1920" data-height="1080">
+      <div class="glow"></div>
+
+      <!-- 1 Hook -->
+      <div id="s1" class="scene clip" data-start="0" data-duration="4" data-track-index="0">
+        <div class="eyebrow" id="s1e">Evo Alliance Membership</div>
+        <h1 id="s1h">The right connections.<br /><span class="accent">A membership that grows with you.</span></h1>
+      </div>
+
+      <!-- 2 Connect -->
+      <div id="s2" class="scene clip" data-start="4" data-duration="4.5" data-track-index="0">
+        <div class="eyebrow">Connect</div>
+        <h2>Find your people.<br /><span class="accent">Open new doors.</span></h2>
+        <div class="cards">
+          <div class="card s2c"><span class="ic">◎</span>Business profile<small>Be found in the member directory</small></div>
+          <div class="card s2c"><span class="ic">⇄</span>Community networking<small>Rooted in Dallas–Fort Worth</small></div>
+          <div class="card s2c"><span class="ic">✦</span>Curated introductions<small>Matched on mutual interest</small></div>
+        </div>
+      </div>
+
+      <!-- 3 Opportunities -->
+      <div id="s3" class="scene clip" data-start="8.5" data-duration="4.5" data-track-index="0">
+        <div class="eyebrow">Opportunities</div>
+        <h2>Publish. Discover.<br /><span class="accent">Team up.</span></h2>
+        <div class="cards">
+          <div class="card s3c"><span class="ic">▤</span>Opportunity publishing<small>Share what you need and what you offer</small></div>
+          <div class="card s3c"><span class="ic">⚑</span>Supplier &amp; teaming outreach<small>Get on the radar of larger partners</small></div>
+          <div class="card s3c"><span class="ic">★</span>Corporate recognition<small>Be seen as a partner of choice</small></div>
+        </div>
+      </div>
+
+      <!-- 4 Growth -->
+      <div id="s4" class="scene clip" data-start="13" data-duration="4.5" data-track-index="0">
+        <div class="eyebrow">Grow</div>
+        <h2>Turn connections into<br /><span class="accent">a growth strategy.</span></h2>
+        <div class="cards">
+          <div class="card s4c"><span class="ic">◷</span>Quarterly strategy sessions<small>Personal support, every quarter</small></div>
+          <div class="card s4c"><span class="ic">♛</span>Executive roundtables<small>Peer conversations that matter</small></div>
+          <div class="card s4c"><span class="ic">✓</span>Member pricing<small>On Alliance events and programs</small></div>
+        </div>
+      </div>
+
+      <!-- 5 Plans -->
+      <div id="s5" class="scene clip" data-start="17.5" data-duration="3.5" data-track-index="0">
+        <div class="eyebrow">Choose your level</div>
+        <h2>Business · Growth Alliance ·<br /><span class="accent">Corporate Partner</span></h2>
+        <div class="sub" id="s5s">From $49/month. Save two months with annual billing.</div>
+      </div>
+
+      <!-- 6 CTA -->
+      <div id="s6" class="scene clip" data-start="21" data-duration="5" data-track-index="0" style="align-items:center;text-align:center;">
+        <img class="logo" id="s6l" src="assets/logo.png" alt="Evo Alliance" />
+        <div class="eyebrow" style="margin-top:40px;margin-bottom:10px;">Founding cohort · first 25 businesses</div>
+        <div class="price" id="s6p">$790</div>
+        <div class="sub" style="margin-top:0;">first year, Growth Alliance membership + permanent founding recognition</div>
+        <div class="pill" id="s6b">Apply today at alliance.evobrand.net</div>
+      </div>
+
+      <div class="bar" id="bar"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const IN = { opacity: 0, y: 40 };
+
+      // helper: scene fade in/out
+      const scene = (id, s, d) => {
+        tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, s);
+        tl.to(id, { opacity: 0, duration: 0.4, ease: "power2.in" }, s + d - 0.4);
+      };
+
+      tl.to("#s1", { opacity: 0, duration: 0.4, ease: "power2.in" }, 3.6);
+      tl.from("#s1h", { y: 30, duration: 1.2, ease: "power4.out" }, 0);
+
+      [["#s2", 4, 4.5, ".s2c"], ["#s3", 8.5, 4.5, ".s3c"], ["#s4", 13, 4.5, ".s4c"]].forEach(([id, s, d, c]) => {
+        scene(id, s, d);
+        tl.from(`${id} .eyebrow`, { ...IN, duration: 0.5, ease: "power3.out" }, s + 0.2);
+        tl.from(`${id} h2`, { ...IN, duration: 0.8, ease: "power4.out" }, s + 0.4);
+        tl.from(c, { ...IN, y: 70, duration: 0.7, stagger: 0.25, ease: "power3.out" }, s + 1.1);
+      });
+
+      scene("#s5", 17.5, 3.5);
+      tl.from("#s5 .eyebrow", { ...IN, duration: 0.5 }, 17.7);
+      tl.from("#s5 h2", { ...IN, duration: 0.8, ease: "power4.out" }, 17.9);
+      tl.from("#s5s", { ...IN, duration: 0.6 }, 18.3);
+
+      scene("#s6", 21, 5);
+      tl.from("#s6l", { opacity: 0, scale: 0.9, duration: 0.8, ease: "power3.out" }, 21.2);
+      tl.from("#s6 .eyebrow", { ...IN, duration: 0.5 }, 22);
+      tl.from("#s6p", { opacity: 0, scale: 0.8, duration: 0.7, ease: "back.out(1.6)" }, 22.3);
+      tl.from("#s6 .sub", { ...IN, duration: 0.6 }, 22.9);
+      tl.from("#s6b", { opacity: 0, scale: 0.85, duration: 0.6, ease: "back.out(1.7)" }, 23.6);
+
+      tl.fromTo("#bar", { scaleX: 0 }, { scaleX: 1, duration: 26, ease: "none" }, 0);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
