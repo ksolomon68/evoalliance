@@ -22,7 +22,7 @@ const sizeClasses: Record<Size, string> = {
 };
 
 const base =
-  "inline-flex text-center items-center justify-center gap-2 font-semibold tracking-tight transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed";
+  "evo-control inline-flex text-center items-center justify-center gap-2 font-semibold tracking-tight transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed";
 
 type CommonProps = {
   variant?: Variant;

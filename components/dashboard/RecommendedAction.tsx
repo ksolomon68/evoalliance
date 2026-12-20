@@ -1,3 +1,4 @@
+import { ButtonLink } from "@/components/ui/Button";
 import Link from "next/link";
 import type { CurrentMember } from "@/lib/auth/session";
 import { query, safeQuery } from "@/lib/db/mysql";
@@ -111,15 +112,15 @@ export async function RecommendedAction({ member }: { member: CurrentMember }) {
   const top = ranked[0];
 
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
-      <Card className="border-[#22C8E5]/40 lg:col-span-2" aria-labelledby="next-action-heading">
-        <p id="next-action-heading" className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recommended next step</p>
+    <div className="grid gap-4 xl:grid-cols-3">
+      <Card className="min-w-0 border-cyan/40 bg-gradient-to-br from-brand-navy to-surface p-5 sm:p-7 xl:col-span-2" aria-labelledby="next-action-heading">
+        <p id="next-action-heading" className="evo-kicker">Recommended next step</p>
         {top ? (
           <>
-            <h2 className="mt-1 font-display text-xl font-bold text-white">{top.title}</h2>
+            <h2 className="mt-3 font-display text-2xl font-bold text-white">{top.title}</h2>
             <p className="mt-1 text-sm text-slate-300">{top.rationale}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <Link href={top.href} className="rounded-lg bg-[#22C8E5] px-4 py-2 text-sm font-bold text-[#031120] focus:outline-none focus:ring-2 focus:ring-white">Go</Link>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <ButtonLink href={top.href}>Open next step →</ButtonLink>
               <form action={setActionState} className="flex flex-wrap gap-2">
                 <input type="hidden" name="actionKey" value={top.key} />
                 <input type="hidden" name="days" value="3" />
@@ -128,24 +129,24 @@ export async function RecommendedAction({ member }: { member: CurrentMember }) {
                 {(top.kind === "growth_task" || top.kind === "setup") && <SubmitButton size="sm" variant="outline" name="op" value="done">Done</SubmitButton>}
               </form>
             </div>
-            {ranked.length > 1 && <p className="mt-3 text-[11px] text-slate-400">{ranked.length - 1} more recommendation(s) after this one.</p>}
+            {ranked.length > 1 && <p className="mt-3 text-label text-slate-400">{ranked.length - 1} {ranked.length === 2 ? "more recommendation" : "more recommendations"} remaining.</p>}
           </>
         ) : (
           <p className="mt-2 text-sm text-slate-300">You are up to date. Browse <Link className="text-[#22C8E5] underline" href="/portal/opportunities">opportunities</Link> or <Link className="text-[#22C8E5] underline" href="/portal/teams?view=join">teams looking for partners</Link>.</p>
         )}
       </Card>
       <Card>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-display text-base font-bold text-white">Your teams</h2>
-          <Link href="/portal/teams/new" className="whitespace-nowrap rounded-lg bg-[#22C8E5] px-3 py-1.5 text-xs font-bold text-[#031120]">+ Build a Team</Link>
+          <ButtonLink href="/portal/teams/new" size="sm" variant="outline">+ Build a Team</ButtonLink>
         </div>
         {myTeams.length === 0 && invites.length === 0 ? (
-          <p className="mt-2 text-xs text-slate-400">No active teams. <Link className="text-[#22C8E5] underline" href="/portal/teams?view=join">Find a team to join</Link>.</p>
+          <p className="mt-2 text-sm text-slate-400">No active teams. <Link className="text-[#22C8E5] underline" href="/portal/teams?view=join">Find a team to join</Link>.</p>
         ) : (
-          <ul className="mt-2 flex flex-col gap-1 text-xs">
+          <ul className="mt-2 flex flex-col gap-1 text-sm">
             {invites.length > 0 && <li><Link className="text-amber-300 underline" href="/portal/teams">{invites.length} invitation(s) waiting</Link></li>}
             {myTeams.slice(0, 5).map((t) => (
-              <li key={t.id}><Link className="text-slate-200 hover:text-white" href={`/portal/teams/${t.id}`}>{t.title}</Link> <span className="text-slate-500">· {PURSUIT_STATUS_LABELS[t.status]}</span></li>
+              <li key={t.id}><Link className="text-slate-200 hover:text-white" href={`/portal/teams/${t.id}`}>{t.title}</Link> <span className="text-slate-400">· {PURSUIT_STATUS_LABELS[t.status]}</span></li>
             ))}
           </ul>
         )}

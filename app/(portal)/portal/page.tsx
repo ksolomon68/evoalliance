@@ -153,29 +153,29 @@ export default async function BusinessIntelligenceHubPage() {
   const topMatches = computeStrategicMatches(sourceCandidate, candidatePool).slice(0, 3);
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-6 [overflow-wrap:anywhere]">
       {/* Executive Welcome & Command Bar */}
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#22C8E5]/25 bg-gradient-to-r from-[#003258] to-[#06213B] p-6 lg:flex-row lg:items-center">
+      <div className="flex flex-col justify-between gap-4 pb-2 lg:flex-row lg:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             {member.isFounding && <Badge tone="cyan">Founding Cohort</Badge>}
             <StatusBadge status={member.status} />
-            <span className="text-xs text-slate-300">{member.marketRegion}</span>
+            <span className="text-sm text-slate-300">{member.marketRegion}</span>
           </div>
           <h1 className="mt-2 font-display text-2xl font-extrabold text-white sm:text-3xl">
             {member.businessName}
           </h1>
-          <p className="mt-1 text-xs text-slate-300">
-            Business Intelligence Hub · Strategic Relationships, Opportunities &amp; Ecosystem Readiness
+          <p className="mt-1 text-sm text-slate-300">
+            Your business network, opportunities and profile
           </p>
         </div>
 
         <div className="flex flex-wrap gap-3">
           <ButtonLink href="/portal/profile" variant="outline" size="sm">
-            Edit Intelligence Profile
+            Edit profile
           </ButtonLink>
           <ButtonLink href="/portal/bolt" size="sm">
-            ⚡ Launch Bolt Concierge
+            Ask Bolt
           </ButtonLink>
         </div>
       </div>
@@ -183,99 +183,99 @@ export default async function BusinessIntelligenceHubPage() {
       <RecommendedAction member={member} />
 
       {/* Actionable Profile Completeness & Next Actions */}
-      <div className="grid gap-6 lg:grid-cols-12">
-        <Card className="lg:col-span-5">
+      <div className="grid gap-6 xl:grid-cols-12">
+        <Card className="xl:col-span-5">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-base font-bold text-white">
-              Intelligence Profile Readiness
+              Profile readiness
             </h2>
-            <span className="font-mono text-sm font-bold text-[#22C8E5]">
+            <span className="font-mono text-sm font-bold text-cyan-bright">
               {completeness.score}%
             </span>
           </div>
           <div className="mt-3">
-            <ProgressBar value={completeness.score} max={100} />
+            <ProgressBar label="Business profile completeness" value={completeness.score} max={100} />
           </div>
           {completeness.missingActions.length > 0 ? (
             <div className="mt-4">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                Recommended Next Actions
+              <div className="text-label font-bold uppercase tracking-wider text-slate-400">
+                Improve your matches
               </div>
-              <ul className="mt-2 flex flex-col gap-1.5 text-xs text-slate-200">
+              <ul className="mt-2 flex flex-col gap-1.5 text-sm text-slate-200">
                 {completeness.missingActions.slice(0, 3).map((act) => (
                   <li key={act} className="flex items-start gap-2">
-                    <span className="text-[#22C8E5]">→</span>
+                    <span className="text-cyan-bright">→</span>
                     <span>{act}</span>
                   </li>
                 ))}
               </ul>
               <Link
                 href="/portal/profile"
-                className="mt-3 inline-block text-xs font-semibold text-[#22C8E5] hover:underline"
+                className="mt-3 inline-block text-sm font-semibold text-cyan-bright hover:underline"
               >
-                Complete Profile Attributes →
+                Update profile →
               </Link>
             </div>
           ) : (
-            <p className="mt-3 text-xs text-emerald-300">
+            <p className="mt-3 text-sm text-emerald-300">
               Your Business Intelligence Profile is fully populated for matchmaking and opportunity routing.
             </p>
           )}
         </Card>
 
         {/* Live Telemetry Summary */}
-        <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+        <div className="grid gap-4 sm:grid-cols-3 xl:col-span-7">
           <Card className="flex flex-col justify-between !p-5">
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <div className="text-label font-bold uppercase tracking-wider text-slate-400">
                 Connection Requests
               </div>
               <div className="mt-2 font-display text-3xl font-bold text-white">
                 {pendingRequests.length}
               </div>
-              <div className="mt-1 text-xs text-slate-400">Awaiting your response</div>
+              <div className="mt-1 text-sm text-slate-400">{pendingRequests.length ? "Awaiting your response" : "All caught up"}</div>
             </div>
             <Link
               href="/portal/connections"
-              className="mt-4 text-xs font-semibold text-[#22C8E5] hover:underline"
+              className="mt-4 text-sm font-semibold text-cyan-bright hover:underline"
             >
-              Manage Connections →
+              View connections →
             </Link>
           </Card>
 
           <Card className="flex flex-col justify-between !p-5">
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <div className="text-label font-bold uppercase tracking-wider text-slate-400">
                 Strategic Referrals
               </div>
               <div className="mt-2 font-display text-3xl font-bold text-white">
                 {referralsIn.length}
               </div>
-              <div className="mt-1 text-xs text-slate-400">Inbound referrals received</div>
+              <div className="mt-1 text-sm text-slate-400">{referralsIn.length ? "Referrals received" : "No referrals received yet"}</div>
             </div>
             <Link
               href="/portal/referrals"
-              className="mt-4 text-xs font-semibold text-[#22C8E5] hover:underline"
+              className="mt-4 text-sm font-semibold text-cyan-bright hover:underline"
             >
-              Open Referral Pipeline →
+              View referrals →
             </Link>
           </Card>
 
           <Card className="flex flex-col justify-between !p-5">
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <div className="text-label font-bold uppercase tracking-wider text-slate-400">
                 Saved Opportunities
               </div>
               <div className="mt-2 font-display text-3xl font-bold text-white">
                 {savedOpps.length}
               </div>
-              <div className="mt-1 text-xs text-slate-400">Bookmarked for action</div>
+              <div className="mt-1 text-sm text-slate-400">{savedOpps.length ? "Bookmarked for action" : "Save listings to revisit them here"}</div>
             </div>
             <Link
               href="/portal/opportunities"
-              className="mt-4 text-xs font-semibold text-[#22C8E5] hover:underline"
+              className="mt-4 text-sm font-semibold text-cyan-bright hover:underline"
             >
-              Explore Center →
+              Find opportunities →
             </Link>
           </Card>
         </div>
@@ -290,13 +290,13 @@ export default async function BusinessIntelligenceHubPage() {
               <h2 className="font-display text-lg font-bold text-white">
                 Recommended Business Connections
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-400">
                 Explainable compatibility based on capabilities, NAICS, and partnership goals.
               </p>
             </div>
             <Link
               href="/portal/connections"
-              className="text-xs font-semibold text-[#22C8E5] hover:underline"
+              className="text-sm font-semibold text-cyan-bright hover:underline"
             >
               View All →
             </Link>
@@ -315,9 +315,9 @@ export default async function BusinessIntelligenceHubPage() {
                   <Badge tone="cyan">{m.priorityTier}</Badge>
                 </div>
                 {m.candidate.headline && (
-                  <p className="mt-1 text-xs text-slate-300">{m.candidate.headline}</p>
+                  <p className="mt-1 text-sm text-slate-300">{m.candidate.headline}</p>
                 )}
-                <ul className="mt-2.5 flex flex-col gap-1 text-[11px] text-[#56DAF0]">
+                <ul className="mt-2.5 flex flex-col gap-1 text-label text-[#56DAF0]">
                   {m.explanations.map((ex, idx) => (
                     <li key={idx}>✓ {ex.reason}</li>
                   ))}
@@ -325,9 +325,9 @@ export default async function BusinessIntelligenceHubPage() {
               </div>
             ))}
             {topMatches.length === 0 && (
-              <div className="rounded-xl border border-dashed border-white/15 p-5 text-xs text-slate-300">
+              <div className="rounded-xl border border-dashed border-white/15 p-5 text-sm text-slate-300">
                 Add Core Capabilities, NAICS codes, and Partnership Interests in your{" "}
-                <Link href="/portal/profile" className="font-semibold text-[#22C8E5] underline">
+                <Link href="/portal/profile" className="font-semibold text-cyan-bright underline">
                   Intelligent Business Profile
                 </Link>{" "}
                 to surface explainable peer matches as Alliance members onboard.
@@ -343,13 +343,13 @@ export default async function BusinessIntelligenceHubPage() {
               <h2 className="font-display text-lg font-bold text-white">
                 Relevant Business &amp; GovCon Opportunities
               </h2>
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-400">
                 Active RFPs, subcontracting, partnerships, and curated EVOGOVCON alerts.
               </p>
             </div>
             <Link
               href="/portal/opportunities"
-              className="text-xs font-semibold text-[#22C8E5] hover:underline"
+              className="text-sm font-semibold text-cyan-bright hover:underline"
             >
               Opportunity Center →
             </Link>
@@ -365,22 +365,22 @@ export default async function BusinessIntelligenceHubPage() {
                   <Badge tone="cyan">
                     {opp.category.replace(/_/g, " ").toUpperCase()}
                   </Badge>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-label text-slate-400">
                     Source: {opp.source_type.toUpperCase()}
                   </span>
                 </div>
                 <div className="mt-2 text-sm font-semibold text-white">{opp.title}</div>
                 {opp.location && (
-                  <div className="mt-1 text-xs text-slate-400">{opp.location}</div>
+                  <div className="mt-1 text-sm text-slate-400">{opp.location}</div>
                 )}
               </div>
             ))}
             {activeOpps.length === 0 && (
-              <div className="rounded-xl border border-dashed border-white/15 p-5 text-xs text-slate-300">
+              <div className="rounded-xl border border-dashed border-white/15 p-5 text-sm text-slate-300">
                 No active opportunities published yet. Post a partnership, RFP, or subcontracting opportunity in the{" "}
                 <Link
                   href="/portal/opportunities"
-                  className="font-semibold text-[#22C8E5] underline"
+                  className="font-semibold text-cyan-bright underline"
                 >
                   Opportunity Center
                 </Link>{" "}
@@ -389,7 +389,7 @@ export default async function BusinessIntelligenceHubPage() {
                   href={evogovconUrl("portal_home")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#22C8E5] underline"
+                  className="font-semibold text-cyan-bright underline"
                 >
                   EVOGOVCON
                 </a>
@@ -408,7 +408,7 @@ export default async function BusinessIntelligenceHubPage() {
           </h3>
           <div className="mt-3 flex flex-col gap-2.5">
             {upcomingEvents.map((ev) => (
-              <div key={ev.id} className="text-xs">
+              <div key={ev.id} className="text-sm">
                 <div className="font-semibold text-white">{ev.title}</div>
                 <div className="text-slate-400">
                   {new Date(ev.starts_at).toLocaleDateString()}
@@ -417,14 +417,14 @@ export default async function BusinessIntelligenceHubPage() {
               </div>
             ))}
             {upcomingEvents.length === 0 && (
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-400">
                 No upcoming events scheduled yet.
               </p>
             )}
           </div>
           <Link
             href="/portal/events"
-            className="mt-4 inline-block text-xs font-semibold text-[#22C8E5] hover:underline"
+            className="mt-4 inline-block text-sm font-semibold text-cyan-bright hover:underline"
           >
             Browse Events &amp; RSVPs →
           </Link>
@@ -434,12 +434,12 @@ export default async function BusinessIntelligenceHubPage() {
           <h3 className="font-display text-base font-bold text-white">
             Business &amp; AI Readiness
           </h3>
-          <p className="mt-2 text-xs leading-relaxed text-slate-300">
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">
             Benchmark your GovCon readiness, AI governance maturity, and operational bottlenecks — with connected pathways to EVOBRAND AI and EVOCORE.
           </p>
           <Link
             href="/portal/readiness"
-            className="mt-4 inline-block text-xs font-semibold text-[#22C8E5] hover:underline"
+            className="mt-4 inline-block text-sm font-semibold text-cyan-bright hover:underline"
           >
             Take Readiness Diagnostics →
           </Link>
@@ -449,7 +449,7 @@ export default async function BusinessIntelligenceHubPage() {
           <h3 className="font-display text-base font-bold text-white">
             Alliance Vault &amp; Councils
           </h3>
-          <div className="mt-3 flex flex-wrap gap-2 text-xs">
+          <div className="mt-3 flex flex-wrap gap-2 text-sm">
             <Link
               href="/portal/documents"
               className="rounded-lg border border-white/12 px-3 py-1.5 text-slate-200 hover:border-[#22C8E5]"

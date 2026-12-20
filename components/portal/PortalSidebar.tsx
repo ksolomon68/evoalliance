@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { logout } from "@/app/actions/auth";
 import { switchActiveBusiness } from "@/app/actions/active-business";
 import { Button } from "@/components/ui/Button";
@@ -10,69 +10,69 @@ import { EvoBrandLogo } from "@/components/ui/EvoBrandLogo";
 
 type HubNavSection = {
   label: string;
-  items: { href: string; label: string; icon: string }[];
+  items: { href: string; label: string }[];
 };
 
 const HUB_SECTIONS: HubNavSection[] = [
   {
     label: "Command Center",
     items: [
-      { href: "/portal", label: "Intelligence Hub", icon: "◈" },
-      { href: "/portal/features", label: "All Features", icon: "⊞" },
+      { href: "/portal", label: "Intelligence Hub" },
+      { href: "/portal/features", label: "All Features" },
     ],
   },
   {
     label: "Business Network",
     items: [
-      { href: "/portal/profile", label: "Business Profile", icon: "🏢" },
-      { href: "/portal/profile/capabilities", label: "Capabilities & Evidence", icon: "✓" },
-      { href: "/portal/connections", label: "Matchmaking", icon: "🤝" },
-      { href: "/portal/referrals", label: "Strategic Referrals", icon: "↗" },
-      { href: "/portal/messages", label: "Messages", icon: "✉️" },
+      { href: "/portal/profile", label: "Business Profile" },
+      { href: "/portal/profile/capabilities", label: "Capabilities & Evidence" },
+      { href: "/portal/connections", label: "Matchmaking" },
+      { href: "/portal/referrals", label: "Strategic Referrals" },
+      { href: "/portal/messages", label: "Messages" },
     ],
   },
   {
     label: "Build & Grow",
     items: [
-      { href: "/portal/teams", label: "Build a Team", icon: "⬡" },
-      { href: "/portal/growth", label: "Growth Plan", icon: "↗" },
+      { href: "/portal/teams", label: "Build a Team" },
+      { href: "/portal/growth", label: "Growth Plan" },
     ],
   },
   {
     label: "Opportunities & Impact",
     items: [
-      { href: "/portal/opportunities", label: "Opportunity Center", icon: "🎯" },
-      { href: "/portal/marketplace", label: "Deals & Jobs", icon: "💼" },
-      { href: "/portal/impact", label: "Impact Report", icon: "📊" },
-      { href: "/portal/analytics", label: "Profile Analytics", icon: "📈" },
+      { href: "/portal/opportunities", label: "Opportunity Center" },
+      { href: "/portal/marketplace", label: "Deals & Jobs" },
+      { href: "/portal/impact", label: "Impact Report" },
+      { href: "/portal/analytics", label: "Profile Analytics" },
     ],
   },
   {
     label: "AI & EVOBRAND ONE",
     items: [
-      { href: "/portal/ai-sandbox", label: "AI Executive Sandbox", icon: "🧪" },
-      { href: "/portal/bolt", label: "Bolt Concierge", icon: "⚡" },
-      { href: "/portal/readiness", label: "Readiness & Privacy", icon: "🧭" },
+      { href: "/portal/ai-sandbox", label: "AI Executive Sandbox" },
+      { href: "/portal/bolt", label: "Bolt Concierge" },
+      { href: "/portal/readiness", label: "Readiness & Privacy" },
     ],
   },
   {
     label: "Events & Community",
     items: [
-      { href: "/portal/events", label: "Alliance Events", icon: "🗓️" },
-      { href: "/portal/milestones", label: "Ribbon Cuttings", icon: "🎀" },
-      { href: "/portal/stories", label: "Community Stories", icon: "📰" },
+      { href: "/portal/events", label: "Alliance Events" },
+      { href: "/portal/milestones", label: "Ribbon Cuttings" },
+      { href: "/portal/stories", label: "Community Stories" },
     ],
   },
   {
     label: "Membership & Councils",
     items: [
-      { href: "/portal/dues", label: "Membership & Billing", icon: "💳" },
-      { href: "/portal/documents", label: "Document Vault", icon: "📁" },
-      { href: "/portal/board", label: "Leadership Council", icon: "🏛️" },
-      { href: "/portal/committees", label: "Committees", icon: "👥" },
-      { href: "/portal/meetings", label: "Meetings & Agendas", icon: "📋" },
-      { href: "/portal/voting", label: "Council Voting", icon: "🗳️" },
-      { href: "/portal/advocacy", label: "Policy Watch", icon: "⚖️" },
+      { href: "/portal/dues", label: "Membership & Billing" },
+      { href: "/portal/documents", label: "Document Vault" },
+      { href: "/portal/board", label: "Leadership Council" },
+      { href: "/portal/committees", label: "Committees" },
+      { href: "/portal/meetings", label: "Meetings & Agendas" },
+      { href: "/portal/voting", label: "Council Voting" },
+      { href: "/portal/advocacy", label: "Policy Watch" },
     ],
   },
 ];
@@ -86,80 +86,75 @@ function SidebarContent({
   isLocked: boolean;
   onNavigate?: () => void;
 }) {
+  const [query, setQuery] = useState("");
+  const term = query.trim().toLowerCase();
+  const results = HUB_SECTIONS.map(section => ({
+    ...section,
+    items: section.items.filter(item =>
+      (section.label + " " + item.label).toLowerCase().includes(term)
+    ),
+  })).filter(section => section.items.length);
+  const current = HUB_SECTIONS.flatMap(section => section.items)
+    .filter(item => pathname === item.href || pathname.startsWith(item.href + "/"))
+    .sort((a, b) => b.href.length - a.href.length)[0];
+
   return (
-    <div className="flex h-full flex-col">
-      <div className="flex flex-col gap-2 border-b border-card-border px-4 py-4">
+    <div className="flex h-full min-h-0 w-full flex-col" onClick={event => {
+      if ((event.target as Element).closest("a")) onNavigate?.();
+    }}>
+      <div className="flex flex-col gap-2 border-b border-card-border pl-4 pr-12 py-4">
         <EvoBrandLogo size="sm" href={isLocked ? "/portal/dues" : "/portal"} />
         {isLocked && (
           <div className="px-1">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 text-label font-semibold uppercase tracking-wider text-amber-300">
               <span aria-hidden="true">🔒</span> Payment Required
             </div>
           </div>
         )}
       </div>
 
+      {isLocked ? (
+        <Link href="/portal/dues" className="mx-4 mt-4 rounded-control bg-cyan p-3 text-center text-sm font-semibold text-obsidian">Review membership payment</Link>
+      ) : (
+        <div className="px-4 pt-4">
+          <input type="search" aria-label="Find a member tool" placeholder="Find a tool…"
+            className="evo-field" value={query} onChange={event => setQuery(event.target.value)} />
+          <p role="status" className={results.length ? "sr-only" : "mt-3 text-sm text-slate-300"}>
+            {term && (results.length ? results.reduce((n, section) => n + section.items.length, 0) + " tools found" : "No tools found. Try another name.")}
+          </p>
+        </div>
+      )}
       <nav
         aria-label="Business Intelligence Hub Navigation"
-        className="flex-1 overflow-y-auto py-4"
+        className="min-h-0 flex-1 overflow-y-auto py-4"
       >
-        {HUB_SECTIONS.map((section) => (
-          <div key={section.label} className="mb-5 px-3">
-            <div className="mb-1.5 px-2.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-              {section.label}
-            </div>
-            <div className="flex flex-col gap-0.5">
-              {section.items.map((item) => {
-                const isBillingLink = item.href === "/portal/dues";
-                const locked = isLocked && !isBillingLink;
-                const active =
-                  pathname === item.href ||
-                  (item.href !== "/portal" &&
-                    pathname.startsWith(`${item.href}/`));
-                if (locked) {
-                  return (
-                    <span
-                      key={item.href}
-                      aria-disabled="true"
-                      title="Complete membership payment to unlock"
-                      className="flex cursor-not-allowed items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm font-medium text-slate-500/80 select-none"
-                    >
-                      <span className="flex min-w-0 items-center gap-2.5">
-                        <span className="text-xs opacity-50" aria-hidden="true">
-                          {item.icon}
-                        </span>
-                        <span className="truncate">{item.label}</span>
-                      </span>
-                      <span className="text-[10px] opacity-60" aria-hidden="true">
-                        🔒
-                      </span>
-                    </span>
-                  );
+        {results.map(section => {
+          const selected = section.items.some(item => item.href === current?.href);
+          return (
+            <details key={section.label + (term ? "-search" : "")} className="group mx-3 border-b border-card-border py-1"
+              open={Boolean(term) || selected || (!isLocked && ["Command Center", "Business Network"].includes(section.label))}>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-1 px-2 text-label font-semibold text-slate-300 hover:text-white">
+                {section.label}
+                <span aria-hidden="true" className="group-open:rotate-180">⌄</span>
+              </summary>
+              {section.items.map(item => {
+                if (isLocked && item.href !== "/portal/dues") {
+                  return <span key={item.href} aria-disabled="true" className="block px-3 py-2 text-sm text-slate-400">{item.label} · Locked</span>;
                 }
                 return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={onNavigate}
-                    className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
-                      active
-                        ? "border border-[#22C8E5]/30 bg-[#22C8E5]/15 text-white"
-                        : "text-slate-300 hover:bg-white/5 hover:text-white"
-                    }`}
-                  >
-                    <span className="text-xs text-[#22C8E5]" aria-hidden="true">
-                      {item.icon}
-                    </span>
-                    <span className="truncate">{item.label}</span>
+                  <Link key={item.href} href={item.href}
+                    aria-current={item.href === current?.href ? "page" : undefined}
+                    className="flex min-h-11 items-center rounded-control border-l-2 border-transparent px-3 text-sm text-slate-200 hover:bg-white/10 aria-[current=page]:border-cyan aria-[current=page]:bg-cyan/15 aria-[current=page]:font-semibold aria-[current=page]:text-white">
+                    {item.label}
                   </Link>
                 );
               })}
-            </div>
-          </div>
-        ))}
+            </details>
+          );
+        })}
       </nav>
 
-      <div className="border-t border-card-border px-4 py-3 text-[11px] text-slate-400">
+      <div className="border-t border-card-border px-4 py-3 text-label text-slate-400">
         <div className="font-semibold text-white">EVOBRAND ONE | CONNECT</div>
         <div>Where Connections Become Opportunities.</div>
       </div>
@@ -186,53 +181,48 @@ export function PortalShell({
 }) {
   void orgName;
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const drawer = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 48rem)");
+    const closeDrawer = () => { if (desktop.matches) drawer.current?.close(); };
+    desktop.addEventListener("change", closeDrawer);
+    return () => desktop.removeEventListener("change", closeDrawer);
+  }, []);
   const isLocked = memberStatus !== "active";
 
   return (
     <div className="flex min-h-screen bg-obsidian text-white">
+      <a href="#portal-content" className="fixed left-3 top-3 z-50 -translate-y-[160%] rounded-control bg-cyan p-3 font-semibold text-obsidian focus:translate-y-0">Skip to content</a>
       {/* Desktop Left Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-card-border bg-[#003258]/45 md:flex md:flex-col">
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r border-card-border bg-[#003258]/45 md:flex md:flex-col">
         <SidebarContent
+          key={pathname}
           pathname={pathname}
           isLocked={isLocked}
         />
       </aside>
 
       {/* Mobile Drawer Sidebar */}
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden">
-          <div
-            className="fixed inset-0 bg-black/70 backdrop-blur-xs"
-            onClick={() => setMobileOpen(false)}
-          />
-          <aside className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r border-card-border bg-[#031120]">
-            <button
-              type="button"
-              onClick={() => setMobileOpen(false)}
-              aria-label="Close navigation menu"
-              className="absolute right-3 top-3 rounded-lg p-1.5 text-slate-300 hover:bg-white/10 hover:text-white"
-            >
-              ✕
-            </button>
-            <SidebarContent
-              pathname={pathname}
-              isLocked={isLocked}
-              onNavigate={() => setMobileOpen(false)}
-            />
-          </aside>
-        </div>
-      )}
+      <dialog ref={drawer} id="portal-menu" aria-label="Member navigation"
+        className="portal-drawer fixed inset-y-0 left-0 m-0 h-dvh max-h-dvh w-72 max-w-[90vw] bg-obsidian text-white backdrop:bg-black/70"
+        onClick={event => {
+          if (event.target === event.currentTarget) drawer.current?.close();
+        }}>
+        <button type="button" aria-label="Close navigation menu" onClick={() => drawer.current?.close()}
+          className="absolute right-1 top-2 grid size-11 place-items-center rounded-control hover:bg-white/10">✕</button>
+        <SidebarContent key={pathname} pathname={pathname} isLocked={isLocked} onNavigate={() => drawer.current?.close()} />
+      </dialog>
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-16 items-center justify-between gap-2 border-b border-card-border bg-[#003258]/60 px-3 backdrop-blur-md sm:px-5">
-          <div className="flex min-w-0 items-center gap-3">
+        <header className="flex min-h-16 flex-wrap py-2 items-center justify-between gap-2 border-b border-card-border bg-[#003258]/60 px-3 backdrop-blur-md sm:px-5">
+          <div className="flex min-w-0 max-w-full items-center gap-3">
             <button
               type="button"
-              onClick={() => setMobileOpen(true)}
+              aria-haspopup="dialog" aria-controls="portal-menu"
+              onClick={() => drawer.current?.showModal()}
               aria-label="Open menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-white md:hidden"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-white/15 text-white md:hidden"
             >
               ☰
             </button>
@@ -259,7 +249,7 @@ export function PortalShell({
                   </select>
                   <button
                     type="submit"
-                    className="shrink-0 rounded-md border border-white/20 px-2 py-1 text-[11px] font-semibold text-white hover:border-[#22C8E5] focus:outline-none focus:ring-2 focus:ring-[#22C8E5]/50"
+                    className="shrink-0 rounded-md border border-white/20 px-2 py-1 text-label font-semibold text-white hover:border-[#22C8E5] focus:outline-none focus:ring-2 focus:ring-[#22C8E5]/50"
                   >
                     Switch
                   </button>
@@ -272,7 +262,7 @@ export function PortalShell({
             </div>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             {!isLocked && (
               <Link
                 href="/portal/teams/new"
@@ -304,7 +294,7 @@ export function PortalShell({
           </div>
         </header>
 
-        <main className="flex-1 p-6 md:p-8">
+        <main id="portal-content" tabIndex={-1} className="flex-1 p-4 pb-24 sm:p-6 sm:pb-24 lg:p-8 lg:pb-24">
           <div className="mx-auto max-w-6xl">{children}</div>
         </main>
       </div>

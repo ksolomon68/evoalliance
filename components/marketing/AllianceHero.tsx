@@ -213,7 +213,7 @@ export function AllianceHero() {
         return;
       }
       const match = DIVISIONS.find((d) => d.keyHint === e.key);
-      if (match) {
+      if (match && !e.altKey && !e.ctrlKey && !e.metaKey && heroRef.current?.contains(target)) {
         setAutoCycle(false);
         setMode("topology");
         setActiveId(match.id);
@@ -292,6 +292,7 @@ export function AllianceHero() {
           className="intelligence-stage"
           onPointerMove={handleStagePointerMove}
           onPointerLeave={handleStagePointerLeave}
+          onFocusCapture={event => { if (!event.target.closest(".stage-cycle-btn")) setAutoCycle(false); }}
           onMouseEnter={() => setAutoCycle(false)}
         >
           <div className="stage-glare" aria-hidden="true" />
@@ -304,11 +305,10 @@ export function AllianceHero() {
             </div>
 
             <div className="stage-controls">
-              <div className="stage-mode-switch" role="tablist" aria-label="Stage view">
+              <div className="stage-mode-switch" role="group" aria-label="Stage view">
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={mode === "topology"}
+                  aria-pressed={mode === "topology"}
                   className={mode === "topology" ? "is-active" : ""}
                   onClick={() => setMode("topology")}
                 >
@@ -316,8 +316,7 @@ export function AllianceHero() {
                 </button>
                 <button
                   type="button"
-                  role="tab"
-                  aria-selected={mode === "trace"}
+                  aria-pressed={mode === "trace"}
                   className={mode === "trace" ? "is-active" : ""}
                   onClick={() => {
                     setAutoCycle(false);
@@ -334,6 +333,7 @@ export function AllianceHero() {
                   type="button"
                   className="stage-cycle-btn"
                   onClick={() => setAutoCycle((prev) => !prev)}
+                  aria-label="Automatically cycle through divisions"
                   aria-pressed={autoCycle}
                   title={autoCycle ? "Pause auto-cycle" : "Resume auto-cycle"}
                 >
@@ -505,13 +505,12 @@ export function AllianceHero() {
             </div>
           ) : (
             <div className="stage-trace">
-              <div className="trace-scenarios" role="tablist" aria-label="Matchmaking scenarios">
+              <div className="trace-scenarios" role="group" aria-label="Matchmaking scenarios">
                 {TRACE_SCENARIOS.map((sc, i) => (
                   <button
                     key={sc.id}
                     type="button"
-                    role="tab"
-                    aria-selected={scenarioIdx === i}
+                    aria-pressed={scenarioIdx === i}
                     className={`trace-pill ${scenarioIdx === i ? "is-active" : ""}`}
                     onClick={() => {
                       setScenarioIdx(i);

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import { evogovconUrl } from "@/lib/ecosystem/evogovcon";
 
@@ -128,18 +128,30 @@ const GUIDED_SCENARIOS: GuidedScenario[] = [
 ];
 
 export function BoltConciergeWidget() {
+  const trigger = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  function closePanel() {
+    setIsOpen(false);
+    trigger.current?.focus();
+  }
   const [isOpen, setIsOpen] = useState(false);
   const [activeScenario, setActiveScenario] = useState<GuidedScenario | null>(null);
 
+  useEffect(() => {
+    if (isOpen) closeButton.current?.focus();
+  }, [isOpen, activeScenario]);
+
   return (
-    <aside aria-label="Bolt AI Business Concierge" className="font-sans">
+    <aside onKeyDown={event => {
+      if (isOpen && event.key === "Escape") closePanel();
+    }} aria-label="Bolt AI Business Concierge" className="font-sans">
       <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
         {isOpen && (
           <div
             id="bolt-concierge-panel"
             role="dialog"
             aria-labelledby="bolt-concierge-title"
-            className="flex h-[540px] max-h-[80vh] w-[400px] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-2xl border border-[#22C8E5]/35 bg-[#031120] shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
+            className="flex h-[540px] max-h-[calc(100dvh-110px)] w-[400px] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-2xl border border-[#22C8E5]/35 bg-[#031120] shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 bg-[#003258] px-4 py-3.5">
@@ -157,16 +169,17 @@ export function BoltConciergeWidget() {
                   >
                     Bolt — Business Concierge
                   </div>
-                  <div className="text-[11px] text-slate-300">
+                  <div className="text-label text-slate-300">
                     EVOBRAND ONE · Guided Intelligence Mode
                   </div>
                 </div>
               </div>
               <button
                 type="button"
-                onClick={() => setIsOpen(false)}
+                ref={closeButton}
+                onClick={closePanel}
                 aria-label="Close Bolt Concierge"
-                className="rounded-lg p-1.5 text-slate-300 hover:bg-white/10 hover:text-white"
+                className="size-11 shrink-0 rounded-control p-1.5 text-slate-300 hover:bg-white/10 hover:text-white"
               >
                 ✕
               </button>
@@ -174,7 +187,7 @@ export function BoltConciergeWidget() {
 
             {/* Body */}
             <div className="flex flex-1 flex-col gap-3.5 overflow-y-auto p-4 text-sm">
-              <div className="rounded-xl border border-white/10 bg-[#06213B] p-3.5 text-xs leading-relaxed text-slate-200">
+              <div className="rounded-xl border border-white/10 bg-[#06213B] p-3.5 text-sm leading-relaxed text-slate-200">
                 <div className="mb-1 flex items-center gap-2">
                   <Badge tone="cyan">Transparent Rules Mode</Badge>
                 </div>
@@ -182,7 +195,7 @@ export function BoltConciergeWidget() {
                 <strong>COMPETE (EVOGOVCON)</strong>,{" "}
                 <strong>EVOLVE (EVOBRAND AI)</strong>, and{" "}
                 <strong>EXECUTE (EVOCORE)</strong>. Select a strategic objective below or open your{" "}
-                <Link href="/portal/bolt" className="font-semibold text-[#22C8E5] underline">
+                <Link href="/portal/bolt" onClick={() => setIsOpen(false)} className="font-semibold text-[#22C8E5] underline">
                   authenticated Hub Concierge
                 </Link>{" "}
                 for profile-matched guidance.
@@ -190,7 +203,7 @@ export function BoltConciergeWidget() {
 
               {!activeScenario ? (
                 <div className="flex flex-col gap-2">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <div className="text-label font-bold uppercase tracking-wider text-slate-400">
                     Explore Strategic Scenarios
                   </div>
                   {GUIDED_SCENARIOS.map((sc) => (
@@ -198,7 +211,7 @@ export function BoltConciergeWidget() {
                       key={sc.id}
                       type="button"
                       onClick={() => setActiveScenario(sc)}
-                      className="rounded-xl border border-white/12 bg-white/[0.03] p-3 text-left text-xs font-medium text-white transition-colors hover:border-[#22C8E5]/60 hover:bg-[#003258]/50"
+                      className="rounded-xl border border-white/12 bg-white/[0.03] p-3 text-left text-sm font-medium text-white transition-colors hover:border-[#22C8E5]/60 hover:bg-[#003258]/50"
                     >
                       “{sc.prompt}”
                     </button>
@@ -206,10 +219,10 @@ export function BoltConciergeWidget() {
                 </div>
               ) : (
                 <div className="flex flex-col gap-3">
-                  <div className="rounded-xl border border-[#22C8E5]/30 bg-[#22C8E5]/10 p-3 text-xs font-medium text-white">
+                  <div className="rounded-xl border border-[#22C8E5]/30 bg-[#22C8E5]/10 p-3 text-sm font-medium text-white">
                     “{activeScenario.prompt}”
                   </div>
-                  <p className="text-xs text-slate-300">{activeScenario.summary}</p>
+                  <p className="text-sm text-slate-300">{activeScenario.summary}</p>
                   {activeScenario.pillars.map((p, idx) => (
                     <div
                       key={`${p.pillar}-${idx}`}
@@ -220,7 +233,7 @@ export function BoltConciergeWidget() {
                           {p.pillar} · {p.division}
                         </span>
                       </div>
-                      <p className="mb-2.5 text-xs leading-relaxed text-slate-200">
+                      <p className="mb-2.5 text-sm leading-relaxed text-slate-200">
                         {p.recommendation}
                       </p>
                       {p.external ? (
@@ -228,7 +241,7 @@ export function BoltConciergeWidget() {
                           href={p.actionHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#22C8E5] hover:underline"
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-[#22C8E5] hover:underline"
                         >
                           {p.actionLabel} ↗
                         </a>
@@ -236,7 +249,7 @@ export function BoltConciergeWidget() {
                         <Link
                           href={p.actionHref}
                           onClick={() => setIsOpen(false)}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#22C8E5] hover:underline"
+                          className="inline-flex items-center gap-1 text-sm font-semibold text-[#22C8E5] hover:underline"
                         >
                           {p.actionLabel} →
                         </Link>
@@ -246,7 +259,7 @@ export function BoltConciergeWidget() {
                   <button
                     type="button"
                     onClick={() => setActiveScenario(null)}
-                    className="self-start text-xs font-semibold text-slate-300 hover:text-white"
+                    className="self-start text-sm font-semibold text-slate-300 hover:text-white"
                   >
                     ← View all scenarios
                   </button>
@@ -258,11 +271,12 @@ export function BoltConciergeWidget() {
 
         <button
           type="button"
+          ref={trigger}
           onClick={() => setIsOpen((prev) => !prev)}
           aria-expanded={isOpen}
           aria-controls="bolt-concierge-panel"
           aria-label={isOpen ? "Close Bolt Concierge" : "Open Bolt Business Concierge"}
-          className="flex items-center gap-2 rounded-full border border-[#22C8E5]/50 bg-[#003258] px-4 py-3 text-xs font-bold text-white shadow-[0_12px_28px_rgba(0,0,0,0.5)] transition-colors hover:bg-[#063E6E]"
+          className="flex items-center gap-2 rounded-full border border-[#22C8E5]/50 bg-[#003258] px-4 py-3 text-sm font-bold text-white shadow-[0_12px_28px_rgba(0,0,0,0.5)] transition-colors hover:bg-[#063E6E]"
         >
           <span className="text-sm text-[#22C8E5]" aria-hidden="true">
             ⚡

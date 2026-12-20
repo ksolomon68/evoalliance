@@ -4,8 +4,8 @@ import { useFormStatus } from "react-dom";
 import type { ReactNode } from "react";
 
 const variants = {
-  filled: "bg-[#22C8E5] text-[#031120] hover:bg-[#56DAF0]",
-  outline: "border border-white/25 text-white hover:border-[#22C8E5] hover:text-[#22C8E5]",
+  filled: "bg-cyan text-obsidian hover:bg-cyan-bright",
+  outline: "border border-white/25 text-white hover:border-cyan hover:text-cyan",
   danger: "border border-rose-500/50 text-rose-200 hover:bg-rose-500/15",
 };
 
@@ -39,8 +39,8 @@ export function SubmitButton({
       onClick={(e) => {
         if (confirmMessage && !window.confirm(confirmMessage)) e.preventDefault();
       }}
-      className={`inline-flex items-center justify-center rounded-lg font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-white/70 disabled:cursor-wait disabled:opacity-60 ${
-        size === "sm" ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm"
+      className={`evo-control inline-flex items-center justify-center rounded-control font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-white/70 disabled:cursor-wait disabled:opacity-60 ${
+        size === "sm" ? "min-h-9 px-3 py-1.5 text-label" : "min-h-11 px-4 py-2 text-sm"
       } ${variants[variant]} ${className}`}
     >
       {pending ? pendingLabel : children}

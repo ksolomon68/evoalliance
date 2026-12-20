@@ -14,30 +14,30 @@ export function LoginForm({ next }: { next?: string } = {}) {
     <form action={action} className="flex flex-col gap-4">
       {next && <input type="hidden" name="next" value={next} />}
       <div>
-        <label className="mb-1 block text-xs font-semibold text-text-muted">
+        <label htmlFor="Login-email" className="mb-1 block text-sm font-semibold text-text-muted">
           Email
         </label>
         <input
           type="email"
-          name="email"
+          id="Login-email" autoComplete="username" name="email"
           required
-          className="w-full rounded-lg border border-card-border bg-navy px-3 py-2.5 text-sm text-off-white outline-none focus:border-gold"
+          className="evo-field"
         />
       </div>
 
       <div>
-        <label className="mb-1 block text-xs font-semibold text-text-muted">
+        <label htmlFor="Login-password" className="mb-1 block text-sm font-semibold text-text-muted">
           Password
         </label>
         <input
           type="password"
-          name="password"
+          id="Login-password" autoComplete="current-password" name="password"
           required
-          className="w-full rounded-lg border border-card-border bg-navy px-3 py-2.5 text-sm text-off-white outline-none focus:border-gold"
+          className="evo-field"
         />
       </div>
 
-      {state?.error && <p className="text-sm text-red-400">{state.error}</p>}
+      {state?.error && <p role="alert" className="text-sm text-rose-300">{state.error}</p>}
 
       <Button type="submit" disabled={pending} className="mt-2 w-full">
         {pending ? "Signing in..." : "Log In"}

@@ -3,8 +3,7 @@ import { SubmitButton } from "@/components/teams/SubmitButton";
 
 export { SubmitButton };
 
-export const inputClass =
-  "w-full rounded-lg border border-white/20 bg-[#031120] px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-[#22C8E5] focus:outline-none focus:ring-2 focus:ring-[#22C8E5]/40";
+export const inputClass = "evo-field";
 
 export function Field({
   label,
@@ -21,11 +20,11 @@ export function Field({
 }) {
   return (
     <div className={`flex flex-col gap-1 ${className}`}>
-      <label htmlFor={htmlFor} className="text-xs font-semibold text-slate-200">
+      <label htmlFor={htmlFor} className="text-sm font-semibold text-slate-200">
         {label}
       </label>
       {children}
-      {hint && <p className="text-[11px] text-slate-400">{hint}</p>}
+      {hint && <p className="text-label text-slate-300">{hint}</p>}
     </div>
   );
 }

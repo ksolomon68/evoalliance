@@ -2,7 +2,7 @@ import { safeQuery } from "@/lib/db/mysql";
 import { DEFAULT_ORG_SLUG } from "@/lib/auth/constants";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
-import { ButtonLink } from "@/components/ui/Button";
+import { Button, ButtonLink } from "@/components/ui/Button";
 
 export const dynamic = "force-dynamic";
 
@@ -69,19 +69,13 @@ export default async function PublicNetworkPage({
       </div>
 
       {/* Filter Bar */}
-      <form method="get" className="mt-8 flex flex-col gap-3 sm:flex-row">
-        <input
-          name="q"
-          defaultValue={sp.q ?? ""}
-          placeholder="Search by company name, industry, or capability..."
-          className="flex-1 rounded-xl border border-card-border bg-[#06213B] px-4 py-2.5 text-sm text-white outline-none focus:border-[#22C8E5]"
-        />
-        <button
-          type="submit"
-          className="rounded-xl bg-[#22C8E5] px-5 py-2.5 text-sm font-semibold text-[#031120] hover:bg-[#56DAF0]"
-        >
-          Filter Network
-        </button>
+      <form method="get" className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-end">
+        <label className="min-w-0 flex-1 text-sm font-semibold">
+          Search public profiles
+          <input type="search" name="q" defaultValue={sp.q ?? ""}
+            placeholder="Company, industry or keyword" className="evo-field mt-2 font-normal" />
+        </label>
+        <Button type="submit">Filter Network</Button>
       </form>
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

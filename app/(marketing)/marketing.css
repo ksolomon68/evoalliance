@@ -5,7 +5,7 @@
 .marketing-site h2 { letter-spacing: -.035em; line-height: 1.2; }
 .marketing-site p { text-wrap: pretty; }
 .marketing-site main p.text-xs { font-size: .875rem; line-height: 1.8; }
-.marketing-site main .bg-card-bg { box-shadow: 0 12px 32px #00000012; border-radius: 18px; }
+.marketing-site main .bg-card-bg { box-shadow: var(--evo-shadow); border-radius: var(--evo-radius-panel); }
 .marketing-site main > div:not(.alliance-home) { padding-top: 5.5rem; padding-bottom: 6rem; }
 .marketing-site main > div:not(.alliance-home) > div:first-child > h1 { max-width: 980px; line-height: 1.12; letter-spacing: -.045em; }
 .marketing-site main > div:not(.alliance-home) > div:first-child > p { line-height: 1.85; }
@@ -736,7 +736,7 @@
 .ecosystem-strip a strong { font: 600 15px var(--font-display); }
 .ecosystem-strip a > span:last-child { position: absolute; right: 15px; bottom: 0; color: #7293ab; }
 .ecosystem-strip a:hover strong, .ecosystem-strip a:hover > span { color: var(--evo-cyan-bright); }
-.alliance-home > section:not(.alliance-hero) { padding-top: 96px; padding-bottom: 96px; }
+.alliance-home > section:not(.alliance-hero) { padding-block: var(--evo-section); }
 .alliance-home .advantages-section { background: linear-gradient(135deg, #08283f, #04182c); scroll-margin-top: 95px; }
 .alliance-home .advantages-section .bg-card-bg { padding: 32px; background: #03112066; border-top: 2px solid #22c8e580; }
 .alliance-home .advantages-section h3 { font-size: 22px; line-height: 1.35; letter-spacing: -.025em; }

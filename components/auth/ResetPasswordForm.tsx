@@ -23,20 +23,20 @@ export function ResetPasswordForm({ token }: { token?: string }) {
       <form action={confAction} className="flex flex-col gap-4">
         <input type="hidden" name="token" value={token} />
         <div>
-          <label className="mb-1 block text-xs font-semibold text-slate-300">
+          <label htmlFor="ResetPassword-password" className="mb-1 block text-sm font-semibold text-slate-300">
             New Password
           </label>
           <input
             type="password"
-            name="password"
+            id="ResetPassword-password" autoComplete="new-password" name="password"
             minLength={8}
             required
             placeholder="Minimum 8 characters"
-            className="w-full rounded-lg border border-card-border bg-obsidian px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#22C8E5]"
+            className="evo-field"
           />
         </div>
         {confState?.error && (
-          <p className="text-sm text-rose-400">{confState.error}</p>
+          <p role="alert" className="text-sm text-rose-300">{confState.error}</p>
         )}
         <Button type="submit" disabled={confPending} className="mt-2 w-full">
           {confPending ? "Updating..." : "Update Password"}
@@ -48,25 +48,25 @@ export function ResetPasswordForm({ token }: { token?: string }) {
   return (
     <form action={reqAction} className="flex flex-col gap-4">
       <div>
-        <label className="mb-1 block text-xs font-semibold text-slate-300">
+        <label htmlFor="ResetPassword-email" className="mb-1 block text-sm font-semibold text-slate-300">
           Business Email
         </label>
         <input
           type="email"
-          name="email"
+          id="ResetPassword-email" autoComplete="email" name="email"
           required
           placeholder="you@company.com"
-          className="w-full rounded-lg border border-card-border bg-obsidian px-3.5 py-2.5 text-sm text-white outline-none focus:border-[#22C8E5]"
+          className="evo-field"
         />
       </div>
 
       {reqState?.success && (
-        <p className="text-xs leading-relaxed text-emerald-300">
+        <p role="status" className="text-sm leading-relaxed text-emerald-300">
           If that email is registered with EVOALLIANCE, a single-use reset link has been queued.
         </p>
       )}
       {reqState?.error && (
-        <p className="text-sm text-rose-400">{reqState.error}</p>
+        <p role="alert" className="text-sm text-rose-300">{reqState.error}</p>
       )}
 
       <Button type="submit" disabled={reqPending} className="mt-2 w-full">
