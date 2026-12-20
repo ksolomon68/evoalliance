@@ -266,6 +266,7 @@ export function AllianceHero() {
 
   return (
     <section
+      id="ecosystem-map"
       ref={heroRef}
       className="alliance-hero"
       onPointerMove={handleHeroPointerMove}
@@ -275,83 +276,13 @@ export function AllianceHero() {
       <div className="hero-vignette" aria-hidden="true" />
 
       <div className="hero-layout">
-        {/* Left Column: Editorial + Architectural Proof */}
         <div className="hero-copy">
-          <div className="hero-eyebrow">
-            <span className="eyebrow-pulse" aria-hidden="true" />
-            <span>THE INTELLIGENT BUSINESS NETWORK</span>
-            <span className="eyebrow-divider" aria-hidden="true">/</span>
-            <span className="eyebrow-tag">EVOBRAND ONE</span>
-          </div>
-
-          <h1>
-            Where connections become{" "}
-            <em className="hero-accent">
-              opportunities.
-              <svg
-                className="hero-underline"
-                viewBox="0 0 320 14"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2 10.5C78 3.2 214 1.8 318 9.2"
-                  stroke="url(#hero-underline-grad)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-                <defs>
-                  <linearGradient
-                    id="hero-underline-grad"
-                    x1="2"
-                    y1="10"
-                    x2="318"
-                    y2="10"
-                    gradientUnits="userSpaceOnUse"
-                  >
-                    <stop stopColor="#22C8E5" stopOpacity="0.15" />
-                    <stop offset="0.45" stopColor="#75DFEA" />
-                    <stop offset="1" stopColor="#22C8E5" stopOpacity="0.2" />
-                  </linearGradient>
-                </defs>
-              </svg>
-            </em>
-          </h1>
-
-          <p>
-            EVOALLIANCE connects entrepreneurs, executives, and strategic
-            partners through explainable capability matching — uniting
-            relationships, government contracting, applied AI, and custom
-            execution in one intelligent ecosystem.
-          </p>
-
-          <div className="hero-actions">
-            <ButtonLink href="/join" size="lg" className="hero-cta-primary">
-              <span>Join the Alliance</span>
-              <span className="hero-cta-arrow" aria-hidden="true">↗</span>
-            </ButtonLink>
-            <Link href="/about" className="hero-secondary">
-              <span>Discover the difference</span>
-              <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-
-          <div className="hero-specs" role="list" aria-label="Network highlights">
-            <div className="hero-spec" role="listitem">
-              <span className="hero-spec-label">FOOTPRINT</span>
-              <strong>Dallas–Fort Worth</strong>
-              <small>Built for nationwide reach</small>
-            </div>
-            <div className="hero-spec" role="listitem">
-              <span className="hero-spec-label">MATCH ENGINE</span>
-              <strong>Explainable Graph</strong>
-              <small>NAICS · Certs · Capabilities</small>
-            </div>
-            <div className="hero-spec" role="listitem">
-              <span className="hero-spec-label">ARCHITECTURE</span>
-              <strong>4 Divisions</strong>
-              <small>Connect · Compete · Evolve · Execute</small>
-            </div>
+          <p className="evo-kicker">EVOBRAND ONE</p>
+          <h2 className="mt-4 font-display text-title font-semibold">Where connections become opportunities.</h2>
+          <p>Explore the four divisions of EVOBRAND ONE. Choose a division on the map or try a scenario to see where to take your next business question.</p>
+          <div className="mt-7 flex flex-wrap gap-4">
+            <ButtonLink href="/ecosystem" variant="outline">Explore the ecosystem</ButtonLink>
+            <ButtonLink href="/ecosystem#bolt" variant="ghost">Meet Bolt →</ButtonLink>
           </div>
         </div>
 
@@ -660,8 +591,8 @@ export function AllianceHero() {
             TIP: PRESS <kbd>1</kbd>–<kbd>4</kbd> TO INSPECT DIVISIONS
           </span>
         </div>
-        <a href="#member-advantages">
-          See what moves you forward <span aria-hidden="true">↓</span>
+        <a href="#get-started">
+          Explore membership <span aria-hidden="true">↓</span>
         </a>
       </div>
     </section>

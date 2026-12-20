@@ -1,3 +1,5 @@
+import { MatchPreview } from "@/components/marketing/MatchPreview";
+import { MEMBERSHIP_LEVELS, FOUNDING_OFFER } from "@/lib/membership-catalog";
 import Link from "next/link";
 import { AllianceHero } from "@/components/marketing/AllianceHero";
 import { safeQuery } from "@/lib/db/mysql";
@@ -8,16 +10,6 @@ import { Card } from "@/components/ui/Card";
 import { evogovconUrl } from "@/lib/ecosystem/evogovcon";
 
 export const dynamic = "force-dynamic";
-
-const MEMBER_QUESTIONS = [
-  "Who should I connect with?",
-  "What business opportunities are available to me?",
-  "Who can help my business grow?",
-  "What organizations need my capabilities?",
-  "What strategic partnerships should I pursue?",
-  "What resources can improve my business readiness?",
-  "How can I leverage AI and technology to operate more effectively?",
-];
 
 const ECOSYSTEM_PILLARS = [
   {
@@ -91,118 +83,28 @@ export default async function HomePage() {
 
   return (
     <div className="alliance-home">
-      <AllianceHero />
+      <MatchPreview />
 
-      <nav className="ecosystem-strip" aria-label="Explore our ecosystem">
-        <div className="ecosystem-strip-inner">
-          <span className="ecosystem-label">PART OF<br /><strong>EVOBRAND ONE</strong></span>
-          {ECOSYSTEM_PILLARS.map((item) => (
-            <Link key={item.pillar} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noopener noreferrer" : undefined}>
-              <span>{item.pillar}</span><strong>{item.name}</strong><span aria-hidden="true">↗</span>
-            </Link>
-          ))}
-        </div>
-      </nav>
-
-      {/* 2. Introduction to EVOALLIANCE & 3. Why EVOALLIANCE Is Different */}
-      <section className="network-intro px-6 py-20 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#22C8E5]">
-              The Intelligent Business Network
-            </div>
-            <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
-              A network that works as hard as you do.
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-300">
-              Traditional business organizations rely on static directories and casual mixers. EVOALLIANCE replaces passive networking with structured business intelligence, capability-driven introductions, curated opportunities, and direct pathways into government contracting, applied AI education, and operational automation.
-            </p>
-            <div className="mt-8 grid gap-4 sm:grid-cols-2">
-              <Card className="!p-5">
-                <div className="text-sm font-bold text-white">Purposeful Matchmaking</div>
-                <p className="mt-1.5 text-xs text-slate-300">
-                  Transparent, capability-based alignment across NAICS codes, industries, certifications, and partnership goals.
-                </p>
-              </Card>
-              <Card className="!p-5">
-                <div className="text-sm font-bold text-white">Actionable Command Center</div>
-                <p className="mt-1.5 text-xs text-slate-300">
-                  Every member receives a personalized Business Intelligence Hub focused on real introductions, opportunities, and readiness.
-                </p>
-              </Card>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <Card className="member-questions border-[#22C8E5]/25 bg-[#06213B]">
-              <div className="text-xs font-bold uppercase tracking-wider text-[#22C8E5]">
-                Questions EVOALLIANCE Helps Every Member Answer
-              </div>
-              <ul className="mt-5 flex flex-col gap-3">
-                {MEMBER_QUESTIONS.map((q) => (
-                  <li
-                    key={q}
-                    className="flex items-start gap-3 rounded-xl border border-white/10 bg-[#031120]/60 px-4 py-3 text-sm text-white"
-                  >
-                    <span className="font-mono text-xs font-bold text-[#22C8E5]">
-                      ↗
-                    </span>
-                    <span>{q}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. Member Advantages & 5. Intelligent Business Matchmaking & 6. Strategic Partnerships */}
-      <section id="member-advantages" className="advantages-section border-y border-white/10 bg-[#04182C] px-6 py-20 lg:px-8">
+      <section id="member-advantages" className="journey">
         <div className="mx-auto max-w-7xl">
-          <div className="max-w-3xl">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#22C8E5]">
-              Member Advantages
-            </div>
-            <h2 className="mt-2 font-display text-3xl font-bold text-white">
-              The right connection changes everything.
-            </h2>
-          </div>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            <Card>
-              <Badge tone="cyan">Matchmaking</Badge>
-              <h3 className="mt-4 font-display text-lg font-bold text-white">
-                Explainable Business Matchmaking
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                Understand exactly why every connection is recommended — complementary capabilities, shared industries, DFW or regional alignment, supplier needs, and certification synergy. Never arbitrary scores.
-              </p>
-            </Card>
-
-            <Card>
-              <Badge tone="cyan">Partnerships</Badge>
-              <h3 className="mt-4 font-display text-lg font-bold text-white">
-                Strategic Teaming &amp; Joint Ventures
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                Form prime-subcontractor relationships, supplier agreements, co-delivery alliances, and tracked Strategic Referrals with verified decision-makers.
-              </p>
-            </Card>
-
-            <Card>
-              <Badge tone="cyan">Opportunities</Badge>
-              <h3 className="mt-4 font-display text-lg font-bold text-white">
-                Centralized Opportunity Center
-              </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300">
-                Discover and publish RFPs, RFQs, commercial contracts, subcontracting needs, workforce openings, and curated procurement pathways in a moderated environment.
-              </p>
-            </Card>
-          </div>
+          <h2 className="font-display text-title font-semibold">How EVOALLIANCE works</h2>
+          <ol className="mt-10 grid gap-8 md:grid-cols-3">
+            {[
+              ["Describe your business", "Add your services, certifications and service area. Choose what other businesses can see.", "/membership", "Compare memberships"],
+              ["Find a partner", "See where your capabilities overlap or complement another company’s. Ask for an introduction when the fit looks right.", "/network", "Browse businesses"],
+              ["Pursue an opportunity", "Review opportunities, find the skills your team needs and invite partners to work on a bid.", "/opportunities", "View opportunities"],
+            ].map(([title, detail, href, label], i) => (
+              <li key={title} className="flex flex-col border-t border-slate-400 pt-5">
+                <span className="font-mono text-sm" aria-hidden="true">0{i+1}</span>
+                <h3 className="my-3 font-display text-xl font-bold">{title}</h3>
+                <p className="mb-5 flex-1 leading-relaxed">{detail}</p>
+                <Link className="font-semibold hover:underline" href={href}>{label} →</Link>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* 7. Featured Business Members & 8. Upcoming Alliance Events */}
       <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2">
           {/* Featured Members */}
@@ -240,13 +142,13 @@ export default async function HomePage() {
                 <Card className="border-dashed border-white/20 !p-6">
                   <Badge tone="amber">Founding member invitations</Badge>
                   <p className="mt-3 text-sm font-semibold text-white">
-                    Dallas–Fort Worth Founding Business Cohort Onboarding
+                    Become a founding member in Dallas–Fort Worth
                   </p>
                   <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
                     Help shape the network from the beginning. Build your public business profile and connect with the inaugural Dallas–Fort Worth member community.
                   </p>
                   <div className="mt-4">
-                    <ButtonLink href="/join" size="sm" variant="outline">
+                    <ButtonLink href={`/join?plan=${FOUNDING_OFFER.slug}`} size="sm" variant="outline">
                       Apply as a Founding Member
                     </ButtonLink>
                   </div>
@@ -260,7 +162,7 @@ export default async function HomePage() {
             <div className="flex items-center justify-between">
               <div>
                 <div className="text-xs font-bold uppercase tracking-widest text-[#22C8E5]">
-                  Executive Programming
+                  Community
                 </div>
                 <h2 className="mt-1 font-display text-2xl font-bold text-white">
                   Upcoming Alliance Events
@@ -307,74 +209,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 9. GovCon Opportunities & 10. AI Education & Transformation */}
-      <section className="border-y border-white/10 bg-[#003258]/40 px-6 py-20 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2">
-          <Card className="border-[#22C8E5]/25">
-            <Badge tone="cyan">COMPETE · EVOGOVCON</Badge>
-            <h3 className="mt-4 font-display text-2xl font-bold text-white">
-              Government Contracting &amp; Teaming Readiness
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Position your business for municipal, state, and federal procurement. Build NAICS-aligned teaming partnerships inside EVOALLIANCE and connect seamlessly with EVOGOVCON for deep procurement intelligence and contract readiness.
-            </p>
-            <div className="mt-6">
-              <a
-                href={evogovconUrl("home")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#22C8E5] hover:underline"
-              >
-                Visit EVOGOVCON.com ↗
-              </a>
-            </div>
-          </Card>
+      <AllianceHero />
 
-          <Card className="border-[#22C8E5]/25">
-            <Badge tone="cyan">EVOLVE · EVOBRAND AI &amp; EXECUTE · EVOCORE</Badge>
-            <h3 className="mt-4 font-display text-2xl font-bold text-white">
-              AI Education, Governance &amp; Intelligent Execution
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Move from AI curiosity to disciplined execution. Benchmark your organization&apos;s AI readiness, train leadership through EVOBRAND AI, and deploy custom AI agents and workflow automation with EVOCORE.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-6">
-              <a
-                href="https://evobrandai.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#22C8E5] hover:underline"
-              >
-                Visit EVOBRANDAI.com ↗
-              </a>
-              <a
-                href="https://evobrand.net/evocore/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-[#22C8E5]"
-              >
-                Explore EVOCORE ↗
-              </a>
-            </div>
-          </Card>
-        </div>
-      </section>
-
-      {/* 11. The EVOBRAND ONE Ecosystem & 12. Meet Bolt */}
-      <section className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-        <div className="text-center">
-          <div className="text-xs font-bold uppercase tracking-widest text-[#22C8E5]">
-            EVOBRAND ONE · The Intelligent Business Ecosystem
-          </div>
-          <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
-            One Ecosystem. Endless Possibilities.
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-sm text-slate-300">
-            EVOALLIANCE operates as the relationship and collaboration engine connecting all four divisions of EVOBRAND ONE.
-          </p>
-        </div>
-
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {ECOSYSTEM_PILLARS.map((item) => (
             <Card key={item.pillar} className="flex flex-col justify-between">
               <div>
@@ -417,10 +255,10 @@ export default async function HomePage() {
             <div className="lg:col-span-8">
               <Badge tone="cyan">Meet Bolt · Unified AI Business Concierge</Badge>
               <h3 className="mt-3 font-display text-2xl font-bold text-white">
-                Personalized Guidance Across Relationships, Procurement, AI &amp; Automation
+                Ask Bolt where to start
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-200">
-                Bolt is architected as EVOBRAND ONE&apos;s modular intelligence layer — assisting members with profile completion, explainable connection recommendations, opportunity discovery, readiness assessments, and cross-ecosystem growth roadmaps under strict member privacy and consent controls.
+                Get help completing your profile, understanding a suggested match or finding relevant opportunities.
               </p>
             </div>
             <div className="flex lg:col-span-4 lg:justify-end">
@@ -432,15 +270,14 @@ export default async function HomePage() {
         </Card>
       </section>
 
-      {/* 13. Founding Membership Opportunities & Closing CTA */}
-      <section className="border-t border-white/10 bg-gradient-to-b from-[#04182C] to-[#020B15] px-6 py-24 text-center lg:px-8">
+      <section id="get-started" className="border-t border-white/10 bg-gradient-to-b from-[#04182C] to-[#020B15] px-6 py-24 text-center lg:px-8">
         <div className="mx-auto max-w-3xl">
           <Badge tone="cyan">Dallas–Fort Worth Charter Cohort</Badge>
           <h2 className="mt-4 font-display text-3xl font-extrabold text-white sm:text-4xl">
             Your next opportunity starts with a connection.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
-            Join executives, growth-stage founders, government contractors, and enterprise leaders shaping the inaugural Dallas–Fort Worth cohort of EVOALLIANCE.
+            Membership starts at ${MEMBERSHIP_LEVELS[0].monthly} per month or ${MEMBERSHIP_LEVELS[0].annual} per year. Compare plans to see what fits your business.
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <ButtonLink href="/join" size="lg">

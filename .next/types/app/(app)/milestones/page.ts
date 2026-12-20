@@ -1,4 +1,4 @@
-// File: /home/user/evoalliance/app/(app)/milestones/page.tsx
+// File: C:\Users\KSOLO\OneDrive\Documents\chambercore\evoalliance\app\(app)\milestones\page.tsx
 import * as entry from '../../../../../app/(app)/milestones/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

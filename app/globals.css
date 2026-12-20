@@ -18,6 +18,14 @@
   --evo-border: rgba(255, 255, 255, 0.11);
   --evo-border-strong: rgba(34, 200, 229, 0.35);
 
+  --evo-radius-control: 0.625rem;
+  --evo-radius-panel: 1rem;
+  --evo-type-label: 0.8125rem;
+  --evo-type-title: clamp(2rem, 3.6vw, 3rem);
+  --evo-gutter: clamp(1.25rem, 4vw, 3rem);
+  --evo-section: clamp(4rem, 7vw, 6rem);
+  --evo-shadow: 0 16px 44px #0002;
+
   /* Mapped Semantic Tokens (ensuring 100% of retained modules inherit EVOALLIANCE palette) */
   --color-navy: var(--evo-obsidian);
   --color-navy-mid: var(--evo-navy);
@@ -42,6 +50,10 @@
 }
 
 @theme inline {
+  --radius-control: var(--evo-radius-control);
+  --radius-panel: var(--evo-radius-panel);
+  --text-label: var(--evo-type-label);
+  --text-title: var(--evo-type-title);
   --color-brand-navy: var(--evo-navy);
   --color-obsidian: var(--evo-obsidian);
   --color-surface: var(--evo-surface);
@@ -98,4 +110,25 @@ body {
 :focus-visible {
   outline: 2px solid var(--evo-cyan);
   outline-offset: 2px;
+}
+
+@layer components {
+  .evo-field {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: .65rem .875rem;
+    border: 1px solid #638399;
+    border-radius: var(--evo-radius-control);
+    background: var(--evo-obsidian);
+    color: var(--evo-white);
+    font-size: 1rem;
+  }
+  .evo-field:focus { border-color: var(--evo-cyan); }
+  .evo-kicker {
+    font: 600 var(--evo-type-label)/1.5 var(--font-sans);
+    color: var(--evo-cyan-bright);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
 }

@@ -1,4 +1,4 @@
-// File: /home/user/evoalliance/app/(portal)/portal/connections/page.tsx
+// File: C:\Users\KSOLO\OneDrive\Documents\chambercore\evoalliance\app\(portal)\portal\connections\page.tsx
 import * as entry from '../../../../../../app/(portal)/portal/connections/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
