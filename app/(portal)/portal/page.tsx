@@ -3,8 +3,7 @@ import { requireMember } from "@/lib/auth/session";
 import { safeQuery, safeQueryOne } from "@/lib/db/mysql";
 import {
   computeStrategicMatches,
-  parseStringArrayJson,
-  type MatchCandidateInput,
+  memberToMatchCandidate,
 } from "@/lib/services/matchmaking";
 import { evaluateProfileCompleteness } from "@/lib/services/profile-completeness";
 import { Card } from "@/components/ui/Card";
@@ -15,36 +14,13 @@ import { StatusBadge } from "@/components/members/StatusBadge";
 import type { BusinessProfileRow } from "@/lib/types/database.types";
 import { evogovconUrl } from "@/lib/ecosystem/evogovcon";
 import { RecommendedAction } from "@/components/dashboard/RecommendedAction";
+import { formatInZone } from "@/lib/time";
 
-function rowToCandidate(
-  m: {
-    id: string;
-    business_name: string;
-    category: string | null;
-    market_region?: string | null;
-  },
-  bp?: BusinessProfileRow | null
-): MatchCandidateInput {
-  return {
-    memberId: m.id,
-    businessName: m.business_name,
-    industry: bp?.industry ?? m.category ?? null,
-    marketRegion: m.market_region ?? "Dallas-Fort Worth, TX",
-    headline: bp?.headline ?? null,
-    coreCapabilities: parseStringArrayJson(bp?.core_capabilities_json),
-    productsServices: parseStringArrayJson(bp?.products_services_json),
-    partnershipInterests: parseStringArrayJson(bp?.partnership_interests_json),
-    businessChallenges: parseStringArrayJson(bp?.business_challenges_json),
-    technologyNeeds: parseStringArrayJson(bp?.technology_needs_json),
-    naicsCodes: parseStringArrayJson(bp?.naics_codes_json),
-    certifications: parseStringArrayJson(bp?.certifications_json),
-    govconExperience: bp?.govcon_experience ?? "none",
-    serviceAreas: parseStringArrayJson(bp?.service_areas_json),
-    openToIntroductions:
-      bp?.open_to_introductions === undefined ? true : Boolean(bp.open_to_introductions),
-    visibilityLevel: bp?.visibility_level ?? "members_only",
-  };
-}
+const openListings = `FROM opportunities o
+  LEFT JOIN opportunity_details d ON d.opportunity_id = o.id
+  WHERE o.org_id = ? AND o.status = 'approved'
+    AND (o.expires_at IS NULL OR o.expires_at >= NOW())
+    AND d.closed_at IS NULL AND (d.deadline_at IS NULL OR d.deadline_at >= NOW())`;
 
 export default async function BusinessIntelligenceHubPage() {
   const member = await requireMember();
@@ -57,7 +33,7 @@ export default async function BusinessIntelligenceHubPage() {
     { rows: activeOpps },
     { rows: savedOpps },
     { rows: upcomingEvents },
-    { rows: pendingRequests },
+    { rows: connections },
     { rows: referralsIn },
   ] = await Promise.all([
     safeQueryOne<{ description: string | null; website_url: string | null }>(
@@ -87,18 +63,19 @@ export default async function BusinessIntelligenceHubPage() {
       category: string;
       source_type: string;
       location: string | null;
+      deadline_at: Date | null;
+      deadline_tz: string | null;
     }>(
-      `SELECT id, title, category, source_type, location
-       FROM opportunities
-       WHERE org_id = ? AND status = 'approved'
-         AND (expires_at IS NULL OR expires_at >= NOW())
-       ORDER BY created_at DESC
-       LIMIT 4`,
+      `SELECT o.id, o.title, o.category, o.source_type, o.location, d.deadline_at, d.deadline_tz
+       ${openListings}
+       ORDER BY o.created_at DESC LIMIT 4`,
       [member.orgId]
     ),
     safeQuery<{ id: string }>(
-      "SELECT id FROM saved_opportunities WHERE member_id = ? AND org_id = ?",
-      [member.id, member.orgId]
+      `SELECT o.id ${openListings}
+       AND EXISTS (SELECT 1 FROM saved_opportunities s
+         WHERE s.opportunity_id = o.id AND s.member_id = ? AND s.org_id = o.org_id)`,
+      [member.orgId, member.id]
     ),
     safeQuery<{ id: string; title: string; starts_at: string | Date; location: string | null }>(
       `SELECT id, title, starts_at, location
@@ -108,9 +85,10 @@ export default async function BusinessIntelligenceHubPage() {
        LIMIT 3`,
       [member.orgId]
     ),
-    safeQuery<{ id: string }>(
-      "SELECT id FROM business_connections WHERE recipient_member_id = ? AND org_id = ? AND status = 'pending'",
-      [member.id, member.orgId]
+    safeQuery<{ requester_member_id: string; recipient_member_id: string; status: string }>(
+      `SELECT requester_member_id, recipient_member_id, status FROM business_connections
+       WHERE org_id = ? AND (recipient_member_id = ? OR requester_member_id = ?)`,
+      [member.orgId, member.id, member.id]
     ),
     safeQuery<{ id: string }>(
       "SELECT id FROM referrals WHERE to_member_id = ? AND org_id = ?",
@@ -138,7 +116,7 @@ export default async function BusinessIntelligenceHubPage() {
   });
 
   const profileMap = new Map(peerProfiles.map((p) => [p.member_id, p]));
-  const sourceCandidate = rowToCandidate(
+  const sourceCandidate = memberToMatchCandidate(
     {
       id: member.id,
       business_name: member.businessName,
@@ -148,9 +126,19 @@ export default async function BusinessIntelligenceHubPage() {
     myProfile
   );
   const candidatePool = peerMembers.map((pm) =>
-    rowToCandidate(pm, profileMap.get(pm.id))
+    memberToMatchCandidate(pm, profileMap.get(pm.id))
   );
-  const topMatches = computeStrategicMatches(sourceCandidate, candidatePool).slice(0, 3);
+  const contacted = new Set(connections.flatMap(c => [c.requester_member_id, c.recipient_member_id]));
+  const topMatches = computeStrategicMatches(sourceCandidate, candidatePool, contacted).slice(0, 3);
+  const pending = connections.filter(c => c.recipient_member_id === member.id && c.status === "pending").length;
+  const activity = [
+    { label: "Connection requests", value: pending, hint: pending ? "Review requests" : "Find partners",
+      href: pending ? "/portal/connections#requests" : "/portal/connections" },
+    { label: "Referrals received", value: referralsIn.length, hint: referralsIn.length ? "Review referrals" : "Explore referrals", href: "/portal/referrals" },
+    { label: "Open saved listings", value: savedOpps.length, hint: savedOpps.length ? "View saved listings" : "Browse listings",
+      href: savedOpps.length ? "/portal/opportunities?saved=1" : "/portal/opportunities" },
+    { label: "Profile readiness", value: completeness.score + "%", hint: "Review profile", href: "#profile-readiness" },
+  ];
 
   return (
     <div className="flex flex-col gap-6 [overflow-wrap:anywhere]">
@@ -166,7 +154,7 @@ export default async function BusinessIntelligenceHubPage() {
             {member.businessName}
           </h1>
           <p className="mt-1 text-sm text-slate-300">
-            Your business network, opportunities and profile
+            Member overview
           </p>
         </div>
 
@@ -174,7 +162,7 @@ export default async function BusinessIntelligenceHubPage() {
           <ButtonLink href="/portal/profile" variant="outline" size="sm">
             Edit profile
           </ButtonLink>
-          <ButtonLink href="/portal/bolt" size="sm">
+          <ButtonLink href="/portal/bolt" variant="outline" size="sm">
             Ask Bolt
           </ButtonLink>
         </div>
@@ -182,300 +170,158 @@ export default async function BusinessIntelligenceHubPage() {
 
       <RecommendedAction member={member} />
 
-      {/* Actionable Profile Completeness & Next Actions */}
-      <div className="grid gap-6 xl:grid-cols-12">
-        <Card className="xl:col-span-5">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-base font-bold text-white">
-              Profile readiness
-            </h2>
-            <span className="font-mono text-sm font-bold text-cyan-bright">
-              {completeness.score}%
-            </span>
-          </div>
-          <div className="mt-3">
-            <ProgressBar label="Business profile completeness" value={completeness.score} max={100} />
-          </div>
-          {completeness.missingActions.length > 0 ? (
-            <div className="mt-4">
-              <div className="text-label font-bold uppercase tracking-wider text-slate-400">
-                Improve your matches
-              </div>
-              <ul className="mt-2 flex flex-col gap-1.5 text-sm text-slate-200">
-                {completeness.missingActions.slice(0, 3).map((act) => (
-                  <li key={act} className="flex items-start gap-2">
-                    <span className="text-cyan-bright">→</span>
-                    <span>{act}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/portal/profile"
-                className="mt-3 inline-block text-sm font-semibold text-cyan-bright hover:underline"
-              >
-                Update profile →
-              </Link>
-            </div>
-          ) : (
-            <p className="mt-3 text-sm text-emerald-300">
-              Your Business Intelligence Profile is fully populated for matchmaking and opportunity routing.
-            </p>
-          )}
-        </Card>
+      <nav aria-label="Business activity" className="grid grid-cols-2 gap-px overflow-hidden rounded-panel border border-card-border bg-white/10 xl:grid-cols-4">
+        {activity.map(item => (
+          <Link key={item.label} href={item.href}
+            className="group flex flex-col gap-2 bg-obsidian p-4 transition-colors hover:bg-surface focus-visible:-outline-offset-4 sm:p-5">
+            <span className="flex-1 text-sm font-medium text-slate-300">{item.label}</span>
+            <strong className="font-display text-3xl tabular-nums">{item.value}</strong>
+            <span className="text-label font-semibold text-cyan-bright group-hover:underline">{item.hint} →</span>
+          </Link>
+        ))}
+      </nav>
 
-        {/* Live Telemetry Summary */}
-        <div className="grid gap-4 sm:grid-cols-3 xl:col-span-7">
-          <Card className="flex flex-col justify-between !p-5">
-            <div>
-              <div className="text-label font-bold uppercase tracking-wider text-slate-400">
-                Connection Requests
-              </div>
-              <div className="mt-2 font-display text-3xl font-bold text-white">
-                {pendingRequests.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">{pendingRequests.length ? "Awaiting your response" : "All caught up"}</div>
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]">
+        <div className="grid min-w-0 gap-6">
+          <Card>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-xl font-bold">Suggested partners</h2>
+              <Link href="/portal/connections" className="text-sm font-semibold text-cyan-bright hover:underline">All connections →</Link>
             </div>
-            <Link
-              href="/portal/connections"
-              className="mt-4 text-sm font-semibold text-cyan-bright hover:underline"
-            >
-              View connections →
-            </Link>
+            <ul className="mt-3 divide-y divide-card-border">
+              {topMatches.map(({ candidate, priorityTier, explanations }) => (
+                <li key={candidate.memberId} className="flex gap-3 py-4 last:pb-0">
+                  <span aria-hidden="true" className="hidden size-11 shrink-0 place-items-center rounded-full bg-cyan/10 font-display font-bold text-cyan-bright sm:grid">
+                    {candidate.businessName.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase()}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Link href={`/portal/connections#match-${candidate.memberId}`} className="font-semibold hover:text-cyan-bright hover:underline">
+                        {candidate.businessName} ↗
+                      </Link>
+                      <Badge tone="cyan">{priorityTier}</Badge>
+                    </div>
+                    {candidate.headline && <p className="mt-1 text-sm text-slate-300">{candidate.headline}</p>}
+                    {explanations.length > 0 && <p className="mt-2 text-sm text-cyan-bright">{explanations[0].reason}</p>}
+                    {explanations.length > 1 && (
+                      <details className="mt-2 text-sm text-slate-300">
+                        <summary className="cursor-pointer py-1">More reasons for this match</summary>
+                        <ul className="list-disc space-y-1 pl-5">{explanations.slice(1).map((ex, i) => <li key={i}>{ex.reason}</li>)}</ul>
+                      </details>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            {!topMatches.length && <p className="mt-4 text-sm text-slate-300">No new matches right now. Review your services and partnership goals in your <Link className="text-cyan-bright underline" href="/portal/profile">business profile</Link>.</p>}
           </Card>
 
-          <Card className="flex flex-col justify-between !p-5">
-            <div>
-              <div className="text-label font-bold uppercase tracking-wider text-slate-400">
-                Strategic Referrals
-              </div>
-              <div className="mt-2 font-display text-3xl font-bold text-white">
-                {referralsIn.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">{referralsIn.length ? "Referrals received" : "No referrals received yet"}</div>
+          <Card>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-display text-xl font-bold">Latest opportunities</h2>
+              <Link className="text-sm font-semibold text-cyan-bright hover:underline" href="/portal/opportunities">Opportunity Center →</Link>
             </div>
-            <Link
-              href="/portal/referrals"
-              className="mt-4 text-sm font-semibold text-cyan-bright hover:underline"
-            >
-              View referrals →
-            </Link>
-          </Card>
-
-          <Card className="flex flex-col justify-between !p-5">
-            <div>
-              <div className="text-label font-bold uppercase tracking-wider text-slate-400">
-                Saved Opportunities
-              </div>
-              <div className="mt-2 font-display text-3xl font-bold text-white">
-                {savedOpps.length}
-              </div>
-              <div className="mt-1 text-sm text-slate-400">{savedOpps.length ? "Bookmarked for action" : "Save listings to revisit them here"}</div>
-            </div>
-            <Link
-              href="/portal/opportunities"
-              className="mt-4 text-sm font-semibold text-cyan-bright hover:underline"
-            >
-              Find opportunities →
-            </Link>
+            <ul className="mt-3 divide-y divide-card-border">
+              {activeOpps.map(opp => (
+                <li key={opp.id}>
+                  <Link href={`/portal/opportunities#listing-${opp.id}`} className="group block py-4">
+                    <span className="text-label font-semibold uppercase tracking-wide text-cyan-bright">{opp.category.replaceAll("_", " ")} · {opp.source_type}</span>
+                    <span className="my-1 block font-semibold group-hover:underline">{opp.title} ↗</span>
+                    <span className="text-sm text-slate-300">{[opp.location, opp.deadline_at && "Due " + formatInZone(opp.deadline_at, opp.deadline_tz)].filter(Boolean).join(" · ")}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {!activeOpps.length && <p className="mt-4 text-sm text-slate-300">No open listings right now. <Link className="text-cyan-bright underline" href="/portal/opportunities#submit-listing">Post an opportunity</Link> or browse <a className="text-cyan-bright underline" href={evogovconUrl("portal_home")} target="_blank" rel="noopener noreferrer">EVOGOVCON ↗</a>.</p>}
           </Card>
         </div>
-      </div>
 
-      {/* Primary Two-Column Grid: Recommended Business Connections + Opportunities */}
-      <div className="grid gap-6 lg:grid-cols-2">
-        {/* Matchmaking */}
-        <Card>
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="font-display text-lg font-bold text-white">
-                Recommended Business Connections
-              </h2>
-              <p className="text-sm text-slate-400">
-                Explainable compatibility based on capabilities, NAICS, and partnership goals.
-              </p>
-            </div>
-            <Link
-              href="/portal/connections"
-              className="text-sm font-semibold text-cyan-bright hover:underline"
-            >
-              View All →
-            </Link>
-          </div>
-
-          <div className="mt-5 flex flex-col gap-3.5">
-            {topMatches.map((m) => (
-              <div
-                key={m.candidate.memberId}
-                className="rounded-xl border border-white/10 bg-obsidian/70 p-4"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="font-semibold text-white">
-                    {m.candidate.businessName}
+        <div className="grid min-w-0 gap-6">
+          <Card id="profile-readiness" className="scroll-mt-6 target:border-cyan">
+            <h2 className="mb-4 font-display text-lg font-bold">Business profile</h2>
+            <ProgressBar label="Business profile completeness" value={completeness.score} max={100} />
+            {completeness.missingActions.length ? (
+              <ol className="my-4 list-decimal space-y-2 pl-5 text-sm text-slate-200 marker:text-cyan-bright">
+                {completeness.missingActions.slice(0, 3).map(act => <li key={act}>{act}</li>)}
+              </ol>
+            ) : <p className="my-4 text-sm text-emerald-300">Your business profile is complete.</p>}
+            <ButtonLink href="/portal/profile" variant="outline" size="sm">Update profile</ButtonLink>
+          </Card>
+          <Card>
+            <h2 className="font-display text-base font-bold text-white">
+              Upcoming Alliance Events
+            </h2>
+            <div className="mt-3 flex flex-col gap-2.5">
+              {upcomingEvents.map((ev) => (
+                <div key={ev.id} className="text-sm">
+                  <div className="font-semibold text-white">{ev.title}</div>
+                  <div className="text-slate-400">
+                    {new Date(ev.starts_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+                    {ev.location ? ` · ${ev.location}` : ""}
                   </div>
-                  <Badge tone="cyan">{m.priorityTier}</Badge>
                 </div>
-                {m.candidate.headline && (
-                  <p className="mt-1 text-sm text-slate-300">{m.candidate.headline}</p>
-                )}
-                <ul className="mt-2.5 flex flex-col gap-1 text-label text-[#56DAF0]">
-                  {m.explanations.map((ex, idx) => (
-                    <li key={idx}>✓ {ex.reason}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-            {topMatches.length === 0 && (
-              <div className="rounded-xl border border-dashed border-white/15 p-5 text-sm text-slate-300">
-                Add Core Capabilities, NAICS codes, and Partnership Interests in your{" "}
-                <Link href="/portal/profile" className="font-semibold text-cyan-bright underline">
-                  Intelligent Business Profile
-                </Link>{" "}
-                to surface explainable peer matches as Alliance members onboard.
-              </div>
-            )}
-          </div>
-        </Card>
-
-        {/* Opportunities */}
-        <Card>
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="font-display text-lg font-bold text-white">
-                Relevant Business &amp; GovCon Opportunities
-              </h2>
-              <p className="text-sm text-slate-400">
-                Active RFPs, subcontracting, partnerships, and curated EVOGOVCON alerts.
-              </p>
+              ))}
+              {upcomingEvents.length === 0 && (
+                <p className="text-sm text-slate-400">
+                  No upcoming events scheduled yet.
+                </p>
+              )}
             </div>
             <Link
-              href="/portal/opportunities"
-              className="text-sm font-semibold text-cyan-bright hover:underline"
+              href="/portal/events"
+              className="mt-4 inline-block text-sm font-semibold text-cyan-bright hover:underline"
             >
-              Opportunity Center →
+              Browse Events &amp; RSVPs →
             </Link>
-          </div>
+          </Card>
 
-          <div className="mt-5 flex flex-col gap-3.5">
-            {activeOpps.map((opp) => (
-              <div
-                key={opp.id}
-                className="rounded-xl border border-white/10 bg-obsidian/70 p-4"
+          <Card>
+            <h2 className="font-display text-base font-bold text-white">
+              Business &amp; AI Readiness
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              Assess your readiness for government contracts, AI adoption and process improvements.
+            </p>
+            <Link
+              href="/portal/readiness"
+              className="mt-4 inline-block text-sm font-semibold text-cyan-bright hover:underline"
+            >
+              Review readiness →
+            </Link>
+          </Card>
+
+          <Card>
+            <h2 className="font-display text-base font-bold text-white">
+              Alliance Vault &amp; Councils
+            </h2>
+            <div className="mt-3 flex flex-wrap gap-2 text-sm">
+              <Link
+                href="/portal/documents"
+                className="rounded-lg border border-white/12 px-3 py-1.5 text-slate-200 hover:border-[#22C8E5]"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <Badge tone="cyan">
-                    {opp.category.replace(/_/g, " ").toUpperCase()}
-                  </Badge>
-                  <span className="text-label text-slate-400">
-                    Source: {opp.source_type.toUpperCase()}
-                  </span>
-                </div>
-                <div className="mt-2 text-sm font-semibold text-white">{opp.title}</div>
-                {opp.location && (
-                  <div className="mt-1 text-sm text-slate-400">{opp.location}</div>
-                )}
-              </div>
-            ))}
-            {activeOpps.length === 0 && (
-              <div className="rounded-xl border border-dashed border-white/15 p-5 text-sm text-slate-300">
-                No active opportunities published yet. Post a partnership, RFP, or subcontracting opportunity in the{" "}
-                <Link
-                  href="/portal/opportunities"
-                  className="font-semibold text-cyan-bright underline"
-                >
-                  Opportunity Center
-                </Link>{" "}
-                or explore federal/state solicitations on{" "}
-                <a
-                  href={evogovconUrl("portal_home")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-cyan-bright underline"
-                >
-                  EVOGOVCON
-                </a>
-                .
-              </div>
-            )}
-          </div>
-        </Card>
-      </div>
-
-      {/* Bottom Strip: Events + Readiness + Retained Governance/Vault Links */}
-      <div className="grid gap-6 lg:grid-cols-3">
-        <Card>
-          <h3 className="font-display text-base font-bold text-white">
-            Upcoming Alliance Events
-          </h3>
-          <div className="mt-3 flex flex-col gap-2.5">
-            {upcomingEvents.map((ev) => (
-              <div key={ev.id} className="text-sm">
-                <div className="font-semibold text-white">{ev.title}</div>
-                <div className="text-slate-400">
-                  {new Date(ev.starts_at).toLocaleDateString()}
-                  {ev.location ? ` · ${ev.location}` : ""}
-                </div>
-              </div>
-            ))}
-            {upcomingEvents.length === 0 && (
-              <p className="text-sm text-slate-400">
-                No upcoming events scheduled yet.
-              </p>
-            )}
-          </div>
-          <Link
-            href="/portal/events"
-            className="mt-4 inline-block text-sm font-semibold text-cyan-bright hover:underline"
-          >
-            Browse Events &amp; RSVPs →
-          </Link>
-        </Card>
-
-        <Card>
-          <h3 className="font-display text-base font-bold text-white">
-            Business &amp; AI Readiness
-          </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">
-            Benchmark your GovCon readiness, AI governance maturity, and operational bottlenecks — with connected pathways to EVOBRAND AI and EVOCORE.
-          </p>
-          <Link
-            href="/portal/readiness"
-            className="mt-4 inline-block text-sm font-semibold text-cyan-bright hover:underline"
-          >
-            Take Readiness Diagnostics →
-          </Link>
-        </Card>
-
-        <Card>
-          <h3 className="font-display text-base font-bold text-white">
-            Alliance Vault &amp; Councils
-          </h3>
-          <div className="mt-3 flex flex-wrap gap-2 text-sm">
-            <Link
-              href="/portal/documents"
-              className="rounded-lg border border-white/12 px-3 py-1.5 text-slate-200 hover:border-[#22C8E5]"
-            >
-              Document Vault
-            </Link>
-            <Link
-              href="/portal/meetings"
-              className="rounded-lg border border-white/12 px-3 py-1.5 text-slate-200 hover:border-[#22C8E5]"
-            >
-              Meetings
-            </Link>
-            <Link
-              href="/portal/committees"
-              className="rounded-lg border border-white/12 px-3 py-1.5 text-slate-200 hover:border-[#22C8E5]"
-            >
-              Committees
-            </Link>
-            <Link
-              href="/portal/marketplace"
-              className="rounded-lg border border-white/12 px-3 py-1.5 text-slate-200 hover:border-[#22C8E5]"
-            >
-              Member Deals &amp; Jobs
-            </Link>
-          </div>
-        </Card>
+                Document Vault
+              </Link>
+              <Link
+                href="/portal/meetings"
+                className="rounded-lg border border-white/12 px-3 py-1.5 text-slate-200 hover:border-[#22C8E5]"
+              >
+                Meetings
+              </Link>
+              <Link
+                href="/portal/committees"
+                className="rounded-lg border border-white/12 px-3 py-1.5 text-slate-200 hover:border-[#22C8E5]"
+              >
+                Committees
+              </Link>
+              <Link
+                href="/portal/marketplace"
+                className="rounded-lg border border-white/12 px-3 py-1.5 text-slate-200 hover:border-[#22C8E5]"
+              >
+                Member Deals &amp; Jobs
+              </Link>
+            </div>
+          </Card>
+        </div>
       </div>
     </div>
   );

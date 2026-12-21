@@ -92,11 +92,11 @@
   "/(marketing)/about/page": "/about",
   "/(marketing)/contact/page": "/contact",
   "/(marketing)/ecosystem/page": "/ecosystem",
-  "/(marketing)/events-calendar/page": "/events-calendar",
   "/(marketing)/join/page": "/join",
-  "/(marketing)/membership/page": "/membership",
+  "/(marketing)/events-calendar/page": "/events-calendar",
   "/(marketing)/network/page": "/network",
   "/(marketing)/opportunities/page": "/opportunities",
+  "/(marketing)/resources/page": "/resources",
   "/(marketing)/page": "/",
-  "/(marketing)/resources/page": "/resources"
+  "/(marketing)/membership/page": "/membership"
 }

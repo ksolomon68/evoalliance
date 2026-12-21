@@ -11,6 +11,19 @@ import { formatInZone } from "@/lib/time";
 import { Card } from "@/components/ui/Card";
 import { SubmitButton } from "@/components/teams/ui";
 
+const actionLabels: Record<CandidateAction["kind"], string> = {
+  deadline: "Review deadline",
+  overdue_task: "Review task",
+  invitation: "View invitation",
+  application: "Review requests",
+  mandatory_gap: "Find a partner",
+  alert: "View alerts",
+  opportunity: "Review opportunity",
+  partner_match: "View match",
+  growth_task: "Open task",
+  setup: "Get started",
+};
+
 const OPEN = "('draft','recruiting','qualification_review','active_pursuit','proposal_development','submitted','under_review')";
 
 /**
@@ -120,7 +133,7 @@ export async function RecommendedAction({ member }: { member: CurrentMember }) {
             <h2 className="mt-3 font-display text-2xl font-bold text-white">{top.title}</h2>
             <p className="mt-1 text-sm text-slate-300">{top.rationale}</p>
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <ButtonLink href={top.href}>Open next step →</ButtonLink>
+              <ButtonLink href={top.href}>{actionLabels[top.kind]} →</ButtonLink>
               <form action={setActionState} className="flex flex-wrap gap-2">
                 <input type="hidden" name="actionKey" value={top.key} />
                 <input type="hidden" name="days" value="3" />
@@ -129,7 +142,23 @@ export async function RecommendedAction({ member }: { member: CurrentMember }) {
                 {(top.kind === "growth_task" || top.kind === "setup") && <SubmitButton size="sm" variant="outline" name="op" value="done">Done</SubmitButton>}
               </form>
             </div>
-            {ranked.length > 1 && <p className="mt-3 text-label text-slate-400">{ranked.length - 1} {ranked.length === 2 ? "more recommendation" : "more recommendations"} remaining.</p>}
+            {ranked.length > 1 && (
+              <details className="mt-5 border-t border-white/15 pt-3">
+                <summary className="cursor-pointer py-1 text-sm font-semibold text-cyan-bright">
+                  Up next · {ranked.length - 1} more
+                </summary>
+                <ol className="mt-2 max-h-64 divide-y divide-white/10 overflow-y-auto px-1">
+                  {ranked.slice(1).map(action => (
+                    <li key={action.key}>
+                      <Link href={action.href} className="block py-3 text-sm hover:underline focus-visible:-outline-offset-2">
+                        <span className="font-semibold">{action.title} →</span>
+                        <span className="mt-1 block text-slate-300">{action.rationale}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
           </>
         ) : (
           <p className="mt-2 text-sm text-slate-300">You are up to date. Browse <Link className="text-[#22C8E5] underline" href="/portal/opportunities">opportunities</Link> or <Link className="text-[#22C8E5] underline" href="/portal/teams?view=join">teams looking for partners</Link>.</p>
@@ -141,15 +170,16 @@ export async function RecommendedAction({ member }: { member: CurrentMember }) {
           <ButtonLink href="/portal/teams/new" size="sm" variant="outline">+ Build a Team</ButtonLink>
         </div>
         {myTeams.length === 0 && invites.length === 0 ? (
-          <p className="mt-2 text-sm text-slate-400">No active teams. <Link className="text-[#22C8E5] underline" href="/portal/teams?view=join">Find a team to join</Link>.</p>
+          <p className="mt-2 text-sm text-slate-400">Looking for a partner? <Link className="text-[#22C8E5] underline" href="/portal/teams?view=join">Find a team to join</Link>.</p>
         ) : (
-          <ul className="mt-2 flex flex-col gap-1 text-sm">
-            {invites.length > 0 && <li><Link className="text-amber-300 underline" href="/portal/teams">{invites.length} invitation(s) waiting</Link></li>}
+          <ul className="mt-3 divide-y divide-card-border text-sm">
+            {invites.length > 0 && <li><Link className="text-amber-300 underline" href="/portal/teams">{invites.length} {invites.length === 1 ? "invitation" : "invitations"} waiting</Link></li>}
             {myTeams.slice(0, 5).map((t) => (
-              <li key={t.id}><Link className="text-slate-200 hover:text-white" href={`/portal/teams/${t.id}`}>{t.title}</Link> <span className="text-slate-400">· {PURSUIT_STATUS_LABELS[t.status]}</span></li>
+              <li key={t.id}><Link className="block py-2 font-semibold hover:text-cyan-bright" href={`/portal/teams/${t.id}`}>{t.title}<span className="block text-label font-normal text-slate-300">{PURSUIT_STATUS_LABELS[t.status]}</span></Link></li>
             ))}
           </ul>
         )}
+        {(myTeams.length > 0 || invites.length > 0) && <Link href="/portal/teams" className="mt-3 inline-block text-sm font-semibold text-cyan-bright hover:underline">View all teams →</Link>}
       </Card>
     </div>
   );

@@ -107,7 +107,7 @@ export default async function PortalConnectionsPage() {
 
       {/* Incoming Pending Requests */}
       {incomingPending.length > 0 && (
-        <Card className="border-[#22C8E5]/40">
+        <Card id="requests" className="scroll-mt-6 border-[#22C8E5]/40 target:ring-2 target:ring-cyan">
           <h2 className="font-display text-lg font-bold text-white">
             Incoming Connection &amp; Partnership Requests ({incomingPending.length})
           </h2>
@@ -157,7 +157,7 @@ export default async function PortalConnectionsPage() {
             const c = match.candidate;
             const isSaved = savedSet.has(c.memberId);
             return (
-              <Card key={c.memberId} className="flex flex-col justify-between">
+              <Card key={c.memberId} id={`match-${c.memberId}`} className="scroll-mt-6 target:ring-2 target:ring-cyan flex flex-col justify-between">
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div>

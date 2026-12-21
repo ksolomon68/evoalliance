@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { logout } from "@/app/actions/auth";
 import { switchActiveBusiness } from "@/app/actions/active-business";
 import { Button } from "@/components/ui/Button";
@@ -15,48 +15,43 @@ type HubNavSection = {
 
 const HUB_SECTIONS: HubNavSection[] = [
   {
-    label: "Command Center",
+    label: "Workspace",
     items: [
       { href: "/portal", label: "Intelligence Hub" },
       { href: "/portal/features", label: "All Features" },
     ],
   },
   {
-    label: "Business Network",
+    label: "Network",
     items: [
       { href: "/portal/profile", label: "Business Profile" },
       { href: "/portal/profile/capabilities", label: "Capabilities & Evidence" },
-      { href: "/portal/connections", label: "Matchmaking" },
+      { href: "/portal/connections", label: "Connections & matches" },
       { href: "/portal/referrals", label: "Strategic Referrals" },
       { href: "/portal/messages", label: "Messages" },
     ],
   },
   {
-    label: "Build & Grow",
-    items: [
-      { href: "/portal/teams", label: "Build a Team" },
-      { href: "/portal/growth", label: "Growth Plan" },
-    ],
-  },
-  {
-    label: "Opportunities & Impact",
+    label: "Opportunities",
     items: [
       { href: "/portal/opportunities", label: "Opportunity Center" },
+      { href: "/portal/teams", label: "Build a Team" },
       { href: "/portal/marketplace", label: "Deals & Jobs" },
-      { href: "/portal/impact", label: "Impact Report" },
-      { href: "/portal/analytics", label: "Profile Analytics" },
     ],
   },
   {
-    label: "AI & EVOBRAND ONE",
+    label: "Growth & intelligence",
     items: [
+      { href: "/portal/growth", label: "Growth Plan" },
+      { href: "/portal/impact", label: "Impact Report" },
+      { href: "/portal/analytics", label: "Profile Analytics" },
       { href: "/portal/ai-sandbox", label: "AI Executive Sandbox" },
       { href: "/portal/bolt", label: "Bolt Concierge" },
       { href: "/portal/readiness", label: "Readiness & Privacy" },
     ],
   },
   {
-    label: "Events & Community",
+    label: "Community",
     items: [
       { href: "/portal/events", label: "Alliance Events" },
       { href: "/portal/milestones", label: "Ribbon Cuttings" },
@@ -64,7 +59,7 @@ const HUB_SECTIONS: HubNavSection[] = [
     ],
   },
   {
-    label: "Membership & Councils",
+    label: "Membership & councils",
     items: [
       { href: "/portal/dues", label: "Membership & Billing" },
       { href: "/portal/documents", label: "Document Vault" },
@@ -77,24 +72,72 @@ const HUB_SECTIONS: HubNavSection[] = [
   },
 ];
 
+const tools = HUB_SECTIONS.flatMap(section => section.items);
+const temporaryPins = new Map<string, string>();
+
+function subscribePins(refresh: () => void) {
+  window.addEventListener("storage", refresh);
+  window.addEventListener("portal-pins", refresh);
+  return () => {
+    window.removeEventListener("storage", refresh);
+    window.removeEventListener("portal-pins", refresh);
+  };
+}
+
+function readPins(key: string) {
+  const fallback = temporaryPins.get(key);
+  if (fallback !== undefined) return fallback;
+  try {
+    return localStorage.getItem(key) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+// Only store known tool paths. Separate preferences by active business.
+function usePinnedTools(memberId?: string) {
+  const key = "evo:tools:" + memberId;
+  const snapshot = useSyncExternalStore(subscribePins, () => readPins(key), () => "");
+  const saved = new Set(snapshot.split("|"));
+  const pins = tools.filter(item => saved.has(item.href));
+
+  function togglePin(href: string) {
+    const paths = new Set(pins.map(item => item.href));
+    if (paths.has(href)) paths.delete(href);
+    else paths.add(href);
+    const value = [...paths].join("|");
+    try {
+      localStorage.setItem(key, value);
+      temporaryPins.delete(key);
+    } catch {
+      temporaryPins.set(key, value);
+    }
+    window.dispatchEvent(new Event("portal-pins"));
+  }
+  return { pins, togglePin };
+}
+
 function SidebarContent({
+  memberId,
   pathname,
   isLocked,
   onNavigate,
 }: {
+  memberId?: string;
   pathname: string;
   isLocked: boolean;
   onNavigate?: () => void;
 }) {
+  const { pins, togglePin } = usePinnedTools(memberId);
   const [query, setQuery] = useState("");
   const term = query.trim().toLowerCase();
   const results = HUB_SECTIONS.map(section => ({
     ...section,
     items: section.items.filter(item =>
-      (section.label + " " + item.label).toLowerCase().includes(term)
+      (section.label + " " + item.label + " " + item.href.slice("/portal/".length) + (item.href === "/portal/connections" ? " matchmaking" : "")).toLowerCase().includes(term)
     ),
   })).filter(section => section.items.length);
-  const current = HUB_SECTIONS.flatMap(section => section.items)
+  const current = tools
     .filter(item => pathname === item.href || pathname.startsWith(item.href + "/"))
     .sort((a, b) => b.href.length - a.href.length)[0];
 
@@ -128,11 +171,23 @@ function SidebarContent({
         aria-label="Business Intelligence Hub Navigation"
         className="min-h-0 flex-1 overflow-y-auto py-4"
       >
+        {!term && !isLocked && pins.length > 0 && (
+          <div className="mx-3 border-b border-card-border pb-2">
+            <p className="px-2 py-1 text-label font-semibold text-cyan-bright">Pinned tools</p>
+            {pins.map(item => (
+              <div key={item.href} className="flex items-center">
+                <Link href={item.href} className="flex min-h-11 flex-1 items-center rounded-control px-2 text-sm hover:bg-white/10">{item.label}</Link>
+                <button type="button" className="size-11 shrink-0 text-cyan-bright" aria-label={"Unpin " + item.label}
+                  onClick={() => togglePin(item.href)}>★</button>
+              </div>
+            ))}
+          </div>
+        )}
         {results.map(section => {
           const selected = section.items.some(item => item.href === current?.href);
           return (
             <details key={section.label + (term ? "-search" : "")} className="group mx-3 border-b border-card-border py-1"
-              open={Boolean(term) || selected || (!isLocked && ["Command Center", "Business Network"].includes(section.label))}>
+              open={Boolean(term) || selected || (!isLocked && ["Workspace", "Network"].includes(section.label))}>
               <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-1 px-2 text-label font-semibold text-slate-300 hover:text-white">
                 {section.label}
                 <span aria-hidden="true" className="group-open:rotate-180">⌄</span>
@@ -142,11 +197,20 @@ function SidebarContent({
                   return <span key={item.href} aria-disabled="true" className="block px-3 py-2 text-sm text-slate-400">{item.label} · Locked</span>;
                 }
                 return (
-                  <Link key={item.href} href={item.href}
-                    aria-current={item.href === current?.href ? "page" : undefined}
-                    className="flex min-h-11 items-center rounded-control border-l-2 border-transparent px-3 text-sm text-slate-200 hover:bg-white/10 aria-[current=page]:border-cyan aria-[current=page]:bg-cyan/15 aria-[current=page]:font-semibold aria-[current=page]:text-white">
-                    {item.label}
-                  </Link>
+                  <div key={item.href} className="flex items-center">
+                    <Link href={item.href}
+                      aria-current={item.href === current?.href ? "page" : undefined}
+                      className="flex min-h-11 min-w-0 flex-1 items-center rounded-control border-l-2 border-transparent px-2 text-sm text-slate-200 hover:bg-white/10 aria-[current=page]:border-cyan aria-[current=page]:bg-cyan/15 aria-[current=page]:font-semibold aria-[current=page]:text-white">
+                      {item.label}
+                    </Link>
+                    {!isLocked && memberId && (
+                      <button type="button" aria-label={"Pin " + item.label} aria-pressed={pins.includes(item)}
+                        className="size-11 shrink-0 rounded-control text-slate-400 hover:bg-white/10 hover:text-white aria-pressed:text-cyan-bright"
+                        onClick={() => togglePin(item.href)}>
+                        <span aria-hidden="true">{pins.includes(item) ? "★" : "☆"}</span>
+                      </button>
+                    )}
+                  </div>
                 );
               })}
             </details>
@@ -194,8 +258,9 @@ export function PortalShell({
     <div className="flex min-h-screen bg-obsidian text-white">
       <a href="#portal-content" className="fixed left-3 top-3 z-50 -translate-y-[160%] rounded-control bg-cyan p-3 font-semibold text-obsidian focus:translate-y-0">Skip to content</a>
       {/* Desktop Left Sidebar */}
-      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r border-card-border bg-[#003258]/45 md:flex md:flex-col">
+      <aside className="sticky top-0 hidden h-dvh w-72 shrink-0 border-r border-card-border bg-[#003258]/45 md:flex md:flex-col">
         <SidebarContent
+          memberId={activeMemberId}
           key={pathname}
           pathname={pathname}
           isLocked={isLocked}
@@ -210,7 +275,7 @@ export function PortalShell({
         }}>
         <button type="button" aria-label="Close navigation menu" onClick={() => drawer.current?.close()}
           className="absolute right-1 top-2 grid size-11 place-items-center rounded-control hover:bg-white/10">✕</button>
-        <SidebarContent key={pathname} pathname={pathname} isLocked={isLocked} onNavigate={() => drawer.current?.close()} />
+        <SidebarContent memberId={activeMemberId} key={pathname} pathname={pathname} isLocked={isLocked} onNavigate={() => drawer.current?.close()} />
       </dialog>
 
       {/* Main Content Area */}

@@ -220,7 +220,7 @@ export default async function PortalOpportunitiesPage({ searchParams }: { search
         {filtered.map(({ o: opp, needed, have, missing }) => {
           const isSaved = savedSet.has(opp.id);
           return (
-            <Card key={opp.id} className="flex flex-col justify-between">
+            <Card key={opp.id} id={`listing-${opp.id}`} className="scroll-mt-6 target:ring-2 target:ring-cyan flex flex-col justify-between">
               <div>
                 <ListingCardBody l={{
                   category: opp.category, sourceType: opp.source_type, title: opp.title, summary: opp.summary,
